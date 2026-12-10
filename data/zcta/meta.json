@@ -1,0 +1,9 @@
+{
+ "acs": "ACS 2024 5-year estimates",
+ "places": "CDC PLACES, ZCTA data, 2025 release (dataset kee5-23sr)",
+ "geo": "Census 2020 ZCTA relationship files and 2024 Gazetteer",
+ "refreshed": "2026-12-10",
+ "zips": 33772,
+ "withHealth": 29981,
+ "files": 894
+}

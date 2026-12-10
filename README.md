@@ -16,6 +16,7 @@ Zip Lens is a working name. Check it against existing tools and trademarks befor
 | `data/site.json` | Site settings: the feedback link and an optional cookie-free page counter (`goatcounter`) |
 | `scripts/build-site.mjs` | Joins the template and the data into `dist/index.html`, and copies the fonts and the PowerPoint library next to it |
 | `scripts/refresh-census.mjs` | Pulls fresh numbers from the Census Bureau API |
+| `scripts/refresh-all-zips.mjs` | Builds the files in `data/zcta/` that let the page look up any ZIP code |
 | `.github/workflows/refresh-and-publish.yml` | The monthly job that refreshes, tests and publishes |
 | `tests/` | Checks that run automatically before every publish |
 | `LICENSE` | MIT license for the code. The public data keeps its publishers' terms |
@@ -30,7 +31,8 @@ Zip Lens is a working name. Check it against existing tools and trademarks befor
 - **Link only:** wages, rent, child care, crime, federal dollars and some other topics link to the nearest public source and show no ZIP-level numbers, and the page says so.
 - **Spanish:** every section has a Spanish version, shown with a draft banner until a fluent reader reviews it. Source titles and dataset names stay in English, and the downloads (CSV, JSON, PDF, PowerPoint) are in English.
 - **State benefit lines:** 50 states and DC. Puerto Rico and the territories are not modeled. Each state's figures come from official tables (HHS, USDA, the Federal Register, KFF, the Department of Labor and the state's own agencies). Re-read them every January and October.
-- **Not yet built:** any ZIP code (the page has 20 samples), the CDC refresh (only Census refreshes automatically), ZIP-level rent, vehicle and internet figures, and accessibility testing with real people.
+- **Any ZIP code:** type any US ZIP code to see its Census figures, CDC health estimates, town, county, state benefit lines and a map dot. The monthly job downloads these for all of the roughly 33,000 Census ZIP areas into `data/zcta/` (`scripts/refresh-all-zips.mjs`), and the page loads only the small file for the first three digits typed. Only the 20 samples have hand-written notes, place stories and history entries, and the dashboards still compare the 20 samples. ZIP codes used only for post office boxes have no Census ZIP area, and the page says so. When CDC publishes its next yearly PLACES release, update `PLACES_DATASET` at the top of that script.
+- **Not yet built:** the CDC refresh for the 20 samples (only Census refreshes automatically), ZIP-level rent, vehicle and internet figures, and accessibility testing with real people.
 - **The refresh only touches Census numbers.** CDC figures and the history text stay as written until we add them.
 
 ## Part 1. Set up your computer (once)

@@ -16,6 +16,7 @@
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource/dm-sans": "^5.3.1",
+    "d3-geo": "^3.1.2",
     "pptxgenjs": "^4.0.1"
   }
 }

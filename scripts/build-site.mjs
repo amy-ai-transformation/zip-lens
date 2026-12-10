@@ -1,6 +1,6 @@
 // Builds dist/index.html from the page template plus the data files.
 // Run with: npm run build
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -44,7 +44,13 @@ export function fillYears(template, zipsFile) {
   return template.replaceAll('__ACS_YEAR__', String(year)).replaceAll('__ACS_PERIOD__', acsPeriod(year));
 }
 
-export function buildPage(template, zipsFile, map, site = {}, states = JSON.parse(readFileSync(join(root, 'data', 'states.json'), 'utf8')), es = JSON.parse(readFileSync(join(root, 'data', 'es.json'), 'utf8'))) {
+// Facts about the "any ZIP code" files in data/zcta/ (written by scripts/refresh-all-zips.mjs), or null before the first run.
+export function zctaMeta() {
+  const f = join(root, 'data', 'zcta', 'meta.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+}
+
+export function buildPage(template, zipsFile, map, site = {}, states = JSON.parse(readFileSync(join(root, 'data', 'states.json'), 'utf8')), es = JSON.parse(readFileSync(join(root, 'data', 'es.json'), 'utf8')), zmeta = zctaMeta()) {
   for (const key of ['__ZIPS__', '__MAPDATA__', '__STATES__', '__ES__', '__SITE__']) {
     if (!template.includes(key)) throw new Error('The template is missing the ' + key + ' placeholder.');
   }
@@ -53,7 +59,8 @@ export function buildPage(template, zipsFile, map, site = {}, states = JSON.pars
     .replace('__MAPDATA__', () => safeJson(map))
     .replace('__STATES__', () => safeJson(states))
     .replace('__ES__', () => safeJson(es))
-    .replace('__SITE__', () => safeJson(site)) + analyticsTag(site);
+    .replace('__SITE__', () => safeJson(site))
+    .replace('__ZCTA_META__', () => safeJson(zmeta)) + analyticsTag(site);
   return site.fonts === 'local' ? localFonts(html) : html;
 }
 
@@ -90,6 +97,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const fonts = [['@fontsource-variable/bricolage-grotesque', 'bricolage-grotesque-latin-wght-normal.woff2'], ['@fontsource/dm-sans', 'dm-sans-latin-400-normal.woff2'], ['@fontsource/dm-sans', 'dm-sans-latin-500-normal.woff2'], ['@fontsource/dm-sans', 'dm-sans-latin-700-normal.woff2']];
     for (const [pkg, file] of fonts) if (existsSync(join(nm, pkg, 'files', file))) copy(join(nm, pkg, 'files', file), 'fonts/' + file);
     for (const pkg of ['@fontsource-variable/bricolage-grotesque', '@fontsource/dm-sans']) if (existsSync(join(nm, pkg, 'LICENSE'))) copy(join(nm, pkg, 'LICENSE'), 'fonts/LICENSE-' + pkg.split('/')[1] + '.txt');
+    // The "any ZIP code" files. The page downloads one of them when someone types a ZIP outside the 20 samples.
+    const zdir = join(root, 'data', 'zcta');
+    if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);
   }
   console.log(`Built ${mode}/index.html (${html.length.toLocaleString('en-US')} bytes, ${zipsFile.zips.length} ZIP codes).`);
 }
