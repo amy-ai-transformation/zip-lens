@@ -155,6 +155,9 @@ test('all ZIPs: the page looks up a ZIP outside the sample and shows it', async 
   assert.match(el('readout').innerHTML, /62702 &middot; Springfield, IL/);
   assert.match(el('readout').innerHTML, /Sangamon County, IL/);
   assert.match(el('health').innerHTML, /Poor mental health/);
+  // Every source behind an any-ZIP readout is linked.
+  for (const link of ['census.gov/data/developers/data-sets/acs-5year.html', 'data.census.gov/profile?g=860XX00US62702', 'relationship-files.2020.html', 'gazetteer-files.html']) assert.ok(el('readout').innerHTML.includes(link), link);
+  assert.ok(el('health').innerHTML.includes('data.cdc.gov/d/kee5-23sr'));
   vm.runInContext("lookup('62799')", ctx);
   await new Promise(r => setTimeout(r, 20));
   assert.match(el('msg').textContent, /62799 has no Census ZIP area/);

@@ -1672,7 +1672,7 @@ function renderReadout() {
     '<ul class="facts">' + facts.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
     (note ? '<div class="note"><b>Read with care.</b> ' + note + '</div>' : '') +
     (d.extra
-      ? '<p class="srcline">Source: U.S. Census Bureau, American Community Survey ' + (ZMETA ? ZMETA.acs : '__ACS_YEAR__ 5-year estimates') + ', from the Census Bureau API' + (ZMETA ? ', refreshed ' + ZMETA.refreshed : '') + '. Town and county from the Census 2020 ZIP area relationship files: the town is the one that covers the most land in this ZIP area. Also on <a href="' + url + '" target="_blank" rel="noopener">Census Reporter</a>. Margins of error at 90% confidence.</p>'
+      ? '<p class="srcline">Sources: U.S. Census Bureau, <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener">American Community Survey ' + (ZMETA ? ZMETA.acs : '__ACS_YEAR__ 5-year estimates') + '</a>, from the Census Bureau API' + (ZMETA ? ', refreshed ' + ZMETA.refreshed : '') + '. <a href="https://data.census.gov/profile?g=860XX00US' + d.z + '" target="_blank" rel="noopener">This ZIP area on data.census.gov</a>, also on <a href="' + url + '" target="_blank" rel="noopener">Census Reporter</a>. Town and county from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html" target="_blank" rel="noopener">Census 2020 relationship files</a> (ZIP area to county and to place): the town is the one that covers the most land in this ZIP area. Map point from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html" target="_blank" rel="noopener">Census Gazetteer files</a>. Margins of error at 90% confidence.</p>'
       : '<p class="srcline">Source: U.S. Census Bureau, American Community Survey __ACS_YEAR__ 5-year estimates (__ACS_PERIOD__), as shown on <a href="' + url + '" target="_blank" rel="noopener">Census Reporter</a>. Margins of error at 90% confidence.</p>');
 }
 function renderHealth() {
@@ -1703,7 +1703,7 @@ function renderHealth() {
     (d.extra ? '' : '<li>In this sample, binge drinking is not higher where poverty is higher: the relationship is slightly negative. Poor mental health and disability track poverty most closely. See the scatter plot under Compare.</li>') +
     '<li>The CDC does not publish ZIP-level overdose or substance use disorder figures. Binge drinking and smoking are the only substance measures here.</li></ul>' +
     crisis +
-    '<p class="srcline">Source: CDC PLACES, ZCTA data, 2025 release (BRFSS 2023 survey responses with ACS population data), crude prevalence, adults 18 and over. <a href="https://data.cdc.gov/resource/kee5-23sr.json?zcta5=' + d.z + '" target="_blank" rel="noopener">Raw record for ' + d.z + '</a>. Estimates are modeled for small areas and carry more uncertainty than the ranges alone suggest.</p>';
+    '<p class="srcline">Source: CDC PLACES, ZCTA data, 2025 release (BRFSS 2023 survey responses with ACS population data), crude prevalence, adults 18 and over. <a href="https://data.cdc.gov/d/kee5-23sr" target="_blank" rel="noopener">The CDC data set</a>. <a href="https://data.cdc.gov/resource/kee5-23sr.json?zcta5=' + d.z + '" target="_blank" rel="noopener">Raw record for ' + d.z + '</a>. Estimates are modeled for small areas and carry more uncertainty than the ranges alone suggest.</p>';
 }
 function renderForYou() {
   const r = BYR[role];
