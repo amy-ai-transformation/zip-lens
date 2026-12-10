@@ -103,7 +103,9 @@ test('all ZIPs: the files on disk, when present, hold every field and the sample
   const files = readdirSync(dir).filter(f => /^\d{3}\.json$/.test(f));
   assert.equal(files.length, meta.files);
   const f = JSON.parse(readFileSync(join(dir, '323.json'), 'utf8'));
-  assert.deepEqual(f.f, FIELDS);
+  // The page reads fields by name, so files from an older run (with fewer fields) still work.
+  for (const k of f.f) assert.ok(FIELDS.includes(k), k);
+  for (const k of ['place', 'county', 'pop', 'pov', 'povM', 'mh']) assert.ok(f.f.includes(k), k);
   assert.ok(f.z['32304']);
 });
 

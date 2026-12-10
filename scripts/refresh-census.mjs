@@ -49,8 +49,15 @@ async function releaseExists(year, key) {
 //   B19013 median household income   B19301 per capita income
 //   B17001 poverty status (001 = people for whom poverty is determined, 002 = below poverty)
 //   B15003 education, adults 25+ (001 = total, 022 to 025 = bachelor's, master's, professional, doctorate)
-const VARS = ['B01003_001', 'B01002_001', 'B19013_001', 'B19301_001', 'B17001_001', 'B17001_002',
-  'B15003_001', 'B15003_022', 'B15003_023', 'B15003_024', 'B15003_025'];
+//   B25064 median gross rent         B25070 rent as a share of income (001 = renter households,
+//                                           007 to 010 = 30% or more, 011 = not computed)
+//   B08013 total minutes of travel to work, B08303 workers who do not work at home (for the average commute)
+//   B08201 households by vehicles (001 = total, 002 = no vehicle)
+//   B20002 median earnings, people 16+ who had earnings
+export const VARS = ['B01003_001', 'B01002_001', 'B19013_001', 'B19301_001', 'B17001_001', 'B17001_002',
+  'B15003_001', 'B15003_022', 'B15003_023', 'B15003_024', 'B15003_025',
+  'B25064_001', 'B25070_001', 'B25070_007', 'B25070_008', 'B25070_009', 'B25070_010', 'B25070_011',
+  'B08013_001', 'B08303_001', 'B08201_001', 'B08201_002', 'B20002_001'];
 
 // Thresholds that make the job stop and ask you to look.
 export const LIMITS = { povertyPoints: 3, populationShare: 0.25, incomeShare: 0.25 };
@@ -106,6 +113,19 @@ export function parseRows(rows) {
     const eduKeys = ['B15003_022', 'B15003_023', 'B15003_024', 'B15003_025'];
     const eduNum = eduKeys.every(k => e(k) !== null) ? eduKeys.reduce((t, k) => t + e(k), 0) : null;
     const eduNumM = eduKeys.every(k => m(k) !== null) ? moeSum(eduKeys.map(m)) : null;
+    // Share of renter households paying 30% or more of income on rent, out of those where it can be computed.
+    const rbKeys = ['B25070_007', 'B25070_008', 'B25070_009', 'B25070_010'];
+    const rbNum = rbKeys.every(k => e(k) !== null) ? rbKeys.reduce((t, k) => t + e(k), 0) : null;
+    const rbNumM = rbKeys.every(k => m(k) !== null) ? moeSum(rbKeys.map(m)) : null;
+    const rbDen = e('B25070_001') !== null && e('B25070_011') !== null ? e('B25070_001') - e('B25070_011') : null;
+    const rbDenM = m('B25070_001') !== null && m('B25070_011') !== null ? moeSum([m('B25070_001'), m('B25070_011')]) : null;
+    const hasRb = rbDen > 0 && rbNum !== null && rbNumM !== null && rbDenM !== null;
+    // Average commute in minutes: total minutes over workers who travel (Census ratio formula for the margin).
+    const agg = e('B08013_001'), wk = e('B08303_001');
+    const hasCom = wk > 0 && agg !== null && m('B08013_001') !== null && m('B08303_001') !== null;
+    const com = hasCom ? agg / wk : null;
+    const hh = e('B08201_001'), nov = e('B08201_002');
+    const hasNov = hh > 0 && nov !== null && m('B08201_001') !== null && m('B08201_002') !== null;
     const hasPov = povDen > 0 && povNum !== null && m('B17001_002') !== null && m('B17001_001') !== null;
     const hasEdu = eduDen > 0 && eduNum !== null && eduNumM !== null && m('B15003_001') !== null;
     out[z] = {
@@ -117,13 +137,22 @@ export function parseRows(rows) {
       povM: hasPov ? r1(100 * moeProportion(povNum, m('B17001_002'), povDen, m('B17001_001'))) : null,
       povN: r0(povNum), povNM: r0(m('B17001_002')),
       ba: hasEdu ? r1(100 * eduNum / eduDen) : null,
-      baM: hasEdu ? r1(100 * moeProportion(eduNum, eduNumM, eduDen, m('B15003_001'))) : null
+      baM: hasEdu ? r1(100 * moeProportion(eduNum, eduNumM, eduDen, m('B15003_001'))) : null,
+      rent: r0(e('B25064_001')), rentM: r0(m('B25064_001')),
+      rb: hasRb ? r1(100 * rbNum / rbDen) : null,
+      rbM: hasRb ? r1(100 * moeProportion(rbNum, rbNumM, rbDen, rbDenM)) : null,
+      com: hasCom ? r1(com) : null,
+      comM: hasCom ? r1(Math.sqrt(m('B08013_001') ** 2 + com * com * m('B08303_001') ** 2) / wk) : null,
+      nov: hasNov ? r1(100 * nov / hh) : null,
+      novM: hasNov ? r1(100 * moeProportion(nov, m('B08201_002'), hh, m('B08201_001'))) : null,
+      earn: r0(e('B20002_001')), earnM: r0(m('B20002_001'))
     };
   }
   return out;
 }
 
-const FIELDS = ['pop', 'age', 'ageM', 'inc', 'incM', 'pci', 'pciM', 'pov', 'povM', 'povN', 'povNM', 'ba', 'baM'];
+const FIELDS = ['pop', 'age', 'ageM', 'inc', 'incM', 'pci', 'pciM', 'pov', 'povM', 'povN', 'povNM', 'ba', 'baM',
+  'rent', 'rentM', 'rb', 'rbM', 'com', 'comM', 'nov', 'novM', 'earn', 'earnM'];
 
 // Compares new values with the file. Returns the changes and a list of "suspicious" ones.
 export function compare(oldZips, fresh) {
