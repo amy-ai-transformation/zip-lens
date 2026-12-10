@@ -95,7 +95,7 @@ The "Benefit lines" dashboard uses the federal poverty guidelines, SNAP and WIC 
 
 ## Update the state benefit lines every year
 
-The state lines (Medicaid, SNAP, child care, housing, minimum wage, cash aid) live in `data/states.json`. Each state has its own source links. Ask Claude to re-read them from the official tables each January and October, then run `npm test` and `npm run build`. Puerto Rico and the territories are not included.
+The state lines (Medicaid, SNAP, child care, housing, minimum wage, cash aid) live in `data/states.json`. Each state has its own source links. Ask Claude to re-read them from the official tables each January and October, then run `npm test` and `npm run build`. Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa are there too, marked `"territory": true`. Their programs differ from the states (for example, Puerto Rico has a food block grant instead of SNAP), so each one also has its own `src` list of official pages and `glance` notes in plain words. Re-read those pages at the same time and update the numbers and the dates in the notes. Puerto Rico's own work credit (`localEitc`) changes each February, when Puerto Rico's tax agency, Hacienda, publishes a bulletin.
 
 ## Optional: count visits without tracking people
 

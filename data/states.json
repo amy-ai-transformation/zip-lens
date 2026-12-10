@@ -969,6 +969,463 @@
    "ccdfChecked": false,
    "minWageNote": "Wyoming’s own minimum is $5.15, but employers covered by the federal law must pay $7.25.",
    "eitc": null
+  },
+  "PR": {
+   "medicaidParents": null,
+   "medicaidAdults": null,
+   "snapGross": null,
+   "snapListed": false,
+   "minWage": 10.5,
+   "housingWage": 11.57,
+   "fmr2": 602,
+   "tanfMax": null,
+   "tanfPct": null,
+   "ccdfMonthly": null,
+   "ccdfPctSmi": null,
+   "eitc": null,
+   "name": "Puerto Rico",
+   "territory": true,
+   "medicaidMonthly": [
+    1835,
+    2489,
+    3142,
+    3795
+   ],
+   "medicaidAsOf": "April 1, 2026 to April 2027",
+   "localEitc": {
+    "name": "Puerto Rico’s Crédito por Trabajo",
+    "year": 2025,
+    "max": [
+     1794,
+     4186,
+     6576,
+     7774
+    ],
+    "single": [
+     31090,
+     37081,
+     44237,
+     47833
+    ],
+    "joint": [
+     33490,
+     41861,
+     49027,
+     52623
+    ],
+    "asOf": "Hacienda bulletin BI RI 26-01, February 17, 2026"
+   },
+   "glance": [
+    [
+     "Poverty line",
+     "HHS says its poverty guidelines are not defined for Puerto Rico. Each federal program that serves Puerto Rico decides which figures to use. The WIC income table applies the figures for the 48 states and DC to every territory, so this page uses those figures as a yardstick."
+    ],
+    [
+     "Food help (NAP, not SNAP)",
+     "Puerto Rico does not have SNAP. It gets a fixed yearly block grant for its own Nutrition Assistance Program (NAP), $2,978,891,000 in fiscal year 2026. USDA says NAP works much like SNAP, but its maximum income limit and benefits are lower, there is no gross income test, and Puerto Rico must set eligibility and benefits to stay within the grant. USDA’s page does not print NAP’s income limits, so no food help line is shown. (USDA NAP summary, updated March 30, 2026.)"
+    ],
+    [
+     "Medicaid",
+     "Medicaid.gov lists Puerto Rico’s Medicaid income levels for April 1, 2026 to April 2027 as $1,835 a month for one person, $2,489 for two, $3,142 for three and $3,795 for four, and higher CHIP levels for children. The page does not say which adult groups the levels cover, so the chart shows one Medicaid line for households of up to four. Unlike a state, Puerto Rico gets federal Medicaid money only up to a yearly cap, at a 76% federal share through September 30, 2027."
+    ],
+    [
+     "Cash aid (TANF)",
+     "Puerto Rico runs a TANF cash aid program, according to the Congressional Research Service. The NCCP table of maximum benefits used for the states covers only the 50 states and DC, so no amount is shown here."
+    ],
+    [
+     "Earned income tax credit",
+     "The IRS says a bona fide resident of Puerto Rico generally cannot claim the federal earned income credit on a U.S. return, so the federal EITC line is replaced by Puerto Rico’s own Crédito por Trabajo. Puerto Rico’s tax agency, Hacienda, set its 2025 amounts in a bulletin dated February 17, 2026: up to $1,794 with no children and up to $7,774 with three or more. Since 2021, federal law repays Puerto Rico for part of this credit. Families with children may also claim the federal additional child tax credit."
+    ],
+    [
+     "Housing cost",
+     "The National Low Income Housing Coalition’s Out of Reach 2026 report puts Puerto Rico’s fair market rent for a two-bedroom home at $602 a month, which takes $11.57 an hour, or $24,072 a year, at 30% of income."
+    ],
+    [
+     "Child care help",
+     "The Office of Child Care table of starting income limits covers the states and DC only, so no child care line is shown for Puerto Rico."
+    ]
+   ],
+   "src": [
+    [
+     "USDA, Puerto Rico Nutrition Assistance Program summary",
+     "https://www.fna.usda.gov/nap/pr/summary"
+    ],
+    [
+     "Medicaid.gov, Puerto Rico overview",
+     "https://medicaid.gov/state-overviews/puerto-rico.html"
+    ],
+    [
+     "IRS, tax credits for bona fide residents of Puerto Rico",
+     "https://www.irs.gov/individuals/bona-fide-residents-of-the-commonwealth-of-puerto-rico-tax-credits"
+    ],
+    [
+     "Hacienda, Crédito por Trabajo inflation adjustment for 2025 (BI RI 26-01)",
+     "https://hacienda.pr.gov/sites/default/files/publicaciones/2026/02/bi_ri_26-01_ajuste_por_inflacion_al_credito_por_trabajo_para_el_ano_2025_signed.pdf"
+    ],
+    [
+     "National Low Income Housing Coalition, Out of Reach 2026: Puerto Rico",
+     "https://nlihc.org/sites/default/files/oor/2026-OOR-PR.pdf"
+    ],
+    [
+     "26 U.S. Code 7530, payments to the territories for their earned income credits",
+     "https://www.law.cornell.edu/uscode/text/26/7530"
+    ],
+    [
+     "Congressional Research Service, TANF block grant primer (R48413)",
+     "https://www.everycrsreport.com/files/2025-03-25_R48413_e8b36f6f4148006571f895de1904c71131d4ffba.html"
+    ],
+    [
+     "Department of Labor, consolidated minimum wage table, effective July 1, 2026",
+     "https://www.dol.gov/agencies/whd/mw-consolidated"
+    ],
+    [
+     "HHS, poverty guidelines (not defined for the territories)",
+     "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines"
+    ],
+    [
+     "Federal Register, WIC income eligibility guidelines 2026 to 2027 (one table for the 48 states, DC, Guam and the territories)",
+     "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+    ],
+    [
+     "Office of Child Care, CCDF family income eligibility levels by state (states and DC only)",
+     "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf"
+    ]
+   ]
+  },
+  "GU": {
+   "medicaidParents": null,
+   "medicaidAdults": null,
+   "snapGross": 165,
+   "snapListed": true,
+   "minWage": 9.25,
+   "housingWage": null,
+   "fmr2": null,
+   "tanfMax": null,
+   "tanfPct": null,
+   "ccdfMonthly": null,
+   "ccdfPctSmi": null,
+   "eitc": null,
+   "name": "Guam",
+   "territory": true,
+   "snapNote": "USDA’s fiscal year 2027 table uses the same income limits for Guam as for the 48 states and DC, and Guam’s maximum monthly benefit is higher, $1,191 for a household of three from October 1, 2026.",
+   "glance": [
+    [
+     "Poverty line",
+     "HHS says its poverty guidelines are not defined for Guam. Each federal program that serves Guam decides which figures to use. The WIC income table applies the figures for the 48 states and DC to every territory, so this page uses those figures as a yardstick."
+    ],
+    [
+     "Medicaid",
+     "Medicaid.gov lists Guam’s Medicaid income levels as $1,967 a month for a household of three, plus $406 for each added person, but the page gives no date for them and its other figures are from 2021, so no Medicaid line is shown. Guam’s federal Medicaid money is capped each year."
+    ],
+    [
+     "Cash aid (TANF)",
+     "Guam runs a TANF cash aid program, according to the Congressional Research Service. The NCCP table of maximum benefits covers only the 50 states and DC, so no amount is shown here."
+    ],
+    [
+     "Earned income tax credit",
+     "Guam runs its own income tax as a copy of the federal tax code (a “mirror code”), so the earned income credit there is claimed on a local return, not a U.S. one. Since 2021, federal law (26 U.S.C. 7530) repays Guam for the cost of that credit. This page does not show a credit line for Guam, because it has not read the local tax forms."
+    ],
+    [
+     "Housing cost",
+     "The Out of Reach report used for the states does not cover Guam. HUD publishes a fair market rent for Guam."
+    ],
+    [
+     "Child care help",
+     "The Office of Child Care table of starting income limits covers the states and DC only, so no child care line is shown for Guam."
+    ]
+   ],
+   "src": [
+    [
+     "Medicaid.gov, Guam overview",
+     "https://medicaid.gov/state-overviews/guam.html"
+    ],
+    [
+     "USDA, SNAP cost-of-living adjustments for fiscal year 2027",
+     "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf"
+    ],
+    [
+     "USDA, SNAP broad-based categorical eligibility by state",
+     "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+    ],
+    [
+     "26 U.S. Code 7530, payments to the territories for their earned income credits",
+     "https://www.law.cornell.edu/uscode/text/26/7530"
+    ],
+    [
+     "Congressional Research Service, TANF block grant primer (R48413)",
+     "https://www.everycrsreport.com/files/2025-03-25_R48413_e8b36f6f4148006571f895de1904c71131d4ffba.html"
+    ],
+    [
+     "HUD, fair market rents",
+     "https://www.huduser.gov/portal/datasets/fmr.html"
+    ],
+    [
+     "Department of Labor, consolidated minimum wage table, effective July 1, 2026",
+     "https://www.dol.gov/agencies/whd/mw-consolidated"
+    ],
+    [
+     "HHS, poverty guidelines (not defined for the territories)",
+     "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines"
+    ],
+    [
+     "Federal Register, WIC income eligibility guidelines 2026 to 2027 (one table for the 48 states, DC, Guam and the territories)",
+     "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+    ],
+    [
+     "Office of Child Care, CCDF family income eligibility levels by state (states and DC only)",
+     "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf"
+    ]
+   ]
+  },
+  "VI": {
+   "medicaidParents": null,
+   "medicaidAdults": null,
+   "snapGross": 200,
+   "snapListed": true,
+   "minWage": 10.5,
+   "housingWage": null,
+   "fmr2": null,
+   "tanfMax": null,
+   "tanfPct": null,
+   "ccdfMonthly": null,
+   "ccdfPctSmi": null,
+   "eitc": null,
+   "name": "U.S. Virgin Islands",
+   "territory": true,
+   "snapNote": "USDA’s fiscal year 2027 table uses the same income limits for the U.S. Virgin Islands as for the 48 states and DC. The maximum monthly benefit is $1,039 for a household of three from October 1, 2026.",
+   "glance": [
+    [
+     "Poverty line",
+     "HHS says its poverty guidelines are not defined for the U.S. Virgin Islands. Each federal program that serves the U.S. Virgin Islands decides which figures to use. The WIC income table applies the figures for the 48 states and DC to every territory, so this page uses those figures as a yardstick."
+    ],
+    [
+     "Medicaid",
+     "Medicaid.gov says the U.S. Virgin Islands set Medicaid limits by a local poverty level, not the federal one. Its table, $2,209 a month for a household of three, is dated April 2017, so no Medicaid line is shown. Federal Medicaid money for the islands is capped each year."
+    ],
+    [
+     "Cash aid (TANF)",
+     "The U.S. Virgin Islands run a TANF cash aid program, according to the Congressional Research Service. The NCCP table of maximum benefits covers only the 50 states and DC, so no amount is shown here."
+    ],
+    [
+     "Earned income tax credit",
+     "The U.S. Virgin Islands run their own income tax as a copy of the federal tax code (a “mirror code”), so the earned income credit there is claimed on a local return, not a U.S. one. Since 2021, federal law (26 U.S.C. 7530) repays the U.S. Virgin Islands for the cost of that credit. This page does not show a credit line for the U.S. Virgin Islands, because it has not read the local tax forms."
+    ],
+    [
+     "Housing cost",
+     "The Out of Reach report used for the states does not cover the U.S. Virgin Islands. HUD publishes fair market rents for St. Croix and for St. Thomas and St. John."
+    ],
+    [
+     "Child care help",
+     "The Office of Child Care table of starting income limits covers the states and DC only, so no child care line is shown for the U.S. Virgin Islands."
+    ]
+   ],
+   "src": [
+    [
+     "Medicaid.gov, U.S. Virgin Islands overview",
+     "https://www.medicaid.gov/state-overviews/usvi.html"
+    ],
+    [
+     "USDA, SNAP cost-of-living adjustments for fiscal year 2027",
+     "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf"
+    ],
+    [
+     "USDA, SNAP broad-based categorical eligibility by state",
+     "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+    ],
+    [
+     "26 U.S. Code 7530, payments to the territories for their earned income credits",
+     "https://www.law.cornell.edu/uscode/text/26/7530"
+    ],
+    [
+     "Congressional Research Service, TANF block grant primer (R48413)",
+     "https://www.everycrsreport.com/files/2025-03-25_R48413_e8b36f6f4148006571f895de1904c71131d4ffba.html"
+    ],
+    [
+     "HUD, fair market rents",
+     "https://www.huduser.gov/portal/datasets/fmr.html"
+    ],
+    [
+     "Department of Labor, consolidated minimum wage table, effective July 1, 2026",
+     "https://www.dol.gov/agencies/whd/mw-consolidated"
+    ],
+    [
+     "HHS, poverty guidelines (not defined for the territories)",
+     "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines"
+    ],
+    [
+     "Federal Register, WIC income eligibility guidelines 2026 to 2027 (one table for the 48 states, DC, Guam and the territories)",
+     "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+    ],
+    [
+     "Office of Child Care, CCDF family income eligibility levels by state (states and DC only)",
+     "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf"
+    ]
+   ]
+  },
+  "MP": {
+   "medicaidParents": null,
+   "medicaidAdults": null,
+   "snapGross": null,
+   "snapListed": false,
+   "minWage": 7.25,
+   "housingWage": null,
+   "fmr2": null,
+   "tanfMax": null,
+   "tanfPct": null,
+   "ccdfMonthly": null,
+   "ccdfPctSmi": null,
+   "eitc": null,
+   "name": "Northern Mariana Islands",
+   "territory": true,
+   "minWageNote": "The Department of Labor lists the Northern Mariana Islands at the federal minimum of $7.25.",
+   "glance": [
+    [
+     "Poverty line",
+     "HHS says its poverty guidelines are not defined for the Northern Mariana Islands. Each federal program that serves the Northern Mariana Islands decides which figures to use. The WIC income table applies the figures for the 48 states and DC to every territory, so this page uses those figures as a yardstick."
+    ],
+    [
+     "Food help (NAP, not SNAP)",
+     "The Northern Mariana Islands do not have SNAP. They get a fixed yearly block grant for their own Nutrition Assistance Program, $53,150,144 in fiscal year 2026. USDA says the rules are similar to SNAP, but the maximum income and benefit levels are lower, and 30% of each benefit comes as coupons for local foods. USDA’s page does not print the income limits, so no food help line is shown. (USDA, updated March 30, 2026.)"
+    ],
+    [
+     "Medicaid",
+     "Medicaid.gov says the Northern Mariana Islands follow the rules of Supplemental Security Income (SSI): people who get SSI qualify by applying, and others can qualify at up to 150% of the SSI income and resource limits. The page gives no table by household size, so no Medicaid line is shown. Federal Medicaid money is capped each year."
+    ],
+    [
+     "Cash aid (TANF)",
+     "The Congressional Research Service lists TANF programs in Puerto Rico, Guam and the U.S. Virgin Islands, and does not list one in the Northern Mariana Islands."
+    ],
+    [
+     "Earned income tax credit",
+     "The Northern Mariana Islands run their own income tax as a copy of the federal tax code (a “mirror code”), so the earned income credit there is claimed on a local return, not a U.S. one. Since 2021, federal law (26 U.S.C. 7530) repays the Northern Mariana Islands for the cost of that credit. This page does not show a credit line for the Northern Mariana Islands, because it has not read the local tax forms."
+    ],
+    [
+     "Housing cost",
+     "The Out of Reach report used for the states does not cover the Northern Mariana Islands."
+    ],
+    [
+     "Child care help",
+     "The Office of Child Care table of starting income limits covers the states and DC only, so no child care line is shown for the Northern Mariana Islands."
+    ]
+   ],
+   "src": [
+    [
+     "USDA, Northern Mariana Islands Nutrition Assistance Program summary",
+     "https://www.fna.usda.gov/nap/cnmi-summary"
+    ],
+    [
+     "Medicaid.gov, Northern Mariana Islands overview",
+     "https://medicaid.gov/state-overviews/cnmi.html"
+    ],
+    [
+     "26 U.S. Code 7530, payments to the territories for their earned income credits",
+     "https://www.law.cornell.edu/uscode/text/26/7530"
+    ],
+    [
+     "Congressional Research Service, TANF block grant primer (R48413)",
+     "https://www.everycrsreport.com/files/2025-03-25_R48413_e8b36f6f4148006571f895de1904c71131d4ffba.html"
+    ],
+    [
+     "Department of Labor, consolidated minimum wage table, effective July 1, 2026",
+     "https://www.dol.gov/agencies/whd/mw-consolidated"
+    ],
+    [
+     "HHS, poverty guidelines (not defined for the territories)",
+     "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines"
+    ],
+    [
+     "Federal Register, WIC income eligibility guidelines 2026 to 2027 (one table for the 48 states, DC, Guam and the territories)",
+     "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+    ],
+    [
+     "Office of Child Care, CCDF family income eligibility levels by state (states and DC only)",
+     "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf"
+    ]
+   ]
+  },
+  "AS": {
+   "medicaidParents": null,
+   "medicaidAdults": null,
+   "snapGross": null,
+   "snapListed": false,
+   "minWage": null,
+   "housingWage": null,
+   "fmr2": null,
+   "tanfMax": null,
+   "tanfPct": null,
+   "ccdfMonthly": null,
+   "ccdfPctSmi": null,
+   "eitc": null,
+   "name": "American Samoa",
+   "territory": true,
+   "glance": [
+    [
+     "Poverty line",
+     "HHS says its poverty guidelines are not defined for American Samoa. Each federal program that serves American Samoa decides which figures to use. The WIC income table applies the figures for the 48 states and DC to every territory, so this page uses those figures as a yardstick."
+    ],
+    [
+     "Food help (NAP, not SNAP)",
+     "American Samoa does not have SNAP. Its Nutrition Assistance Program, a fixed block grant of $11,739,000 in fiscal year 2026, serves only low-income people who are over 60, blind or disabled. USDA’s page does not print income limits, so no food help line is shown. (USDA, updated March 30, 2026.)"
+    ],
+    [
+     "Medicaid",
+     "Medicaid.gov says American Samoa does not decide Medicaid eligibility person by person. Instead, it estimates each year what share of its people are below a set income level, and federal money is paid on that basis, up to a yearly cap. So there is no income line to show."
+    ],
+    [
+     "Cash aid (TANF)",
+     "The Congressional Research Service says American Samoa can receive TANF money but has chosen not to."
+    ],
+    [
+     "Earned income tax credit",
+     "Federal law (26 U.S.C. 7530) requires American Samoa to have its own refundable earned income credit to receive federal repayment for it, up to $16 million a year. This page has not read American Samoa’s tax forms, so no credit line is shown."
+    ],
+    [
+     "Minimum wage",
+     "The Department of Labor says American Samoa has special minimum wage rates, set by industry, so no single minimum wage line is shown."
+    ],
+    [
+     "Housing cost",
+     "The Out of Reach report used for the states does not cover American Samoa."
+    ],
+    [
+     "Child care help",
+     "The Office of Child Care table of starting income limits covers the states and DC only, so no child care line is shown for American Samoa."
+    ]
+   ],
+   "src": [
+    [
+     "USDA, American Samoa Nutrition Assistance Program summary",
+     "https://www.fna.usda.gov/nap/american-samoa-summary"
+    ],
+    [
+     "Medicaid.gov, American Samoa overview",
+     "https://medicaid.gov/state-overviews/american-samoa.html"
+    ],
+    [
+     "Department of Labor, American Samoa minimum wage",
+     "https://www.dol.gov/agencies/whd/state/minimum-wage/american-samoa"
+    ],
+    [
+     "26 U.S. Code 7530, payments to the territories for their earned income credits",
+     "https://www.law.cornell.edu/uscode/text/26/7530"
+    ],
+    [
+     "Congressional Research Service, TANF block grant primer (R48413)",
+     "https://www.everycrsreport.com/files/2025-03-25_R48413_e8b36f6f4148006571f895de1904c71131d4ffba.html"
+    ],
+    [
+     "HHS, poverty guidelines (not defined for the territories)",
+     "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines"
+    ],
+    [
+     "Federal Register, WIC income eligibility guidelines 2026 to 2027 (one table for the 48 states, DC, Guam and the territories)",
+     "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+    ],
+    [
+     "Office of Child Care, CCDF family income eligibility levels by state (states and DC only)",
+     "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf"
+    ]
+   ]
   }
  }
 }
