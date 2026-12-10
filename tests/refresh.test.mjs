@@ -41,6 +41,23 @@ test('parseRows computes rates and margins', () => {
   assert.ok(r.baM > 0 && r.baM < 10);
 });
 
+test('parseRows computes rent burden, average commute, no-car share and earnings', () => {
+  const r = parseRows(fakeRows('32304', {
+    B25064_001E: 1100, B25064_001M: 40, B25070_001E: 1000, B25070_001M: 60, B25070_007E: 100, B25070_007M: 20, B25070_008E: 100, B25070_008M: 20,
+    B25070_009E: 100, B25070_009M: 20, B25070_010E: 200, B25070_010M: 30, B25070_011E: 0, B25070_011M: 10,
+    B08013_001E: 120000, B08013_001M: 6000, B08303_001E: 5000, B08303_001M: 200, B08201_001E: 4000, B08201_001M: 100, B08201_002E: 400, B08201_002M: 60,
+    B20002_001E: 30000, B20002_001M: 1500
+  }))['32304'];
+  assert.equal(r.rent, 1100);
+  assert.equal(r.rb, 50);
+  assert.equal(r.com, 24);
+  assert.ok(r.comM > 0 && r.comM < 3);
+  assert.equal(r.nov, 10);
+  assert.equal(r.earn, 30000);
+  // Missing pieces give null, not a wrong number.
+  assert.equal(parseRows(fakeRows('32305'))['32305'].rb, null);
+});
+
 test('parseRows turns Census "not available" codes into null', () => {
   const r = parseRows(fakeRows('94027', { B19013_001E: 250001, B19013_001M: -333333333 }))['94027'];
   assert.equal(r.inc, 250001);

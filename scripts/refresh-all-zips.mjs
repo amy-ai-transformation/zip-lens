@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { geoAlbersUsa } from 'd3-geo';
-import { parseRows, fileYear } from './refresh-census.mjs';
+import { parseRows, fileYear, apiUrl } from './refresh-census.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'zcta');
@@ -36,7 +36,8 @@ const GAZ = 'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gaze
 export const FIELDS = ['place', 'county', 'st', 'x', 'y',
   'pop', 'age', 'ageM', 'inc', 'incM', 'pci', 'pciM', 'pov', 'povM', 'povN', 'povNM', 'ba', 'baM',
   'mh', 'mhLo', 'mhHi', 'dep', 'depLo', 'depHi', 'bin', 'binLo', 'binHi',
-  'uni', 'uniLo', 'uniHi', 'dis', 'disLo', 'disHi', 'smk', 'smkLo', 'smkHi'];
+  'uni', 'uniLo', 'uniHi', 'dis', 'disLo', 'disHi', 'smk', 'smkLo', 'smkHi',
+  'rent', 'rentM', 'rb', 'rbM', 'com', 'comM', 'nov', 'novM', 'earn', 'earnM'];
 
 // CDC measure codes and the short names the page uses.
 export const MEASURES = { mh: 'mhlth', dep: 'depression', bin: 'binge', uni: 'access2', dis: 'disability', smk: 'csmoking' };
@@ -222,10 +223,7 @@ async function main() {
   const zipsFile = JSON.parse(readFileSync(join(root, 'data', 'zips.json'), 'utf8'));
   const year = process.env.ACS_YEAR ? Number(process.env.ACS_YEAR) : fileYear(zipsFile);
   console.log(`Census ACS ${year} 5-year, every ZIP area...`);
-  const vars = ['B01003_001', 'B01002_001', 'B19013_001', 'B19301_001', 'B17001_001', 'B17001_002',
-    'B15003_001', 'B15003_022', 'B15003_023', 'B15003_024', 'B15003_025'];
-  const get_ = ['NAME', ...vars.flatMap(v => [v + 'E', v + 'M'])].join(',');
-  const acsUrl = `https://api.census.gov/data/${year}/acs/acs5?` + new URLSearchParams({ get: get_, for: 'zip code tabulation area:*', key });
+  const acsUrl = apiUrl(['*'], key, year);
   const acs = parseRows(JSON.parse((await get(acsUrl)).toString('utf8')));
   console.log(`  ${Object.keys(acs).length} ZIP areas.`);
 

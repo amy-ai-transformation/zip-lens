@@ -19,7 +19,17 @@
    "povNM": 1497,
    "ba": 36.1,
    "baM": 3.4,
-   "note": "This is the highest poverty rate in the sample. In ZIPs next to large colleges, students who live off campus count in poverty statistics, which can push the rate up. This page does not test whether that applies here. Compare it with 32305 and 32312 in the same city."
+   "note": "This is the highest poverty rate in the sample. In ZIPs next to large colleges, students who live off campus count in poverty statistics, which can push the rate up. This page does not test whether that applies here. Compare it with 32305 and 32312 in the same city.",
+   "rent": 1176,
+   "rentM": 34,
+   "rb": 68.7,
+   "rbM": 4.5,
+   "com": 20.4,
+   "comM": 2.9,
+   "nov": 12.3,
+   "novM": 2.4,
+   "earn": 14638,
+   "earnM": 1695
   },
   {
    "z": "32305",
@@ -37,7 +47,17 @@
    "povN": 4001,
    "povNM": 913,
    "ba": 19.6,
-   "baM": 3.2
+   "baM": 3.2,
+   "rent": 998,
+   "rentM": 104,
+   "rb": 54.8,
+   "rbM": 13.5,
+   "com": 22.4,
+   "comM": 4.3,
+   "nov": 9.8,
+   "novM": 3.3,
+   "earn": 34591,
+   "earnM": 4925
   },
   {
    "z": "32312",
@@ -55,7 +75,17 @@
    "povN": 1666,
    "povNM": 543,
    "ba": 61.6,
-   "baM": 2.3
+   "baM": 2.3,
+   "rent": 1495,
+   "rentM": 156,
+   "rb": 62.4,
+   "rbM": 11.8,
+   "com": 24.8,
+   "comM": 2.6,
+   "nov": 2.6,
+   "novM": 1,
+   "earn": 56761,
+   "earnM": 3817
   },
   {
    "z": "48205",
@@ -73,7 +103,17 @@
    "povN": 11199,
    "povNM": 1682,
    "ba": 9.6,
-   "baM": 1.8
+   "baM": 1.8,
+   "rent": 1215,
+   "rentM": 43,
+   "rb": 64.3,
+   "rbM": 4,
+   "com": 24.6,
+   "comM": 3.5,
+   "nov": 18.1,
+   "novM": 3.6,
+   "earn": 29419,
+   "earnM": 2399
   },
   {
    "z": "41701",
@@ -92,7 +132,17 @@
    "povNM": 1043,
    "ba": 18.3,
    "baM": 2.9,
-   "note": "The CDC data set had no mental health, depression or drinking estimates for this ZIP in the CDC 2025 release. That is a gap in the source, not a finding about the people who live here."
+   "note": "The CDC data set had no mental health, depression or drinking estimates for this ZIP in the CDC 2025 release. That is a gap in the source, not a finding about the people who live here.",
+   "rent": 821,
+   "rentM": 69,
+   "rb": 65,
+   "rbM": 9.4,
+   "com": 20.7,
+   "comM": 4.9,
+   "nov": 8.5,
+   "novM": 2.4,
+   "earn": 33927,
+   "earnM": 5356
   },
   {
    "z": "87420",
@@ -111,7 +161,17 @@
    "povNM": 497,
    "ba": 10.2,
    "baM": 2.2,
-   "note": "This ZIP is in the Navajo Nation. Tribal governments publish their own data and run their own programs, which this lookup does not include."
+   "note": "This ZIP is in the Navajo Nation. Tribal governments publish their own data and run their own programs, which this lookup does not include.",
+   "rent": 692,
+   "rentM": 35,
+   "rb": 34.3,
+   "rbM": 9.8,
+   "com": 32,
+   "comM": 5.8,
+   "nov": 9.3,
+   "novM": 2.6,
+   "earn": 31875,
+   "earnM": 2306
   },
   {
    "z": "78520",
@@ -129,7 +189,17 @@
    "povN": 14800,
    "povNM": 1682,
    "ba": 23.9,
-   "baM": 2.1
+   "baM": 2.1,
+   "rent": 865,
+   "rentM": 50,
+   "rb": 49.3,
+   "rbM": 5.1,
+   "com": 22.5,
+   "comM": 1.9,
+   "nov": 11,
+   "novM": 1.9,
+   "earn": 29071,
+   "earnM": 1443
   },
   {
    "z": "10451",
@@ -146,7 +216,17 @@
    "povN": 16908,
    "povNM": 2065,
    "ba": 22.1,
-   "baM": 2.2
+   "baM": 2.2,
+   "rent": 1330,
+   "rentM": 47,
+   "rb": 62.3,
+   "rbM": 5,
+   "com": 42.1,
+   "comM": 6.3,
+   "nov": 77.3,
+   "novM": 2.3,
+   "earn": 37631,
+   "earnM": 5186
   },
   {
    "z": "60624",
@@ -163,7 +243,17 @@
    "povN": 11787,
    "povNM": 1628,
    "ba": 13.6,
-   "baM": 2.1
+   "baM": 2.1,
+   "rent": 1167,
+   "rentM": 46,
+   "rb": 68,
+   "rbM": 6.2,
+   "com": 32.9,
+   "comM": 5.5,
+   "nov": 33.6,
+   "novM": 4,
+   "earn": 32922,
+   "earnM": 2613
   },
   {
    "z": "90011",
@@ -180,7 +270,17 @@
    "povN": 24383,
    "povNM": 2054,
    "ba": 7.4,
-   "baM": 1
+   "baM": 1,
+   "rent": 1542,
+   "rentM": 61,
+   "rb": 62.4,
+   "rbM": 3,
+   "com": 32.8,
+   "comM": 2,
+   "nov": 14.3,
+   "novM": 2,
+   "earn": 30046,
+   "earnM": 817
   },
   {
    "z": "39203",
@@ -197,7 +297,17 @@
    "povN": 1411,
    "povNM": 364,
    "ba": 17.1,
-   "baM": 4.1
+   "baM": 4.1,
+   "rent": 735,
+   "rentM": 24,
+   "rb": 65.4,
+   "rbM": 15.8,
+   "com": 21.5,
+   "comM": 7.9,
+   "nov": 22.4,
+   "novM": 11.2,
+   "earn": 17642,
+   "earnM": 3789
   },
   {
    "z": "94027",
@@ -215,7 +325,16 @@
    "povNM": 219,
    "ba": 83.2,
    "baM": 6.6,
-   "note": "Median household income is top-coded. The Census reports $250,001 to mean “$250,001 or more”, so the true median is higher."
+   "note": "Median household income is top-coded. The Census reports $250,001 to mean “$250,001 or more”, so the true median is higher.",
+   "rent": 3501,
+   "rb": 21.6,
+   "rbM": 15.8,
+   "com": 23.1,
+   "comM": 5.5,
+   "nov": 1.7,
+   "novM": 1.4,
+   "earn": 112109,
+   "earnM": 10544
   },
   {
    "z": "57770",
@@ -233,7 +352,17 @@
    "povNM": 594,
    "ba": 13.2,
    "baM": 6,
-   "note": "This ZIP is on or near the Pine Ridge Reservation. Estimates for small reservation communities can be unstable, and the income margin here is about ±$13,000. Check before quoting. Tribal governments publish their own data."
+   "note": "This ZIP is on or near the Pine Ridge Reservation. Estimates for small reservation communities can be unstable, and the income margin here is about ±$13,000. Check before quoting. Tribal governments publish their own data.",
+   "rent": 746,
+   "rentM": 162,
+   "rb": 20.7,
+   "rbM": 24.6,
+   "com": 12.1,
+   "comM": 6,
+   "nov": 17.8,
+   "novM": 9,
+   "earn": 35833,
+   "earnM": 9851
   },
   {
    "z": "36701",
@@ -250,7 +379,17 @@
    "povN": 6376,
    "povNM": 967,
    "ba": 22,
-   "baM": 3
+   "baM": 3,
+   "rent": 727,
+   "rentM": 94,
+   "rb": 70.1,
+   "rbM": 11.5,
+   "com": 24.4,
+   "comM": 3.6,
+   "nov": 12.5,
+   "novM": 3,
+   "earn": 28121,
+   "earnM": 2746
   },
   {
    "z": "38614",
@@ -267,7 +406,17 @@
    "povN": 5736,
    "povNM": 859,
    "ba": 19.9,
-   "baM": 3.2
+   "baM": 3.2,
+   "rent": 773,
+   "rentM": 45,
+   "rb": 54.3,
+   "rbM": 9.3,
+   "com": 18.1,
+   "comM": 3.1,
+   "nov": 15.4,
+   "novM": 3.4,
+   "earn": 27519,
+   "earnM": 3639
   },
   {
    "z": "93706",
@@ -284,7 +433,17 @@
    "povN": 15237,
    "povNM": 1582,
    "ba": 9.4,
-   "baM": 1.3
+   "baM": 1.3,
+   "rent": 1193,
+   "rentM": 63,
+   "rb": 63.9,
+   "rbM": 5.6,
+   "com": 22.8,
+   "comM": 3,
+   "nov": 12.7,
+   "novM": 2.2,
+   "earn": 28590,
+   "earnM": 1994
   },
   {
    "z": "63106",
@@ -301,7 +460,17 @@
    "povN": 3160,
    "povNM": 820,
    "ba": 19.3,
-   "baM": 7.4
+   "baM": 7.4,
+   "rent": 773,
+   "rentM": 107,
+   "rb": 53.1,
+   "rbM": 9,
+   "com": 25.4,
+   "comM": 12.9,
+   "nov": 45.1,
+   "novM": 7.2,
+   "earn": 27650,
+   "earnM": 6264
   },
   {
    "z": "19134",
@@ -319,7 +488,17 @@
    "povNM": 3022,
    "ba": 20.5,
    "baM": 3,
-   "note": "The CDC data set had no mental health, depression or drinking estimates for this ZIP in the CDC 2025 release. That is a gap in the source, not a finding about the people who live here."
+   "note": "The CDC data set had no mental health, depression or drinking estimates for this ZIP in the CDC 2025 release. That is a gap in the source, not a finding about the people who live here.",
+   "rent": 1174,
+   "rentM": 61,
+   "rb": 57.7,
+   "rbM": 4.3,
+   "com": 29,
+   "comM": 4.6,
+   "nov": 33.4,
+   "novM": 4.1,
+   "earn": 39484,
+   "earnM": 2663
   },
   {
    "z": "85040",
@@ -336,7 +515,17 @@
    "povN": 7860,
    "povNM": 1330,
    "ba": 15.4,
-   "baM": 2.4
+   "baM": 2.4,
+   "rent": 1259,
+   "rentM": 75,
+   "rb": 47.3,
+   "rbM": 4.9,
+   "com": 26.5,
+   "comM": 3.4,
+   "nov": 11.5,
+   "novM": 3.2,
+   "earn": 38120,
+   "earnM": 2107
   },
   {
    "z": "30032",
@@ -353,7 +542,17 @@
    "povN": 6887,
    "povNM": 1241,
    "ba": 30.4,
-   "baM": 2
+   "baM": 2,
+   "rent": 1486,
+   "rentM": 43,
+   "rb": 61.9,
+   "rbM": 6.1,
+   "com": 31.9,
+   "comM": 3.8,
+   "nov": 10.5,
+   "novM": 2,
+   "earn": 38337,
+   "earnM": 3193
   }
  ]
 }
