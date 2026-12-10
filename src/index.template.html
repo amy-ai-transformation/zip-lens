@@ -108,6 +108,9 @@ label.lab, .lab { font-weight: 700; font-size: 0.9rem; }
 .gap14 { margin-top: 14px; }
 
 .zips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.mine { display: flex; gap: 4px; }
+.mine > .btn:first-child { flex: 1; min-width: 0; }
+.mine > .btn.rm { flex: 0 0 auto; padding: 0 12px; font-size: 1.2rem; }
 .zgroup { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 8px 0; }
 .finder { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 8px; }
 .msg { min-height: 1.5em; font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
@@ -1682,7 +1685,7 @@ function renderButtons() {
   document.getElementById('zipbtns').innerHTML =
     '<div class="zgroup">Pilot cities</div><div class="zips">' + Z.filter(d => d.pilot).map(b).join('') + '</div>' +
     '<div class="zgroup">Added samples</div><div class="zips">' + Z.filter(d => !d.pilot).map(b).join('') + '</div>' +
-    (MINE.length ? '<div class="zgroup">Your ZIP codes (in the comparisons below)</div><div class="zips">' + MINE.map(z => BYZ[z]).filter(Boolean).map(d => b(d) + '<button class="btn" type="button" data-unmine="' + d.z + '" aria-label="Remove ' + d.z + ' from the comparisons" title="Remove from the comparisons">&times;</button>').join('') + '</div>' : '');
+    (MINE.length ? '<div class="zgroup">Your ZIP codes (in the comparisons below)</div><div class="zips">' + MINE.map(z => BYZ[z]).filter(Boolean).map(d => '<div class="mine">' + b(d) + '<button class="btn rm" type="button" data-unmine="' + d.z + '" aria-label="Remove ' + d.z + ' from the comparisons" title="Remove from the comparisons">&times;</button></div>').join('') + '</div>' : '');
 }
 function renderReadout() {
   const d = BYZ[sel];

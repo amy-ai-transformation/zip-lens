@@ -160,6 +160,13 @@ test('all ZIPs: the page looks up a ZIP outside the sample and shows it', async 
   // Every source behind an any-ZIP readout is linked.
   for (const link of ['census.gov/data/developers/data-sets/acs-5year.html', 'data.census.gov/profile?g=860XX00US62702', 'relationship-files.2020.html', 'gazetteer-files.html']) assert.ok(el('readout').innerHTML.includes(link), link);
   assert.ok(el('health').innerHTML.includes('data.cdc.gov/d/kee5-23sr'));
+  // A looked-up ZIP joins the comparisons: the table, the ranked dashboard and the map.
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(MINE)', ctx)), ['62702']);
+  assert.match(el('tbl').innerHTML, /data-z="62702"/);
+  assert.match(el('dboard').innerHTML, /62702, yours/);
+  assert.match(el('zipbtns').innerHTML, /data-unmine="62702"/);
+  vm.runInContext("removeMine('62702')", ctx);
+  assert.doesNotMatch(el('tbl').innerHTML, /data-z="62702"/);
   vm.runInContext("lookup('62799')", ctx);
   await new Promise(r => setTimeout(r, 20));
   assert.match(el('msg').textContent, /62799 has no Census ZIP area/);
