@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { moeProportion, moeSum, parseRows, compare, applyChanges, apiUrl, applyTrend, trendPeriod, fileYear, latestYear } from '../scripts/refresh-census.mjs';
-import { buildPage, safeJson, acsYear, fillYears } from '../scripts/build-site.mjs';
+import { buildPage, safeJson, acsYear, fillYears, censusRefreshed } from '../scripts/build-site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'data', 'zips.json'), 'utf8'));
@@ -136,6 +136,18 @@ test('year: the page text follows the data year', () => {
   assert.equal(fillYears(tpl, { vintage: 'ACS 2024 5-year estimates' }), 'ACS 2024 5-year, averages 2020 to 2024.');
   assert.equal(fillYears(tpl, { vintage: 'ACS 2025 5-year estimates' }), 'ACS 2025 5-year, averages 2021 to 2025.');
   assert.throws(() => fillYears(tpl, {}), /vintage/);
+});
+
+test('date: the page says when the Census figures were last pulled, and no longer credits Census Reporter', () => {
+  assert.equal(censusRefreshed({ source: 'Values from the Census Bureau API (ACS 2024 5-year), refreshed 2026-12-10.' }), '2026-12-10');
+  assert.equal(censusRefreshed({}), null);
+  assert.equal(fillYears('updated __CENSUS_REFRESHED__', { source: 'refreshed 2027-01-01.' }), 'updated 2027-01-01');
+  assert.throws(() => fillYears('updated __CENSUS_REFRESHED__', {}), /refreshed/);
+  const tpl = readFileSync(join(root, 'src', 'index.template.html'), 'utf8');
+  assert.ok(tpl.includes('__CENSUS_REFRESHED__'));
+  assert.doesNotMatch(tpl, /read from Census Reporter|via Census Reporter|as shown on <a[^>]*>Census Reporter|5-yr, Census Reporter/);
+  const built = buildPage(tpl, { ...data, source: 'Values from the Census Bureau API (ACS 2024 5-year), refreshed 2027-02-01.' }, {}, {});
+  assert.ok(!built.includes('__CENSUS_REFRESHED__') && built.includes('2027-02-01'));
 });
 
 test('year: the template has no hard-coded Census survey year', () => {
