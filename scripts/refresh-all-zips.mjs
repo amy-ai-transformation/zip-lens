@@ -8,7 +8,7 @@
 //   1. Census ACS 5-year, every ZCTA in one request. Needs CENSUS_API_KEY. Same figures and year as data/zips.json.
 //   2. CDC PLACES, ZCTA data (GIS friendly format). No key. The dataset id is in PLACES_DATASET below.
 //   3. Census 2020 relationship files, ZCTA to county and ZCTA to place, for "Town, ST" and the county name.
-//   4. Census 2020 Gazetteer, for the point used to draw the map dot.
+//   4. Census 2024 Gazetteer, for the point used to draw the map dot.
 //
 // Output: data/zcta/meta.json, plus one file per first three digits of the ZIP code (data/zcta/323.json holds
 // 32301 to 32399). The page downloads only the one small file it needs. The key never leaves the GitHub job.
@@ -29,7 +29,8 @@ const OUT = join(root, 'data', 'zcta');
 export const PLACES_DATASET = process.env.PLACES_DATASET || 'kee5-23sr';
 export const PLACES_RELEASE = process.env.PLACES_RELEASE || '2025';
 const REL = 'https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/';
-const GAZ = 'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_zcta_national.zip';
+// The 2020 Gazetteer still used 2010 ZIP areas; 2022 and later use the 2020 areas that the ACS uses.
+const GAZ = 'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip';
 
 // The field order of every row in the output files. The page reads this list from each file.
 export const FIELDS = ['place', 'county', 'st', 'x', 'y',
@@ -80,6 +81,9 @@ export function largestOverlap(rows, kind) {
   return best;
 }
 
+// County FIPS codes of the five boroughs.
+const NYC_BOROUGHS = { '36005': 'Bronx', '36047': 'Brooklyn', '36061': 'Manhattan', '36081': 'Queens', '36085': 'Staten Island' };
+
 // Turns the county and place overlaps into a label such as "Tallahassee, FL" and "Leon County, FL".
 // A ZCTA with no town covering at least a tenth of its land gets its county name instead.
 export function labels(counties, places) {
@@ -88,7 +92,10 @@ export function labels(counties, places) {
     const st = STATE_FIPS[c.geoid.slice(0, 2)] || '';
     const p = places[z];
     const county = c.name + (st ? ', ' + st : '');
-    const place = p && p.share >= 0.1 ? cleanPlace(p.name) + (st ? ', ' + st : '') : county;
+    let town = p && p.share >= 0.1 ? cleanPlace(p.name) : null;
+    // New York City is one Census place. Name the borough instead, as people there do.
+    if (town === 'New York' && NYC_BOROUGHS[c.geoid]) town = NYC_BOROUGHS[c.geoid];
+    const place = town ? town + (st ? ', ' + st : '') : county;
     out[z] = { place, county, st };
   }
   return out;
@@ -232,7 +239,7 @@ async function main() {
   const geo = labels(counties, places);
   console.log(`  ${Object.keys(geo).length} ZIP areas with a county.`);
 
-  console.log('Census 2020 Gazetteer (map points)...');
+  console.log('Census 2024 Gazetteer (map points)...');
   const gaz = parseDelimited(unzipFirstText(await get(GAZ)), '\t');
   const points = {};
   for (const r of gaz) points[r.GEOID] = mapPoint(Number(r.INTPTLONG), Number(r.INTPTLAT));
@@ -258,7 +265,7 @@ async function main() {
   const meta = {
     acs: `ACS ${year} 5-year estimates`,
     places: `CDC PLACES, ZCTA data, ${PLACES_RELEASE} release (dataset ${PLACES_DATASET})`,
-    geo: 'Census 2020 ZCTA relationship files and 2020 Gazetteer',
+    geo: 'Census 2020 ZCTA relationship files and 2024 Gazetteer',
     refreshed: new Date().toISOString().slice(0, 10),
     zips: Object.keys(rows).length,
     withHealth: counts.health,

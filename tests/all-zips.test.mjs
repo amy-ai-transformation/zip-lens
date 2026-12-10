@@ -42,6 +42,8 @@ test('all ZIPs: each ZIP area takes the county and town that cover the most land
   assert.equal(Object.keys(c).length, 1);
   const l = labels({ ...c, 99999: { geoid: '02020', name: 'Anchorage Municipality' } }, p);
   assert.deepEqual(l['32304'], { place: 'Tallahassee, FL', county: 'Leon County, FL', st: 'FL' });
+  const ny = labels({ 10451: { geoid: '36005', name: 'Bronx County' } }, { 10451: { name: 'New York city', share: 0.9 } });
+  assert.equal(ny['10451'].place, 'Bronx, NY');
   // A town covering under a tenth of the land is not used as the label.
   assert.equal(l['99999'].place, 'Anchorage Municipality, AK');
 });
@@ -109,6 +111,7 @@ test('all ZIPs: the workflow refreshes every ZIP, skips without a key, and only 
   const yml = readFileSync(join(root, '.github', 'workflows', 'refresh-and-publish.yml'), 'utf8');
   const step = yml.split('- name: ').find(s => s.startsWith('Refresh every ZIP code'));
   assert.match(step, /if \[ -z "\$CENSUS_API_KEY" \]; then[\s\S]*exit 0[\s\S]*fi[\s\S]*node scripts\/refresh-all-zips\.mjs/);
+  assert.match(yml, /git add data\/\n\s+if ! git diff --cached --quiet/);
   assert.match(yml, /deploy:\n\s+needs: build\n(\s+#.*\n)?\s+if: github\.ref == 'refs\/heads\/main'/);
 });
 
