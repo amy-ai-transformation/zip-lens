@@ -1,0 +1,21 @@
+{
+  "name": "zip-lens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A ZIP code lookup for poverty, income and health figures, built from public data.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-site.mjs",
+    "refresh:dry": "node scripts/refresh-census.mjs --dry",
+    "refresh": "node scripts/refresh-census.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "pptxgenjs": "^4.0.1"
+  }
+}

@@ -1,0 +1,74 @@
+name: Refresh data and publish
+
+on:
+  schedule:
+    - cron: '17 9 1 * *'   # 9:17 UTC on the 1st of each month
+  workflow_dispatch:
+    inputs:
+      accept_changes:
+        description: 'Accept large shifts in the numbers after you have looked at them'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install packages
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Refresh Census data (monthly and manual runs only)
+        if: github.event_name != 'push'
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          # Until the CENSUS_API_KEY secret is added (START-HERE.md, Step 6), skip the refresh and publish the page as it is.
+          if [ -z "$CENSUS_API_KEY" ]; then
+            echo "::notice title=Census refresh skipped::There is no CENSUS_API_KEY secret yet, so the page was published with the numbers it already has. Add the secret to turn on the monthly refresh."
+            exit 0
+          fi
+          node scripts/refresh-census.mjs ${{ inputs.accept_changes && '--accept' || '' }}
+      - name: Save refreshed data
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet data/; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add data/
+            git commit -m "Refresh Census data"
+            git push
+          else
+            echo "No data changes."
+          fi
+      - name: Build site
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
