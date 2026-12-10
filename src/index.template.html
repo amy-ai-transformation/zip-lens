@@ -514,7 +514,6 @@ button.drow { cursor: pointer; }
     <h3>Not covered yet</h3>
     <p class="small muted">Each of these needs a source read before it goes in. They are queued, not skipped.</p>
     <ul class="plain">
-      <li>The 1975 Earned Income Tax Credit, the 1996 welfare law and the 2021 Child Tax Credit change.</li>
       <li>Flint, Hurricane Katrina and other disasters, and how recovery money reached some neighborhoods more than others.</li>
     </ul>
   </div>
@@ -1237,7 +1236,7 @@ const LENSES = [
 ];
 
 /* ---------- history ---------- */
-const ERAS = [['all','All eras'],['roots','Poor-law roots'],['after','After slavery'],['rights','Civil rights and voting'],['native','Native nations'],['rural','Rural, farm and farmworkers'],['industrial','Company towns'],['labor','Labor movement'],['depression','Depression and Dust Bowl'],['housing','Migration and housing'],['waronpoverty','War on Poverty'],['closures','Closures and pollution'],['faith','Faith and organizing'],['disaster','Disasters and public systems'],['crash','Crash and today']];
+const ERAS = [['all','All eras'],['roots','Poor-law roots'],['after','After slavery'],['rights','Civil rights and voting'],['native','Native nations'],['rural','Rural, farm and farmworkers'],['industrial','Company towns'],['labor','Labor movement'],['depression','Depression and Dust Bowl'],['housing','Migration and housing'],['waronpoverty','War on Poverty'],['safetynet','Safety net laws'],['closures','Closures and pollution'],['faith','Faith and organizing'],['disaster','Disasters and public systems'],['crash','Crash and today']];
 const CHK = {
   gov: ['Government source', 'gov'],
   doc: ['Primary document', 'doc'],
@@ -1459,6 +1458,11 @@ const H = [
       'Farm business debt rose from $52.3 billion in 1970 to $207.0 billion in 1983. The prime interest rate averaged 15.3% in 1980, and farm exports fell from a peak of $44 billion in 1981 to $26 billion in 1986.',
       'One agricultural bank failed in 1981. In 1985, 62 failed, more than half of all bank failures that year. The FDIC names speculative land buying, high inflation, easy credit, lending against collateral rather than cash flow, high interest rates, a strong dollar and surplus production among the causes.'],
     read:'This is a banking history. It measures farm income, land values, debt and bank failures, not the poverty or hardship of farm families.', src:[['FDIC, History of the Eighties: Lessons for the Future, Volume I (1997), Chapter 8: Banking and the Agricultural Problems of the 1980s','https://www.fdic.gov/resources/publications/history-eighties/volume-1/history-80s-volume-1-part2-08.pdf']]},
+  {id:'h57', year:'1975 to 1996', era:'safetynet', title:'The Earned Income Tax Credit', chk:'gov', pin:null, zip:null,
+    body:['The Tax Reduction Act of 1975 created the Earned Income Tax Credit (EITC) as a temporary credit, with a maximum of $400.',
+      'The Revenue Act of 1978 made it permanent and raised the maximum to $500. The Omnibus Budget Reconciliation Act of 1993 raised the maximum credit again, and the 1996 welfare law required Social Security numbers to claim it.',
+      'The IRS says four out of five eligible taxpayers receive the credit, and that it has played a crucial role in lifting millions of low- and moderate-income workers out of poverty.'],
+    read:'The IRS page was written for the credit’s 50th anniversary and shows no publication date. It gives no count of people who receive the credit, no dollar total and no poverty figure. The benefit lines on this page show today’s credit amounts by state.', src:[['IRS, 50 years of Earned Income Tax Credit','https://www.irs.gov/node/147271']]},
   {id:'h11', year:'1977', era:'closures', title:'Black Monday in Youngstown', chk:'inst', pin:'youngstown', zip:null,
     body:['The Clio entry on the Youngstown Historical Center of Industry and Labor says Youngstown Sheet and Tube closed its Campbell Works on September 19, 1977, “the day that 5,000 people lost their jobs.” The day is known locally as “Black Monday.”',
       'The entry adds that the closing “was just the beginning,” and that by the mid-1980s many steel mills along the Mahoning River “had gone dim.”'],
@@ -1475,6 +1479,11 @@ const H = [
       'In 2025 the public-sector rate was 32.9 percent and the private-sector rate was 5.9 percent. Median weekly earnings of full-time union members were $1,404, compared with $1,174 for nonunion workers.',
       'The release notes that October 2025 data were not collected because of the federal government shutdown, so the 2025 annual estimates are not strictly comparable with other years.'],
     read:'', src:[['Bureau of Labor Statistics, Union Members 2025 (February 18, 2026)','https://www.bls.gov/news.release/union2.nr0.htm']]},
+  {id:'h58', year:'1996', era:'safetynet', title:'The 1996 welfare law replaces AFDC with TANF', chk:'gov', pin:null, zip:null,
+    body:['The Personal Responsibility and Work Opportunity Reconciliation Act of 1996 repealed Aid to Families with Dependent Children (AFDC). The Social Security Administration’s historians call it the only program from the 1935 Social Security Act ever to be repealed. The House passed the final version on July 31, 1996, and the Senate on August 1.',
+      'The law replaced AFDC, the JOBS program and Emergency Assistance with the Temporary Assistance for Needy Families (TANF) block grant. Federal TANF funding is capped at $16.5 billion a year, which HHS describes as slightly above federal spending on the four programs in fiscal 1995.',
+      'It set a lifetime limit of five years (60 months) on federally funded assistance for a family with an adult, and work participation requirements that rose over time. States must keep spending at least 75% of what they spent in fiscal 1994, or 80% if they miss the work requirements.'],
+    read:'Neither source gives the date the law was signed or how many families received cash aid before and after it. Neither page shows a publication date. The audits section of this page has GAO’s findings on how TANF money is spent now.', src:[['Social Security Administration Historian’s Office, 1996 Welfare Amendments (vote tallies)','https://www.ssa.gov/history/tally1996.html'],['HHS Office of the Assistant Secretary for Planning and Evaluation, AFDC and TANF overview','https://aspe.hhs.gov/aid-families-dependent-children-afdc-temporary-assistance-needy-families-tanf-overview']]},
   {id:'h23', year:'2005 to 2015', era:'disaster', title:'Hurricane Katrina and concentrated poverty in New Orleans', chk:'inst', pin:'neworleans', zip:null,
     body:['A 2005 Brookings analysis found that, among the 50 largest cities, New Orleans had the second-highest share of its poor living in extreme-poverty neighborhoods, where over 40 percent of residents are below the poverty line. Only Fresno was higher.',
       'Brookings attributed part of the storm’s toll to “a long-standing policy of neglect toward the city’s most vulnerable residents,” especially low-income African Americans in poor health. It said people in high-poverty areas may have lacked information, private transportation to evacuate, and outside networks for shelter.',
@@ -1539,6 +1548,11 @@ const H = [
       'The Justice Department sued on the agency’s behalf. On November 29, 2022, a federal court entered an interim stipulated order agreed by the EPA, the Justice Department, the Mississippi State Department of Health and the city. It set a list of priority projects and appointed a third-party manager, Ted Henifin of JXN Water, Inc., to run a system with more than 71,000 water connections.',
       'The EPA says it awarded more than $148 million in emergency grants, with more than $100 million used so far on the emergency response and restoration. The Mississippi State Department of Health approved nearly $300 million from the Drinking Water State Revolving Fund for JXN Water’s capital projects.'],
     read:'The EPA page does not describe the August 2022 outage or say how many people the system serves.', src:[['U.S. Environmental Protection Agency, Jackson, MS Drinking Water','https://epa.gov/ms/jackson-ms-drinking-water']]},
+  {id:'h59', year:'2021 to 2022', era:'safetynet', title:'The 2021 Child Tax Credit and what followed', chk:'gov', pin:null, zip:null,
+    body:['The American Rescue Plan Act raised the Child Tax Credit for 2021 from $2,000 to $3,600 for each child under 6 and $3,000 for each child aged 6 to 17, and made it fully refundable, so families with little or no income tax could get all of it.',
+      'Under the Supplemental Poverty Measure, which counts tax credits and other aid, child poverty fell from 9.7% in 2020 to 5.2% in 2021, the lowest recorded level. The Census Bureau found the credit lifted 5.3 million people out of poverty in 2021, including 2.9 million children.',
+      'In 2022 the same measure of child poverty more than doubled, from 5.2% to 12.4%. Refundable tax credits moved 6.4 million people out of poverty in 2022, down from 9.6 million in 2021.'],
+    read:'The 2023 report does not say why child poverty rose, and neither source here says when the larger credit ended. In July 2026 the Bureau of Labor Statistics re-released poverty thresholds for 2019 to 2024 after finding coding errors, so these rates may be revised.', src:[['Census Bureau, Expansions to Child Tax Credit Contributed to 46% Decline in Child Poverty Since 2020, September 13, 2022','https://www.census.gov/library/stories/2022/09/record-drop-in-child-poverty.html'],['Census Bureau, Poverty in the United States: 2022 (P60-280), September 12, 2023','https://www.census.gov/library/publications/2023/demo/p60-280.html']]},
   {id:'h14', year:'2025', era:'crash', title:'Where the national numbers stand', chk:'gov', pin:null, zip:null,
     body:['The Census Bureau’s 2025 release puts the official poverty rate at 10.2%, down 0.5 percentage points. The supplemental poverty measure was 13.1%, which the release calls not statistically different from 2024.',
       'The Institute for Research on Poverty at the University of Wisconsin–Madison reproduces the figures: 34.5 million people under the official measure and 44.4 million under the supplemental measure. For people 65 and over it lists 15.4% on the supplemental measure against 9.8% on the official one.'],
