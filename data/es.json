@@ -107,7 +107,7 @@
 "Help, volunteering, partners": "Ayuda, voluntariado, aliados",
 "Share this view": "Compartir esta vista",
 "top-coded, see note": "truncado en el tope, vea la nota",
-"Or type a ZIP": "O escriba un código postal",
+"Or type any ZIP": "O escriba cualquier código postal",
 "ZIP Code Tabulation Area": "Área de tabulación de código postal (ZCTA)",
 "Bachelor’s degree or higher": "Licenciatura o más",
 "Adults reporting any disability": "Adultos con alguna discapacidad",
@@ -166,7 +166,7 @@
 "A ZIP code is a mail route. The Census Bureau publishes ZIP Code Tabulation Areas (ZCTAs) that approximate them. Boundaries do not match neighborhoods or census tracts.": "Un código postal es una ruta de correo. La Oficina del Censo publica Áreas de Tabulación de Códigos Postales (ZCTA) que los aproximan. Los límites no coinciden con los barrios ni con los distritos censales.",
 "In this sample, binge drinking is not higher where poverty is higher: the relationship is slightly negative. Poor mental health and disability track poverty most closely. See the scatter plot under Compare.": "En esta muestra, el consumo excesivo de alcohol no es mayor donde la pobreza es mayor: la relación es ligeramente negativa. La salud mental deficiente y la discapacidad siguen más de cerca a la pobreza. Vea el diagrama de dispersión en Comparar.",
 "Two layers are shown on this page. The rest say what they are, how local the data gets, and where to look. A ZIP sits inside a county, so county data is named here.": "En esta página se muestran dos capas. Las demás dicen qué son, qué tan local llega a ser el dato y dónde buscar. Un código postal está dentro de un condado, así que aquí se nombran los datos del condado.",
-"Twenty ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Seven belong to the five pilot cities. They are a sample, not a random draw.": "Veinte códigos postales elegidos para abarcar centros urbanos, un distrito universitario, condados de la región carbonífera y del Delta, comunidades tribales, la frontera y algunos de los lugares más ricos. Siete pertenecen a las cinco ciudades piloto. Son una muestra, no una selección al azar.",
+"Twenty ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Seven belong to the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.": "Veinte códigos postales elegidos para abarcar centros urbanos, un distrito universitario, condados de la región carbonífera y del Delta, comunidades tribales, la frontera y algunos de los lugares más ricos. Siete pertenecen a las cinco ciudades piloto. Son una muestra, no una selección al azar. También puede escribir cualquier código postal de EE. UU. para ver sus cifras del Censo y de los CDC.",
 "Department of Labor and Census, Wayne County, MI": "Departamento de Trabajo y Censo, condado de Wayne, MI",
 "Department of Labor and Census, Perry County, KY": "Departamento de Trabajo y Censo, condado de Perry, KY",
 "Department of Labor and Census, Cameron County, TX": "Departamento de Trabajo y Censo, condado de Cameron, TX",
@@ -3292,5 +3292,14 @@
 "The same research found that areas redlined in the 1930s show long-term increases in crime, which the author links to decades of disinvestment.": "La misma investigación encontró que las áreas marcadas con redlining en la década de 1930 muestran aumentos de delitos a largo plazo, que el autor vincula con décadas de desinversión.",
 "Displacement is addressed only for lending.": "El desplazamiento solo se aborda en el caso de los préstamos.",
 "It summarizes a dissertation, so check the original for methods.": "Resume una tesis doctoral, así que revise el original para ver los métodos.",
-"Read the “read with care” notes before quoting a ZIP. 32304’s rate may be inflated by students.": "Lea las notas de “léalo con cuidado” antes de citar un código postal. La tasa del 32304 puede estar inflada por los estudiantes."
+"Read the “read with care” notes before quoting a ZIP. 32304’s rate may be inflated by students.": "Lea las notas de “léalo con cuidado” antes de citar un código postal. La tasa del 32304 puede estar inflada por los estudiantes.",
+"Its poverty rate is higher than <b>{0} of the {1}</b> sample ZIP codes on this page.": "Su tasa de pobreza es más alta que la de <b>{0} de los {1}</b> códigos postales de muestra de esta página.",
+"The Census did not publish a poverty rate for this ZIP area. That usually means very few people live here, or most live in group quarters such as dorms, barracks or prisons.": "El Censo no publicó una tasa de pobreza para esta área de código postal. Eso suele significar que aquí vive muy poca gente, o que la mayoría vive en alojamientos colectivos como residencias estudiantiles, cuarteles o prisiones.",
+"Fewer than 1,000 people live here, so every figure has a wide margin of error.": "Aquí viven menos de 1,000 personas, así que cada cifra tiene un margen de error amplio.",
+"{0}. Not one of the 20 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.": "{0}. No es una de las 20 muestras, así que este panel no tiene notas locales. Las cifras vienen directamente de los archivos de la Oficina del Censo y de los CDC.",
+"Not one of the 20 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.": "No es una de las 20 muestras, así que este panel no tiene notas locales. Las cifras vienen directamente de los archivos de la Oficina del Censo y de los CDC.",
+"Looking up {0}...": "Buscando {0}...",
+"{0} has no Census ZIP area. Some ZIP codes cover only post office boxes or a single large building, so the Census does not publish figures for them. Try a nearby ZIP code.": "{0} no tiene un área de código postal del Censo. Algunos códigos postales cubren solo apartados de correos o un solo edificio grande, así que el Censo no publica cifras para ellos. Pruebe un código postal cercano.",
+"The page could not load the file for {0}. Check your connection and try again. Looking up any ZIP code works on the published site, not on a copy opened from your computer.": "La página no pudo cargar el archivo de {0}. Revise su conexión e inténtelo de nuevo. La búsqueda de cualquier código postal funciona en el sitio publicado, no en una copia abierta desde su computadora.",
+"the Census did not publish a poverty rate here.": "el Censo no publicó una tasa de pobreza aquí."
 }

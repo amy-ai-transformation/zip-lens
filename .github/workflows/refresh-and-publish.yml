@@ -44,6 +44,17 @@ jobs:
             exit 0
           fi
           node scripts/refresh-census.mjs ${{ inputs.accept_changes && '--accept' || '' }}
+      - name: Refresh every ZIP code (monthly and manual runs only)
+        if: github.event_name != 'push'
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          # Downloads Census, CDC and Census boundary figures for every ZIP area into data/zcta/, so the page can look up any ZIP code.
+          if [ -z "$CENSUS_API_KEY" ]; then
+            echo "::notice title=All-ZIP refresh skipped::There is no CENSUS_API_KEY secret yet."
+            exit 0
+          fi
+          node scripts/refresh-all-zips.mjs
       - name: Save refreshed data
         if: github.event_name != 'push'
         run: |
@@ -65,6 +76,8 @@ jobs:
 
   deploy:
     needs: build
+    # Only the main branch publishes the site. A manual run on another branch refreshes and tests, but does not publish.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

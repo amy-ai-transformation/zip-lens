@@ -1,5 +1,6 @@
+<meta charset="utf-8">
 <title>Zip Lens</title>
-<meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Pick one of 20 sample US ZIP codes to see Census poverty and income with margins of error, CDC health estimates, a US map and sortable table. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
+<meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Type any US ZIP code, or pick one of 20 samples, to see Census poverty and income with margins of error, CDC health estimates, a US map and sortable table. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,11 +355,11 @@ button.drow { cursor: pointer; }
 <section id="lookup">
   <div class="head">
     <h2 data-i18n="sec_lookup">Lookup</h2>
-    <p>Twenty ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Seven belong to the five pilot cities. They are a sample, not a random draw.</p>
+    <p>Twenty ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Seven belong to the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.</p>
   </div>
   <div id="zipbtns"></div>
   <form class="finder" id="finder" autocomplete="off">
-    <label class="lab" for="zipin" data-i18n="type_zip">Or type a ZIP</label>
+    <label class="lab" for="zipin" data-i18n="type_zip">Or type any ZIP</label>
     <input type="text" id="zipin" inputmode="numeric" maxlength="5" placeholder="5 digits">
     <button class="btn" type="submit" data-i18n="look_up">Look up</button>
   </form>
@@ -832,6 +833,10 @@ const STATES = __STATES__;
 const Z = __ZIPS__;
 const BYZ = Object.fromEntries(Z.map(d => [d.z, d]));
 const SORTED = [...Z].sort((a, b) => b.pov - a.pov);
+/* ---------- any ZIP code: files in zcta/, one per first three digits, built monthly from the same public sources ---------- */
+const ZMETA = __ZCTA_META__;
+const ZFILES = {};
+const fx = (v, n) => v == null ? 'not read' : v.toFixed(n == null ? 1 : n);
 
 /* ---------- data: CDC PLACES ZCTA, crude prevalence %, adults 18+ (uninsured: 18-64). value, low, high where given ---------- */
 /* order: mh,lo,hi, dep,lo,hi, binge,lo,hi, uninsured, disability, smoking */
@@ -1103,7 +1108,7 @@ const STR = {
     role_label:'Yo soy', lens_label:'Mostrar', lens_live:'Cómo es donde vivo', lens_work:'Qué se puede hacer aquí',
     theme_label:'Pantalla', size_label:'Tamaño del texto', lang_label:'Idioma',
     draft_banner:'Traducción en borrador. Todavía no la ha revisado un voluntario.',
-    sec_lookup:'Consulta', type_zip:'O escriba un código postal', look_up:'Buscar',
+    sec_lookup:'Consulta', type_zip:'O escriba cualquier código postal', look_up:'Buscar',
     sec_compare:'Comparar la muestra', sec_lenses:'Otras formas de ver', sec_history:'Cómo llegamos aquí', sec_data:'Índice de datos públicos',
     sec_policy:'Si un impuesto a las ventas pagara la revitalización de barrios', sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'¿Mejora o empeora?', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio, fraude y estafas', sec_method:'Fuentes, método y límites'
   }
@@ -1573,22 +1578,33 @@ function renderButtons() {
 }
 function renderReadout() {
   const d = BYZ[sel];
-  const rank = SORTED.findIndex(x => x.z === sel) + 1;
-  const lo = Math.max(0, d.pov - d.povM).toFixed(1), hi = (d.pov + d.povM).toFixed(1);
-  const same = Z.filter(o => o.z !== sel && !differs(d, o)).map(o => o.z);
-  const facts = [
-    'Poverty rate ranks <b>' + rank + ' of ' + Z.length + '</b> in this sample, from highest to lowest.',
-    'The true rate is probably between <b>' + lo + '%</b> and <b>' + hi + '%</b>.',
-    same.length ? 'Not clearly different from ' + same.join(', ') + ' once margins of error are counted.' : 'Clearly different from every other ZIP in the sample once margins of error are counted.'
-  ];
+  const url = 'https://censusreporter.org/profiles/86000US' + d.z + '-' + d.z + '/';
+  const hasPov = d.pov != null && d.povM != null;
+  const facts = [];
+  if (hasPov && !d.extra) {
+    const rank = SORTED.findIndex(x => x.z === sel) + 1;
+    facts.push('Poverty rate ranks <b>' + rank + ' of ' + Z.length + '</b> in this sample, from highest to lowest.');
+  } else if (hasPov) {
+    const below = Z.filter(o => o.pov < d.pov).length;
+    facts.push('Its poverty rate is higher than <b>' + below + ' of the ' + Z.length + '</b> sample ZIP codes on this page.');
+  }
+  if (hasPov) {
+    const lo = Math.max(0, d.pov - d.povM).toFixed(1), hi = (d.pov + d.povM).toFixed(1);
+    const same = Z.filter(o => o.z !== sel && !differs(d, o)).map(o => o.z);
+    facts.push('The true rate is probably between <b>' + lo + '%</b> and <b>' + hi + '%</b>.');
+    facts.push(same.length ? 'Not clearly different from ' + same.join(', ') + ' once margins of error are counted.' : 'Clearly different from every other ZIP in the sample once margins of error are counted.');
+  } else {
+    facts.push('The Census did not publish a poverty rate for this ZIP area. That usually means very few people live here, or most live in group quarters such as dorms, barracks or prisons.');
+  }
   let note = d.note || '';
   if (!note && d.povM >= 5) note = 'The margin of error is wide (±' + d.povM.toFixed(1) + ' points), so treat the poverty rate as a range, not a point.';
-  const url = 'https://censusreporter.org/profiles/86000US' + d.z + '-' + d.z + '/';
+  if (!note && d.extra && d.pop != null && d.pop < 1000) note = 'Fewer than 1,000 people live here, so every figure has a wide margin of error.';
   document.getElementById('readout').innerHTML =
     '<div class="readout-head"><h3 style="font-size:1.5rem">' + d.z + ' &middot; ' + d.place + '</h3><span class="chip">ZIP Code Tabulation Area</span></div>' +
+    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + 'Not one of the 20 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.</p>' : '') +
     '<div class="stats">' +
       stat('People living here', n0(d.pop), '') +
-      stat('Poverty rate', pct(d.pov), '&plusmn; ' + d.povM.toFixed(1) + ' points &middot; ' + n0(d.povN) + ' people &plusmn; ' + n0(d.povNM)) +
+      stat('Poverty rate', pct(d.pov), hasPov ? '&plusmn; ' + d.povM.toFixed(1) + ' points &middot; ' + n0(d.povN) + ' people &plusmn; ' + n0(d.povNM) : '') +
       stat('Median household income', d.inc >= 250001 ? '$250,001+' : usd(d.inc), d.incM ? '&plusmn; ' + usd(d.incM) : 'top-coded, see note') +
       stat('Income per person', usd(d.pci), d.pciM ? '&plusmn; ' + usd(d.pciM) : '') +
       stat('Bachelor’s degree or higher', pct(d.ba), d.baM ? '&plusmn; ' + d.baM.toFixed(1) + ' points &middot; adults 25+' : 'adults 25+') +
@@ -1596,7 +1612,9 @@ function renderReadout() {
     '</div>' +
     '<ul class="facts">' + facts.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
     (note ? '<div class="note"><b>Read with care.</b> ' + note + '</div>' : '') +
-    '<p class="srcline">Source: U.S. Census Bureau, American Community Survey __ACS_YEAR__ 5-year estimates (__ACS_PERIOD__), as shown on <a href="' + url + '" target="_blank" rel="noopener">Census Reporter</a>. Margins of error at 90% confidence.</p>';
+    (d.extra
+      ? '<p class="srcline">Source: U.S. Census Bureau, American Community Survey ' + (ZMETA ? ZMETA.acs : '__ACS_YEAR__ 5-year estimates') + ', from the Census Bureau API' + (ZMETA ? ', refreshed ' + ZMETA.refreshed : '') + '. Town and county from the Census 2020 ZIP area relationship files: the town is the one that covers the most land in this ZIP area. Also on <a href="' + url + '" target="_blank" rel="noopener">Census Reporter</a>. Margins of error at 90% confidence.</p>'
+      : '<p class="srcline">Source: U.S. Census Bureau, American Community Survey __ACS_YEAR__ 5-year estimates (__ACS_PERIOD__), as shown on <a href="' + url + '" target="_blank" rel="noopener">Census Reporter</a>. Margins of error at 90% confidence.</p>');
 }
 function renderHealth() {
   const d = BYZ[sel], p = P[sel];
@@ -1614,7 +1632,7 @@ function renderHealth() {
   const ci = PCI[sel] || {};
   const others = MEAS.filter(m => !m.ci).map(m => {
     const r = ci[m.k];
-    return '<div class="stat"><span class="k">' + m.name + '</span><span class="v">' + p[m.i].toFixed(1) + '%</span><span class="m">' + (r ? '95% range ' + r[0].toFixed(1) + ' to ' + r[1].toFixed(1) : 'range not read') + '</span><span class="s">' + m.def + '</span></div>';
+    return '<div class="stat"><span class="k">' + m.name + '</span><span class="v">' + (p[m.i] == null ? 'not read' : p[m.i].toFixed(1) + '%') + '</span><span class="m">' + (r ? '95% range ' + r[0].toFixed(1) + ' to ' + r[1].toFixed(1) : 'range not read') + '</span><span class="s">' + m.def + '</span></div>';
   }).join('');
   const rangeTxt = ['mh', 'dep', 'bin'].map(k => { const e = ext(k); return MBY[k].name.toLowerCase() + ' ' + e[0].toFixed(1) + '% to ' + e[1].toFixed(1) + '%'; }).join('; ');
   document.getElementById('health').innerHTML =
@@ -1623,7 +1641,7 @@ function renderHealth() {
     '<div class="legend"><span><i style="background:var(--viz-dot)"></i>Estimate</span><span><i class="w"></i>95% range</span></div></div>' +
     '<div class="stats">' + others + '</div>' +
     '<ul class="facts"><li>Across the 18 sample ZIPs with data: ' + rangeTxt + '.</li>' +
-    '<li>In this sample, binge drinking is not higher where poverty is higher: the relationship is slightly negative. Poor mental health and disability track poverty most closely. See the scatter plot under Compare.</li>' +
+    (d.extra ? '' : '<li>In this sample, binge drinking is not higher where poverty is higher: the relationship is slightly negative. Poor mental health and disability track poverty most closely. See the scatter plot under Compare.</li>') +
     '<li>The CDC does not publish ZIP-level overdose or substance use disorder figures. Binge drinking and smoking are the only substance measures here.</li></ul>' +
     crisis +
     '<p class="srcline">Source: CDC PLACES, ZCTA data, 2025 release (BRFSS 2023 survey responses with ACS population data), crude prevalence, adults 18 and over. <a href="https://data.cdc.gov/resource/kee5-23sr.json?zcta5=' + d.z + '" target="_blank" rel="noopener">Raw record for ' + d.z + '</a>. Estimates are modeled for small areas and carry more uncertainty than the ranges alone suggest.</p>';
@@ -1636,7 +1654,7 @@ function renderForYou() {
     : [['Congress.gov','https://www.congress.gov/'],['Grants.gov','https://www.grants.gov/'],['USAspending','https://www.usaspending.gov/'],['Nonprofit Explorer','https://projects.propublica.org/nonprofits/'],['Community action agencies','https://communityactionpartnership.com/']];
   const d = BYZ[sel];
   const lead = live
-    ? 'How it looks in ' + d.place + ' (' + d.z + '): about ' + d.pov.toFixed(0) + ' in 100 people live below the poverty line, give or take ' + d.povM.toFixed(0) + '. The figures describe the place, not you.'
+    ? 'How it looks in ' + d.place + ' (' + d.z + '): ' + (d.pov != null && d.povM != null ? 'about ' + d.pov.toFixed(0) + ' in 100 people live below the poverty line, give or take ' + d.povM.toFixed(0) + '.' : 'the Census did not publish a poverty rate here.') + ' The figures describe the place, not you.'
     : 'What can be done in ' + d.place + ' (' + d.z + '): start with who is already there, which public money reaches the area, and which laws set the rules.';
   document.getElementById('foryou').innerHTML =
     '<div class="readout-head"><h3>' + (live ? 'How it is where you live' : 'What can be done here') + '</h3><span class="tag">' + r.label + '</span></div>' +
@@ -1649,13 +1667,20 @@ function baseMap() {
   return '<path d="' + MAP.nation + '" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><path d="' + MAP.inner + '" fill="none" stroke="var(--line)" stroke-width="0.8"/>';
 }
 const OFFS = {'32304':[-12, 7], '32305':[12, 9], '32312':[0, -11]};
+/* A ZIP outside the sample is drawn as a ring at its spot, when the map can show it (Puerto Rico is off this map). */
+function extraDot() {
+  const d = BYZ[sel], p = MAP.pts[sel];
+  if (!d || !d.extra || !p) return '';
+  const tip = d.z + ' ' + d.place + (d.pov != null ? ': poverty ' + d.pov.toFixed(1) + '%' : '');
+  return '<g role="img" aria-label="' + tip + '" data-tip="' + tip + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="var(--viz-orange)" stroke="var(--bg)" stroke-width="3"/></g>';
+}
 function renderMap() {
   const dots = Z.map(d => {
     const p = MAP.pts[d.z], o = OFFS[d.z] || [0, 0], x = p[0] + o[0], y = p[1] + o[1];
     const tip = d.z + ' ' + d.place + ': poverty ' + d.pov.toFixed(1) + '% ± ' + d.povM.toFixed(1);
     const s = d.z === sel;
     return '<g data-z="' + d.z + '" role="button" tabindex="0" aria-label="' + tip + '" data-tip="' + tip + '"><circle cx="' + x + '" cy="' + y + '" r="' + (s ? 13 : 9) + '" fill="' + (s ? 'var(--viz-orange)' : 'var(--seq' + COLORBIN(d.pov) + ')') + '" stroke="var(--bg)" stroke-width="3"/></g>';
-  }).join('');
+  }).join('') + extraDot();
   const key = [1, 2, 3, 4, 5].map(i => '<span><i class="sq" style="background:var(--seq' + i + ')"></i>' + BINLAB[i] + '</span>').join('');
   document.getElementById('mapbox').innerHTML =
     '<h3>Where the 20 ZIPs are</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The three Tallahassee ZIPs are drawn side by side; they are within a few miles of each other.</p>' +
@@ -2107,9 +2132,9 @@ function renderZlayers() {
 function shareLink() { return /^https?:/.test(location.href) ? location.href.split('#')[0] + '#zip-' + sel : ''; }
 function shareMessage() {
   const d = BYZ[sel], p = P[sel];
-  const inc = d.inc >= 250001 ? 'more than $250,000' : '$' + d.inc.toLocaleString('en-US');
+  const inc = d.inc == null ? 'not published' : d.inc >= 250001 ? 'more than $250,000' : '$' + d.inc.toLocaleString('en-US');
   let m = 'Subject: Poverty figures for ' + d.place + ' (ZIP ' + d.z + ')\n\nHello,\n\n' +
-    'I am writing about ' + d.place + ', ZIP Code Tabulation Area ' + d.z + '. The Census Bureau’s American Community Survey (__ACS_YEAR__, 5-year estimates) puts the poverty rate there at ' + d.pov.toFixed(1) + '% (margin of error plus or minus ' + d.povM.toFixed(1) + ' points), or about ' + d.povN.toLocaleString('en-US') + ' people. Median household income is ' + inc + '.';
+    'I am writing about ' + d.place + ', ZIP Code Tabulation Area ' + d.z + '. The Census Bureau’s American Community Survey (__ACS_YEAR__, 5-year estimates) puts the poverty rate there at ' + fx(d.pov) + '% (margin of error plus or minus ' + fx(d.povM) + ' points), or about ' + n0(d.povN) + ' people. Median household income is ' + inc + '.';
   if (p) m += ' A CDC model-based estimate puts the share of adults reporting 14 or more days of poor mental health in a month at ' + p[0].toFixed(1) + '% (95% range ' + p[1].toFixed(1) + ' to ' + p[2].toFixed(1) + ').';
   m += '\n\nSources: Census Reporter (ACS __ACS_YEAR__ 5-year)' + (p ? ' and CDC PLACES, 2025 release' : '') + '. These figures describe the area, and small areas carry wide margins of error.\n\nMy question: [write your question here]\n\nThank you,\n[your name]';
   return m;
@@ -2705,15 +2730,43 @@ function pick(z, fromHash) {
   sel = z; cl.st = undefined; document.getElementById('msg').textContent = ''; renderAll();
   if (!fromHash && location.hash !== '#zip-' + z) { try { history.replaceState(null, '', '#zip-' + z); } catch (e) { try { location.hash = 'zip-' + z; } catch (e2) {} } }
 }
-function fromHash() { const m = /^#zip-(\d{5})$/.exec(location.hash); if (m && BYZ[m[1]] && m[1] !== sel) pick(m[1], true); }
+function fromHash() { const m = /^#zip-(\d{5})$/.exec(location.hash); if (!m || m[1] === sel) return; if (BYZ[m[1]]) pick(m[1], true); else lookup(m[1], true); }
 window.addEventListener('hashchange', fromHash);
 document.addEventListener('input', e => { if (e.target && e.target.id === 'fbtxt') updateFeedbackLink(); });
 const SITE = __SITE__;
-function lookup(v) {
+/* Loads the file for the first three digits (cached), then adds the ZIP to the page's lookup tables. */
+function loadZfile(k) {
+  if (!ZFILES[k]) ZFILES[k] = fetch('zcta/' + k + '.json').then(r => { if (r.status === 404) return {f:[], z:{}}; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete ZFILES[k]; throw e; });
+  return ZFILES[k];
+}
+function addExtra(z, f, row) {
+  const o = Object.fromEntries(f.map((k, i) => [k, row[i]]));
+  const d = {z, place:o.place, county:o.county, st:o.st, extra:1, pop:o.pop, age:o.age, ageM:o.ageM, inc:o.inc, incM:o.incM, pci:o.pci, pciM:o.pciM, pov:o.pov, povM:o.povM, povN:o.povN, povNM:o.povNM, ba:o.ba, baM:o.baM};
+  BYZ[z] = d;
+  if (o.county) COUNTY[z] = o.county;
+  if (o.x != null && o.y != null) MAP.pts[z] = [o.x, o.y];
+  const full = ['mh', 'dep', 'bin'].every(k => o[k] != null && o[k + 'Lo'] != null && o[k + 'Hi'] != null);
+  if (full) {
+    P[z] = [o.mh, o.mhLo, o.mhHi, o.dep, o.depLo, o.depHi, o.bin, o.binLo, o.binHi, o.uni, o.dis, o.smk];
+    const ci = {};
+    ['uni', 'dis', 'smk'].forEach(k => { if (o[k + 'Lo'] != null && o[k + 'Hi'] != null) ci[k] = [o[k + 'Lo'], o[k + 'Hi']]; });
+    PCI[z] = ci;
+  }
+  return d;
+}
+function lookup(v, fromHashLink) {
   const m = document.getElementById('msg');
   if (!/^\d{5}$/.test(v)) { m.textContent = 'Enter five digits.'; return; }
-  if (BYZ[v]) { pick(v); return; }
-  m.textContent = v + ' is not one of the 20 ZIP codes on this page. Choose one from the list. For any other ZIP, search it at censusreporter.org.';
+  if (BYZ[v]) { pick(v, fromHashLink); return; }
+  m.textContent = 'Looking up ' + v + '...';
+  loadZfile(v.slice(0, 3)).then(file => {
+    const row = file.z && file.z[v];
+    if (!row) { m.textContent = v + ' has no Census ZIP area. Some ZIP codes cover only post office boxes or a single large building, so the Census does not publish figures for them. Try a nearby ZIP code.'; return; }
+    addExtra(v, file.f, row);
+    pick(v, fromHashLink);
+  }, () => {
+    m.textContent = 'The page could not load the file for ' + v + '. Check your connection and try again. Looking up any ZIP code works on the published site, not on a copy opened from your computer.';
+  });
 }
 
 document.addEventListener('click', e => {
