@@ -1,24 +1,24 @@
 {
  "vintage": "ACS 2024 5-year estimates",
- "source": "Seed values were read from Census Reporter ZIP profile pages on 2026-12-08. The refresh script replaces them with values from the Census API.",
+ "source": "Values from the Census Bureau API (ACS 2024 5-year), refreshed 2026-12-10.",
  "zips": [
   {
    "z": "32304",
    "place": "Tallahassee, FL",
    "pilot": 1,
    "pop": 51673,
-   "age": null,
-   "ageM": null,
+   "age": 22,
+   "ageM": 0.2,
    "inc": 32348,
    "incM": 2509,
-   "pci": null,
-   "pciM": null,
+   "pci": 17505,
+   "pciM": 1164,
    "pov": 48.7,
    "povM": 2.5,
    "povN": 20601,
    "povNM": 1497,
-   "ba": null,
-   "baM": null,
+   "ba": 36.1,
+   "baM": 3.4,
    "note": "This is the highest poverty rate in the sample. In ZIPs next to large colleges, students who live off campus count in poverty statistics, which can push the rate up. This page does not test whether that applies here. Compare it with 32305 and 32312 in the same city."
   },
   {
@@ -37,7 +37,7 @@
    "povN": 4001,
    "povNM": 913,
    "ba": 19.6,
-   "baM": 3.1
+   "baM": 3.2
   },
   {
    "z": "32312",
@@ -55,7 +55,7 @@
    "povN": 1666,
    "povNM": 543,
    "ba": 61.6,
-   "baM": 1.8
+   "baM": 2.3
   },
   {
    "z": "48205",
@@ -86,12 +86,12 @@
    "incM": 5834,
    "pci": 30839,
    "pciM": 4708,
-   "pov": 27.5,
+   "pov": 27.4,
    "povM": 5.9,
    "povN": 4625,
    "povNM": 1043,
    "ba": 18.3,
-   "baM": 2.7,
+   "baM": 2.9,
    "note": "The CDC data set had no mental health, depression or drinking estimates for this ZIP in the CDC 2025 release. That is a gap in the source, not a finding about the people who live here."
   },
   {
@@ -129,7 +129,7 @@
    "povN": 14800,
    "povNM": 1682,
    "ba": 23.9,
-   "baM": 1.8
+   "baM": 2.1
   },
   {
    "z": "10451",
@@ -163,7 +163,7 @@
    "povN": 11787,
    "povNM": 1628,
    "ba": 13.6,
-   "baM": 1.8
+   "baM": 2.1
   },
   {
    "z": "90011",
@@ -180,7 +180,7 @@
    "povN": 24383,
    "povNM": 2054,
    "ba": 7.4,
-   "baM": 0.9
+   "baM": 1
   },
   {
    "z": "39203",
@@ -197,7 +197,7 @@
    "povN": 1411,
    "povNM": 364,
    "ba": 17.1,
-   "baM": 4.2
+   "baM": 4.1
   },
   {
    "z": "94027",
@@ -214,7 +214,7 @@
    "povN": 340,
    "povNM": 219,
    "ba": 83.2,
-   "baM": 6.1,
+   "baM": 6.6,
    "note": "Median household income is top-coded. The Census reports $250,001 to mean “$250,001 or more”, so the true median is higher."
   },
   {
@@ -250,7 +250,7 @@
    "povN": 6376,
    "povNM": 967,
    "ba": 22,
-   "baM": 2.9
+   "baM": 3
   },
   {
    "z": "38614",
@@ -267,7 +267,7 @@
    "povN": 5736,
    "povNM": 859,
    "ba": 19.9,
-   "baM": 3
+   "baM": 3.2
   },
   {
    "z": "93706",
@@ -301,7 +301,7 @@
    "povN": 3160,
    "povNM": 820,
    "ba": 19.3,
-   "baM": 6.9
+   "baM": 7.4
   },
   {
    "z": "19134",
@@ -318,7 +318,7 @@
    "povN": 17660,
    "povNM": 3022,
    "ba": 20.5,
-   "baM": 2.8,
+   "baM": 3,
    "note": "The CDC data set had no mental health, depression or drinking estimates for this ZIP in the CDC 2025 release. That is a gap in the source, not a finding about the people who live here."
   },
   {
@@ -336,7 +336,7 @@
    "povN": 7860,
    "povNM": 1330,
    "ba": 15.4,
-   "baM": 2.2
+   "baM": 2.4
   },
   {
    "z": "30032",
@@ -352,7 +352,7 @@
    "povM": 2.8,
    "povN": 6887,
    "povNM": 1241,
-   "ba": 30.5,
+   "ba": 30.4,
    "baM": 2
   }
  ]
