@@ -19,7 +19,7 @@ Zip Lens is a working name. Check it against existing tools and trademarks befor
 | `scripts/refresh-all-zips.mjs` | Builds the files in `data/zcta/` that let the page look up any ZIP code |
 | `.github/workflows/refresh-and-publish.yml` | The monthly job that refreshes, tests and publishes |
 | `tests/` | Checks that run automatically before every publish |
-| `LICENSE` | MIT license for the code. The public data keeps its publishers' terms |
+
 
 ## What is real and what is not yet
 
@@ -117,6 +117,10 @@ The free Census key is the only key the site needs, and it is stored only as the
 6. Re-open the links listed under "Links" above, and compare the Leon County school tax results on the page (from WTXL and WCTV reports) with the official count from the Supervisor of Elections.
 7. Keep the page written for visitors. Planning notes and discussion do not belong in this folder or on the page.
 
-## Data sources and licenses
+## Data sources and ownership
 
-Census Bureau ACS (public domain), CDC PLACES (public), US map shapes built from the `us-atlas` project, which derives from Census boundary files (check its license before redistributing), and the fonts Bricolage Grotesque and DM Sans (SIL Open Font License), installed from the Fontsource packages and published with the site, so visitors do not contact Google. The code is under the MIT license in `LICENSE`.
+Zip Lens was developed by Amy Smith with AI assistance.
+
+No general open-source license is granted for the original project code and original materials. This repository is public for viewing and evaluation. Any reuse beyond the permissions provided by GitHub's Terms of Service or applicable law requires prior written permission.
+
+Third-party software, fonts, map assets, datasets, and public-agency data remain subject to their respective licenses and terms. Consult the original sources and package notices before reusing those materials.
