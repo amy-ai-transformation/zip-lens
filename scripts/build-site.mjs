@@ -36,8 +36,21 @@ export function acsYear(zipsFile) {
 // A five-year estimate named for 2024 covers 2020 to 2024.
 export const acsPeriod = year => `${Number(year) - 4} to ${year}`;
 
-// Puts the survey year into the page wherever the template says __ACS_YEAR__ or __ACS_PERIOD__.
+// The day the Census figures were last pulled from the Census API, from the "source" line in data/zips.json,
+// for example "... refreshed 2026-12-10." gives "2026-12-10". The refresh script rewrites that line on every run.
+export function censusRefreshed(zipsFile) {
+  const m = /refreshed (\d{4}-\d{2}-\d{2})/.exec(zipsFile && zipsFile.source || '');
+  return m ? m[1] : null;
+}
+
+// Puts the survey year into the page wherever the template says __ACS_YEAR__ or __ACS_PERIOD__,
+// and the refresh date wherever it says __CENSUS_REFRESHED__.
 export function fillYears(template, zipsFile) {
+  if (template.includes('__CENSUS_REFRESHED__')) {
+    const day = censusRefreshed(zipsFile);
+    if (!day) throw new Error('data/zips.json needs a "source" line that ends "refreshed YYYY-MM-DD." (the refresh script writes it).');
+    template = template.replaceAll('__CENSUS_REFRESHED__', day);
+  }
   if (!/__ACS_(YEAR|PERIOD)__/.test(template)) return template;
   const year = acsYear(zipsFile);
   if (!year) throw new Error('data/zips.json needs a "vintage" line such as "ACS 2024 5-year estimates".');

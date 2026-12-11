@@ -14,7 +14,7 @@ const site = JSON.parse(read('data/site.json'));
 const full = buildPage(template, zips, map, site);
 
 test('every menu link points to a section that exists', () => {
-  const nav = full.match(/<nav aria-label="Sections">([\s\S]*?)<\/nav>/)[1];
+  const nav = full.match(/<nav aria-label="Sections"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const hrefs = [...nav.matchAll(/href="#([a-z-]+)"/g)].map(m => m[1]);
   assert.ok(hrefs.length > 15);
   for (const h of hrefs) assert.ok(full.includes('id="' + h + '"'), 'menu link without a section: ' + h);
