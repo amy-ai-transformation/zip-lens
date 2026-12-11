@@ -38,7 +38,7 @@ jobs:
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: |
-          # Until the CENSUS_API_KEY secret is added (START-HERE.md, Step 6), skip the refresh and publish the page as it is.
+          # Until the CENSUS_API_KEY secret is added (SETUP.md, step 5), skip the refresh and publish the page as it is.
           if [ -z "$CENSUS_API_KEY" ]; then
             echo "::notice title=Census refresh skipped::There is no CENSUS_API_KEY secret yet, so the page was published with the numbers it already has. Add the secret to turn on the monthly refresh."
             exit 0

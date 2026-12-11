@@ -52,8 +52,9 @@ test('every outside link in the new sections is on the verified list', () => {
   for (const u of urls) assert.ok(verified.some(v => u.includes(v)), 'link not on the verified list: ' + u);
 });
 
-test('the license is in place and build output is ignored by git', () => {
-  assert.match(read('LICENSE'), /MIT License[\s\S]*Amy Smith/);
+test('the ownership notice is in place and build output is ignored by git', () => {
+  assert.ok(!existsSync(join(root, 'LICENSE')), 'no open-source license file');
+  assert.match(read('README.md'), /© 2026 Amy Smith\. All rights reserved/);
   const ignore = read('.gitignore');
   for (const x of ['node_modules/', 'dist/', 'preview/', 'standalone/']) assert.ok(ignore.includes(x), x);
 });
