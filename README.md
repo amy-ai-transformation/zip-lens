@@ -1,126 +1,58 @@
 # Zip Lens
 
-A ZIP code lookup that puts poverty, income, health, history and action in one place, built only from public data. Every figure on the page shows its source, date and margin of error.
+**Poverty, income, health, history and next steps for any U.S. ZIP code, built entirely from public data.**
 
-Zip Lens is a working name. Check it against existing tools and trademarks before you commit to it.
+[View the live site](https://amy-ai-transformation.github.io/zip-lens/)
 
-## What is in this folder
+Zip Lens brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Every figure shows its source, its date and its margin of error, so readers can check it for themselves.
 
-| Path | What it is |
-|---|---|
-| `src/index.template.html` | The whole page, with placeholders where the data and the Census survey year go |
-| `data/zips.json` | The 20 sample ZIP codes and the Census survey year they come from. The monthly refresh updates this file |
-| `data/states.json` | Benefit lines for 50 states and DC (Medicaid, SNAP, child care, housing, minimum wage, cash aid, state tax credits). Read by hand from official tables, so it is refreshed by hand |
-| `data/es.json` | The Spanish dictionary. Spanish for every section of the page. Source titles and dataset names stay in English. Machine draft |
-| `data/map.json` | The US map shapes, drawn from public Census boundary files |
-| `data/site.json` | Site settings: the feedback link and an optional cookie-free page counter (`goatcounter`) |
-| `scripts/build-site.mjs` | Joins the template and the data into `dist/index.html`, and copies the fonts and the PowerPoint library next to it |
-| `scripts/refresh-census.mjs` | Pulls fresh numbers from the Census Bureau API |
-| `scripts/refresh-all-zips.mjs` | Builds the files in `data/zcta/` that let the page look up any ZIP code |
-| `.github/workflows/refresh-and-publish.yml` | The monthly job that refreshes, tests and publishes |
-| `tests/` | Checks that run automatically before every publish |
+## Who it is for
 
+- **Residents and families** who want to understand their own community and find help.
+- **Community organizations, case workers and advocates** who need sourced local figures in one place.
+- **Journalists, researchers and policymakers** looking for a fast, transparent starting point.
+- **Educators**, as a reference for lessons on poverty, opportunity and public policy.
 
-## What is real and what is not yet
+## What it includes
 
-- **Real:** the page, six dashboards (compare ZIP codes, two places side by side, benefit lines, then and now, what it costs to live, the nation in 2025), a place story panel, a guided tour, the 20 ZIP codes of Census data, CDC estimates for 18 of them, the history timeline, thirteen life stories and eight research findings (each read from one source page, so confirm before quoting), a follow-the-money map, the data index, and the audit, scam and sales tax sections. Also benefit lines for all 50 states and DC, a place story for each of the 20 ZIP codes, and the Spanish version (a draft that covers every section). Also the "What works" table (four studies, including ones that found no effect), the national trend figures, the local jobs and training links, and the lenses on misinformation (including faith-based scams), hygiene, living conditions and pets. All numbers have a source on the page.
-- **Links:** in December 2026 every outside link was opened and checked, except a handful of sites that refuse automated readers (CareerOneStop, Congress.gov, findhelp.org, CRS Reports, Regulations.gov, usa.gov, the Urban Institute debt map, the FCC broadband map and the Census Reporter national profile). Those are real government or nonprofit sites, but open them yourself before you share. Government sites change, so re-check every link before a launch.
-- **Known limits, already stated on the page:** the pet-surrender survey is undated, the housing survey gives income and not poverty status, and the BLS working-poor figures live in tables on the BLS page, so the page cites them without quoting a number.
-- **Trends by ZIP are built but not connected.** The page shows "Not connected yet" until `refresh:dry` is run with `--trend` and the earlier-period numbers are saved. ZIP boundaries are redrawn after each census, so an older boundary may not match a newer one. I have not checked which Census release uses which boundary. The `--trend` option is untested against the live API.
-- **Not tested against the live Census API.** The refresh script is tested with made-up responses only. Your first step after setup is a dry run (Part 3), which compares what the Census returns with what the page already shows. If the two disagree by more than a rounding difference, tell Claude and paste the printed table, but not your key.
-- **Link only:** wages, rent, child care, crime, federal dollars and some other topics link to the nearest public source and show no ZIP-level numbers, and the page says so.
-- **Spanish:** every section has a Spanish version, shown with a draft banner until a fluent reader reviews it. Source titles and dataset names stay in English, and the downloads (CSV, JSON, PDF, PowerPoint) are in English.
-- **State benefit lines:** 50 states and DC. Puerto Rico and the territories are not modeled. Each state's figures come from official tables (HHS, USDA, the Federal Register, KFF, the Department of Labor and the state's own agencies). Re-read them every January and October.
-- **Any ZIP code:** type any US ZIP code to see its Census figures, CDC health estimates, town, county, state benefit lines and a map dot. The monthly job downloads these for all of the roughly 33,000 Census ZIP areas into `data/zcta/` (`scripts/refresh-all-zips.mjs`), and the page loads only the small file for the first three digits typed. Only the 20 samples have hand-written notes, place stories and history entries, Any ZIP code someone types is added to the map, scatter plot, table and dashboards next to the 20 samples, kept in that browser only, with a button to remove it. ZIP codes used only for post office boxes have no Census ZIP area, and the page says so. When CDC publishes its next yearly PLACES release, update `PLACES_DATASET` at the top of that script.
-- **Not yet built:** the CDC refresh for the 20 samples (only Census refreshes automatically), ZIP-level internet and child poverty figures, and accessibility testing with real people.
-- **The refresh only touches Census numbers.** CDC figures and the history text stay as written until we add them.
+- **Any-ZIP lookup.** Census income, poverty, rent, rent burden, commute, car access and earnings figures, CDC health estimates, the town and county, state benefit lines and a map point for every Census ZIP area in the country.
+- **Interactive dashboards.** Compare ZIP codes side by side, put two places head to head, view state benefit lines, look at change over time, see what it costs to live, and see the nation as a whole. Any ZIP code a visitor looks up can be added to the comparisons.
+- **Benefit lines for all 50 states and DC,** covering Medicaid, SNAP, child care, housing, minimum wage, cash assistance and state tax credits, read from official tables.
+- **Help and action.** How to get assistance, how to contact elected officials, and practical next steps.
+- **Stories and research.** Seventeen sourced life stories, a "What works" table of tested programs (including studies that found no effect), and research findings on economic mobility.
+- **History.** A sourced timeline of how poverty took shape in the United States, including the Great Migration, Native nations, farmworkers, rural communities, disaster recovery and the safety net.
+- **Accountability.** Government audit findings, improper-payment data, a follow-the-money map, and plain-language guides to predatory lending and scams.
+- **A public data index** linking to every underlying dataset, plus downloads in CSV, JSON, PDF and PowerPoint.
+- **A Spanish version** of every section.
 
-## Part 1. Set up your computer (once)
+## Data and method
 
-1. Install Node.js, the "LTS" version, from nodejs.org. Accept the defaults.
-2. Unzip this folder somewhere easy, such as your Documents folder.
-3. Open VS Code. Choose File, then Open Folder, and pick the `zip-lens` folder.
-4. Open the terminal inside VS Code: Terminal menu, then New Terminal. Every command below goes there.
+- **Sources.** U.S. Census Bureau American Community Survey 5-year estimates, CDC PLACES health estimates, official federal and state benefit tables, and published government, academic and nonprofit sources for history, stories and research. Each figure on the page names its source.
+- **Automatic refresh.** Census figures are refreshed on the first of each month by an automated job that runs the test suite first and stops for human review if any figure moves more than expected.
+- **Limits.** A ZIP code area is not a neighborhood, and small areas carry wide margins of error, which the page shows next to each figure. CDC figures, history and state benefit lines are updated by hand. Puerto Rico and the U.S. territories are not yet included in the benefit lines. Topics without reliable ZIP-level data link to the nearest public source instead of showing a number. The full method and its limits are described on the site.
 
-## Part 2. Check that it works on your computer
+## Privacy
 
-The first time, download the helper packages the page needs (the fonts and the PowerPoint maker). It takes a minute and you only do it once:
+Zip Lens asks for no personal information and has no accounts, cookies or analytics. The ZIP codes a visitor looks up stay in that browser and are never sent to the creator. The published site serves its own fonts and data files. Optional feedback can be sent as a public GitHub issue, and the page says so before anyone uses it. The full privacy statement and disclaimer are on the site.
 
-```
-npm install
-```
+Zip Lens is an independent project. It is not affiliated with or endorsed by any government agency, nonprofit organization or university, and it does not give medical, legal, financial or benefits advice.
 
-Then:
+## Project status
 
-```
-npm test
-npm run build
-```
+Zip Lens is in active development and is shared for preview and evaluation. The Spanish version is a machine-assisted draft awaiting review by a fluent speaker, and accessibility has not yet been tested with people who use assistive technology. Expert reviewers and community partners are welcome.
 
-`npm test` should end with "fail 0". `npm run build` makes `dist/index.html`. Open that file in your browser to see the page.
+## Built with
 
-## Part 3. Get a Census key and try the refresh
+A static site generated with Node.js from public data files, tested automatically, and published with GitHub Actions and GitHub Pages. Maintainer setup is documented in [SETUP.md](SETUP.md).
 
-1. Request a free key at the Census Bureau's "Request a Key" page. It arrives by email. Keep it to yourself and never paste it into a chat or a file in this folder.
-2. In the VS Code terminal, run one of these, replacing `YOURKEY` with your key.
-   - Mac or Linux: `CENSUS_API_KEY=YOURKEY npm run refresh:dry`
-   - Windows PowerShell: `$env:CENSUS_API_KEY="YOURKEY"; npm run refresh:dry`
-3. It prints which numbers would change, and writes nothing. Read the list. Small changes are normal. If a ZIP code is missing or an error mentions an unknown variable, stop and ask Claude.
-4. The first line it prints names the Census year it used. When the Census Bureau publishes a newer five-year release (usually in December or January), the refresh moves to it by itself, and the page's years and date ranges follow. A new year often moves numbers more than usual, so expect the "numbers moved a lot" check to ask you to look.
-5. Then try the trend option the same way, adding `--trend`: `CENSUS_API_KEY=YOURKEY node scripts/refresh-census.mjs --dry --trend`. It compares the 2015 to 2019 period with the current one. Only the poverty rate is compared, and only when the two periods do not overlap.
+## Creator and ownership
 
-## Part 4. Put it on GitHub
+Conceived, designed and developed by **Amy Smith** with AI assistance (Claude, by Anthropic).
 
-1. In VS Code, click the Source Control icon in the left bar, then "Publish to GitHub". Sign in if it asks.
-2. Choose a **public** repository, so the data and code can be checked by anyone. The name `zip-lens` works.
-3. Make sure the list of files it offers does not include `.env` or any file with your key in it. This project's `.gitignore` already blocks `.env`.
+[LinkedIn](https://www.linkedin.com/in/amy-smithfl2026) · [GitHub](https://github.com/amy-ai-transformation)
 
-## Part 5. Turn on the automatic publishing
+© 2026 Amy Smith. All rights reserved in the original project code and materials, subject to applicable law. No general open-source license is granted. This repository is public for viewing and evaluation only. Copying, modifying, distributing or commercially reusing the original materials requires prior written permission, except as permitted by GitHub's Terms of Service or applicable law.
 
-1. On github.com, open your repository and click Settings, the last tab on the right.
-2. In the left menu, click Pages. Under "Build and deployment", set Source to **GitHub Actions**.
-3. In the left menu, open Secrets and variables, then Actions. Click New repository secret.
-4. Name it `CENSUS_API_KEY`. Paste your key in the Secret box. Click Add secret. GitHub will never show it again. You can skip this for now: without the secret, the job skips the refresh, publishes the page as it is, and shows a note saying so.
-5. Click the Actions tab, choose "Refresh data and publish" on the left, then Run workflow. Wait a few minutes. A green check means your site is live. The address appears in the deploy step and under Settings, then Pages.
+Third-party software, fonts, map assets, datasets and public-agency data remain subject to their own licenses and terms, including U.S. Census Bureau and CDC data, map shapes derived from Census boundary files through the `us-atlas` project, and the Bricolage Grotesque and DM Sans fonts (SIL Open Font License).
 
-From then on, the job runs by itself on the first of each month.
-
-## When something goes wrong
-
-- **A red X and an email from GitHub.** Open the run and look at the step that failed. The message is written in plain words.
-- **"Stopping because some numbers moved a lot."** The refresh refuses to publish when a ZIP's poverty rate moves more than 3 points, or population or income moves more than 25%. That can be a real change (a new data year) or a bug. Look at the list. If the new numbers are right, run the workflow again by hand and tick "Accept large shifts in the numbers".
-- **"CENSUS_API_KEY is not set."** You ran the refresh on your own computer without the key. On GitHub, a missing secret does not fail the job: the refresh step is skipped with a note. If you did add the secret and still see the note, the name must match exactly, including capitals.
-- **A red X on the very first upload.** Publishing to GitHub starts the job before Pages is turned on, so that first run fails at the publish step. Turn on Pages (Part 5) and run the job by hand. Later runs are fine.
-- **The site did not update.** The page only republishes when the build step passes. Open the Actions tab to see why.
-
-## Turn on the feedback link
-
-The "Tell me what is wrong" box always works as copy-and-send. The "Open as a GitHub issue" link stays off until you tell the page where your repository is.
-
-1. Open `data/site.json`.
-2. Between the quotation marks after `feedbackUrl`, paste your repository address, for example `https://github.com/YOURNAME/zip-lens`. No slash at the end.
-3. Save, then run `npm run build` and publish as usual.
-
-Anyone who uses that link posts a public issue under their own GitHub account, and the page says so before they click. Keep the address pointing at a repository you are willing to have public.
-
-## Adding more keys later
-
-The free Census key is the only key the site needs, and it is stored only as the `CENSUS_API_KEY` secret on GitHub, never in a file. Other public sources, such as the Bureau of Labor Statistics and Congress.gov, offer free keys. Each one goes in the same Secrets area under its own name, and only when we connect that source.
-
-## Before you share it widely
-
-1. On December 9, 2026, all 20 ZIPs were compared with their Census Reporter profile pages. Population, income, poverty rate and margins of error matched, and each place name matched a free public ZIP code lookup. Repeat the check after the first Census refresh.
-2. Several history entries come from reference pages and are marked "confirm before citing". Replace them with primary or scholarly sources.
-3. The Spanish version is a machine draft, labeled as unreviewed. Have a fluent volunteer review it. The dictionary is `data/es.json`, and the volunteer can edit the Spanish side of each line.
-4. Send it to a few people, including at least one expert reviewer, and ask which three numbers they would challenge.
-5. The published site hosts its own fonts, so visitors do not contact Google. The copy built with `--standalone` and the `--preview` copy still load Google Fonts, and the About section describes the published site.
-6. Re-open the links listed under "Links" above, and compare the Leon County school tax results on the page (from WTXL and WCTV reports) with the official count from the Supervisor of Elections.
-7. Keep the page written for visitors. Planning notes and discussion do not belong in this folder or on the page.
-
-## Data sources and ownership
-
-Zip Lens was developed by Amy Smith with AI assistance.
-
-No general open-source license is granted for the original project code and original materials. This repository is public for viewing and evaluation. Any reuse beyond the permissions provided by GitHub's Terms of Service or applicable law requires prior written permission.
-
-Third-party software, fonts, map assets, datasets, and public-agency data remain subject to their respective licenses and terms. Consult the original sources and package notices before reusing those materials.
+For partnership, research or licensing inquiries, contact the creator through LinkedIn.
