@@ -29,7 +29,7 @@ Zip Lens brings together information that usually lives in a dozen government we
 
 - **Sources.** U.S. Census Bureau American Community Survey 5-year estimates, CDC PLACES health estimates, official federal and state benefit tables, and published government, academic and nonprofit sources for history, stories and research. Each figure on the page names its source.
 - **Automatic refresh.** Census figures are refreshed on the first of each month by an automated job that runs the test suite first and stops for human review if any figure moves more than expected.
-- **Limits.** A ZIP code area is not a neighborhood, and small areas carry wide margins of error, which the page shows next to each figure. CDC figures, history and state benefit lines are updated by hand. Puerto Rico and the U.S. territories are not yet included in the benefit lines. Topics without reliable ZIP-level data link to the nearest public source instead of showing a number. The full method and its limits are described on the site.
+- **Limits.** A ZIP code area is not a neighborhood, and small areas carry wide margins of error, which the page shows next to each figure. CDC figures, history and state benefit lines are updated by hand. Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa have benefit lines, but their programs differ from the states, so they show fewer lines and explain why. Topics without reliable ZIP-level data link to the nearest public source instead of showing a number. The full method and its limits are described on the site.
 
 ## Privacy
 

@@ -77,3 +77,7 @@ A custom domain costs about $10 to $15 a year from any registrar. In the reposit
 ## Adding more data sources later
 
 The Census key is the only key the site needs. Other public sources that offer free keys, such as the Bureau of Labor Statistics, go into the same Secrets area under their own names, and only when that source is connected.
+
+## Keeping the benefit lines current
+
+The benefit lines change each year, usually in January and October. The federal figures are in `src/index.template.html` near the words `FPL26` and `EITC26`. The state and territory figures are in `data/states.json`, and each entry names its sources. Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa are marked `"territory": true`. Their programs differ from the states, so each also has its own `src` list of official pages and `glance` notes in plain words, with dates inside the text. Re-read those pages at the same time. Puerto Rico's own work credit (`localEitc`) changes each February, when Puerto Rico's tax agency, Hacienda, publishes a bulletin. After any change, run `npm test` and `npm run build`.
