@@ -128,7 +128,7 @@ export function parseRows(rows, { round = true } = {}) {
     const agg = e('B08013_001'), wk = e('B08303_001');
     const hasComEstimate = wk > 0 && agg !== null;
     const hasComMoe = hasComEstimate && m('B08013_001') !== null && m('B08303_001') !== null;
-    const com = hasCom ? agg / wk : null;
+    const com = hasComEstimate ? agg / wk : null;
     const hh = e('B08201_001'), nov = e('B08201_002');
     const hasNovEstimate = hh > 0 && nov !== null;
     const hasNovMoe = hasNovEstimate && m('B08201_001') !== null && m('B08201_002') !== null;
