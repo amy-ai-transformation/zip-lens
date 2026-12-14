@@ -15,6 +15,7 @@ test('the build inserts the experience stylesheet after the original style block
   assert.ok(mainEnd < script);
   assert.match(output, /Start with a 5-digit ZIP code/);
   assert.match(output, /Community Overview/);
+  assert.match(output, /zip-lens-comparison-script/);
 });
 
 test('the first experience is organized around five destinations, not competing view modes', () => {
