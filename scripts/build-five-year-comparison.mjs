@@ -9,8 +9,8 @@
 import { mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { parseRows, apiUrl, VARS } from './refresh-census.mjs';
-const COMPARISON_VARS = [
+import { parseRows, apiUrl } from './refresh-census.mjs';
+export const COMPARISON_VARS = [
   'B19013_001', 'B19301_001', 'B17001_001', 'B17001_002',
   'B15003_001', 'B15003_022', 'B15003_023', 'B15003_024', 'B15003_025',
   'B25064_001', 'B25070_001', 'B25070_002', 'B25070_003', 'B25070_004',
@@ -19,7 +19,7 @@ const COMPARISON_VARS = [
 ];
 // Census API get requests are capped at 50 selected fields. Each ACS variable needs
 // estimate and MOE columns, plus NAME and geography, so split into <=24-variable requests.
-const VARIABLE_BATCH_SIZE = 24;
+export const VARIABLE_BATCH_SIZE = 24;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'comparison');
