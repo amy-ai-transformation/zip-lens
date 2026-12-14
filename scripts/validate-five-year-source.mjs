@@ -120,13 +120,18 @@ async function fetchPeriod(year) {
     batches.push(COMPARISON_VARS.slice(index, index + VARIABLE_BATCH_SIZE));
   }
   const merged = new Map();
-  for (const variables of batches) {
-    const url = apiUrl(ZCTAS, process.env.CENSUS_API_KEY || '', year, variables);
+  // The Census API accepts one ZCTA predicate per request. The full audit uses
+  // the wildcard query already used by the production comparison builder.
+  const requests = ALL_ZCTAS
+    ? batches.map(variables => ({ zctas:['*'], variables }))
+    : SAMPLE_ZCTAS.flatMap(zip => batches.map(variables => ({ zctas:[zip], variables })));
+  for (const request of requests) {
+    const url = apiUrl(request.zctas, process.env.CENSUS_API_KEY || '', year, request.variables);
     const rows = await fetchJson(url, 'ACS ' + year + ' ZCTA source request');
     const header = rows[0] || [];
     const geography = 'zip code tabulation area';
     assert.ok(header.includes(geography), 'ACS ' + year + ' response omitted the ZCTA geography column.');
-    const missing = variables.flatMap(variable => [variable + 'E', variable + 'M']).filter(name => !header.includes(name));
+    const missing = request.variables.flatMap(variable => [variable + 'E', variable + 'M']).filter(name => !header.includes(name));
     assert.equal(missing.length, 0, 'ACS ' + year + ' response omitted requested fields: ' + missing.join(', '));
     const geoIndex = header.indexOf(geography);
     for (const row of rows.slice(1)) {
