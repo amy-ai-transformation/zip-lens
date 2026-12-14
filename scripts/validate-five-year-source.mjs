@@ -101,7 +101,7 @@ async function verifyTableMetadata(year) {
     const metadata = await fetchJson(url, 'ACS ' + year + ' group metadata ' + spec.id);
     const groupDescription = String(metadata.description || metadata.name || '');
     assert.match(groupDescription, spec.description,
-      'ACS ' + year + ' table ' + spec.id + ' title did not match. API description: ' + JSON.stringify(metadata.description) + '; group name: ' + JSON.stringify(metadata.name));
+      'ACS ' + year + ' table ' + spec.id + ' title did not match. Metadata response: ' + JSON.stringify(metadata).slice(0, 1600));
     for (const [variable, expectedLabel] of Object.entries(spec.labels)) {
       const definition = metadata.variables && metadata.variables[variable + 'E'];
       assert.ok(definition, 'ACS ' + year + ' table ' + spec.id + ' is missing estimate variable ' + variable + 'E.');
