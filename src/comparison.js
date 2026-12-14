@@ -78,7 +78,7 @@
     }
     table.appendChild(tbody);tableWrap.appendChild(table);
     status.textContent='Showing comparison for ZIP ' + zip + '. Estimates are survey estimates, not exact counts.';
-    caveat.textContent=(metadata.geographyNote||'ZCTA boundaries can change between Census vintages. Treat ZIP-area differences with caution.')+' '+(metadata.comparabilityNote||'The Census Bureau advises caution when comparing 2020–2024 ACS estimates with earlier periods because of population-control and weighting changes.');
+    caveat.textContent=(metadata.geographyNote||'ZCTA boundaries can change between Census vintages. Treat ZIP-area differences with caution.')+' '+(metadata.comparabilityNote||'The Census Bureau advises caution when comparing 2020–2024 ACS estimates with earlier periods because of population-control and weighting changes.')+' '+(metadata.moeNote||'Some derived percentage margins of error are approximations and do not account for covariance between component estimates.');
     sources.replaceChildren();
     const intro=node('span','', 'Earlier-period dollar estimates and MOEs are inflation-adjusted to 2024 dollars. ');
     sources.appendChild(intro);
@@ -88,7 +88,7 @@
     sources.appendChild(method);
     const census=node('a','','Census ACS statistical testing guidance');census.href=metadata.statisticalReference||'https://www.census.gov/programs-surveys/acs/';census.target='_blank';census.rel='noopener';sources.appendChild(census);
     sources.append(' · ');
-    const comparability=node('a','','Census guidance on comparing 2024 ACS data');comparability.href=metadata.comparabilityReference||'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html';comparability.target='_blank';comparability.rel='noopener';sources.appendChild(comparability);
+    const comparability=node('a','','Census guidance on comparing 2024 ACS data');comparability.href=metadata.comparabilityReference||'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html';comparability.target='_blank';comparability.rel='noopener';sources.appendChild(comparability);\n    sources.append(' · ');\n    const derived=node('a','','Census guidance on derived-estimate MOEs');derived.href=metadata.derivedMoeReference||'https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf';derived.target='_blank';derived.rel='noopener';sources.appendChild(derived);
   }
   async function loadMeta() {
     if(!metaPromise)metaPromise=fetch('comparison/meta.json').then(r=>{if(!r.ok)throw new Error('Comparison dataset is not published yet.');return r.json();});
