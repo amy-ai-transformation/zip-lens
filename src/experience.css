@@ -111,3 +111,207 @@ button,a,summary,select,input { touch-action:manipulation; }
   .js .topnav nav.zl-nav { display:none; }
   .js .topnav.open nav.zl-nav { display:block; }
 }
+
+
+/* Civic Data Atlas identity — presentation-only overrides.
+   The underlying datasets, calculations, navigation behavior and exports remain unchanged. */
+:root:not([data-theme="dark"]):not([data-theme="contrast"]),
+:root[data-theme="light"] {
+  --bg: #F3EFE5;
+  --surface: #FFFFFF;
+  --surface-2: #EAE6DC;
+  --ink: #172D40;
+  --muted: #425363;
+  --line: #D5CEC1;
+  --line-strong: #7E8A8D;
+  --focus: #245D56;
+  --blue: #285B77;
+  --violet: #47766F;
+  --on-violet: #FFFFFF;
+  --glow-a: rgba(71, 118, 111, .12);
+  --glow-b: rgba(213, 154, 72, .10);
+  --warn-bg: #F8EBD8;
+  --warn-line: #9A6326;
+  --viz-dot: #285B77;
+  --viz-whisker: #47766F;
+  --viz-orange: #B95F50;
+  --viz-bar: #47766F;
+  --seq1: #D8E3D9;
+  --seq2: #AFC9B8;
+  --seq3: #7FA596;
+  --seq4: #47766F;
+  --seq5: #244E4A;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #142330;
+  --surface: #1B2F3E;
+  --surface-2: #233C4A;
+  --ink: #F3EFE5;
+  --muted: #D1D8D7;
+  --line: #405461;
+  --line-strong: #73838A;
+  --focus: #F0C16F;
+  --blue: #A8CDDC;
+  --violet: #8EB6A8;
+  --on-violet: #10242B;
+  --glow-a: rgba(142, 182, 168, .12);
+  --glow-b: rgba(213, 154, 72, .09);
+  --warn-bg: #3A3021;
+  --warn-line: #D59A48;
+  --viz-dot: #A8CDDC;
+  --viz-whisker: #8EB6A8;
+  --viz-orange: #E58D78;
+  --viz-bar: #8EB6A8;
+  --seq1: #294C49;
+  --seq2: #37645B;
+  --seq3: #568477;
+  --seq4: #8EB6A8;
+  --seq5: #D7E8DD;
+  color-scheme: dark;
+}
+
+/* A publication-like reading surface, not a neon instrument panel. */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+h1, h2, h3,
+.zl-view-card strong,
+.stat .v,
+.hbtn b {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+h1 { font-size: clamp(2.65rem, 7.4vw, 4.8rem); line-height: 1.02; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.45rem); line-height: 1.12; }
+h3 { font-size: 1.22rem; line-height: 1.25; }
+.lede { max-width:  sixty; max-width: 62ch; font-size: clamp(1.08rem, 2vw, 1.24rem); line-height: 1.6; }
+.eyebrow, .zl-kicker, .zl-nav-label {
+  color: var(--violet);
+  letter-spacing: .12em;
+  font-size: .74rem;
+}
+.hero {
+  background:
+    linear-gradient(180deg, var(--glow-a), transparent 78%),
+    linear-gradient(110deg, var(--bg), var(--surface-2));
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(24px, 4vw, 44px);
+}
+.topnav {
+  border-bottom-color: var(--line-strong);
+  padding-bottom: 18px;
+  margin-bottom: 32px;
+}
+.topnav strong {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  letter-spacing: .035em;
+}
+.topnav strong::after {
+  content: "THE COMMUNITY ATLAS";
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font: 700 .62rem/1.3 var(--font-body);
+  letter-spacing: .16em;
+}
+.topnav nav a {
+  min-height: 40px;
+  text-underline-offset: 4px;
+}
+.wrap { gap: clamp(42px, 6vw, 72px); }
+.head { gap: 10px; margin-bottom: 22px; }
+.head p { max-width: 70ch; line-height: 1.65; }
+.panel {
+  border-color: var(--line);
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(23, 45, 64, .045);
+}
+.stat {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--violet);
+  border-radius: 5px;
+  padding: 14px;
+  background: var(--surface);
+  min-height: 112px;
+}
+.stat .k { letter-spacing: .075em; }
+.stat .v { font-size: clamp(1.65rem, 3vw, 2.15rem); }
+.btn, input[type=text], input[type=number], input[type=search], select, textarea {
+  border-radius: 5px;
+}
+.btn {
+  min-height: 48px;
+  border-color: var(--line-strong);
+}
+.btn[aria-pressed="true"] {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+input[type=text], input[type=number], input[type=search], select, textarea {
+  min-height: 48px;
+  border-color: var(--line-strong);
+}
+#lookup .finder button { min-height: 50px; }
+.banner, .verdict {
+  border-radius: 5px;
+}
+.chip { border-radius: 4px; }
+table { border-collapse: collapse; }
+th {
+  color: var(--ink);
+  background: var(--surface-2);
+  letter-spacing: .035em;
+}
+td, th { border-color: var(--line); }
+a { text-decoration-thickness: 1px; }
+a:hover { color: var(--focus); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* The two entry paths share one identity while retaining their different jobs. */
+#zl-view-picker {
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid var(--violet);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgba(23, 45, 64, .06);
+}
+.zl-view-card {
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  padding: 20px;
+  min-height: 178px;
+}
+.zl-view-card:hover,
+.zl-view-card[aria-pressed="true"] {
+  border-color: var(--violet);
+  transform: translateY(-1px);
+}
+.zl-view-card[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--violet);
+  background: var(--surface-2);
+}
+.zl-view-card strong { font-size: 1.45rem; }
+.zl-view-card .zl-card-action { border-top-color: var(--line); }
+.zl-nav-label { margin-bottom: 5px; }
+.topnav nav.zl-nav a { min-height: 40px; }
+:root[data-theme="contrast"] .zl-view-card[aria-pressed="true"] {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:root[data-theme="contrast"] .stat { border-width: 2px; border-top-width: 4px; }
+@media (max-width: 640px) {
+  .hero-in { gap: 18px; }
+  .topnav { margin-bottom: 22px; }
+  .zl-view-card { padding: 18px; }
+  .panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zl-view-card, .btn { transition: none !important; }
+  .zl-view-card:hover { transform: none; }
+}
