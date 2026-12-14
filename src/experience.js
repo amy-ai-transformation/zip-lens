@@ -116,11 +116,13 @@
     const grid=document.createElement('div');grid.className='zl-nav-grid';
     navigation[view].forEach(groupInfo=>{
       const group=document.createElement('div');group.className='zl-nav-group';
-      const heading=document.createElement('span');heading.className='zl-nav-label';
-      heading.textContent=groupInfo.title[isSpanish()?'es':'en'];group.appendChild(heading);
+      if(groupInfo.ids.length>1){
+        const heading=document.createElement('span');heading.className='zl-nav-label';
+        heading.textContent=groupInfo.title[isSpanish()?'es':'en'];group.appendChild(heading);
+      }
       groupInfo.ids.forEach(id=>{
         const link=ensureAnchor(id);
-        if(link.dataset.zlGeneratedLink==='true')link.textContent=(labels[id]||{en:id,es:id})[isSpanish()?'es':'en'];
+        link.textContent=(labels[id]||{en:id,es:id})[isSpanish()?'es':'en'];
         link.removeAttribute('aria-current');
         if(window.location.hash==='#'+id)link.setAttribute('aria-current','location');
         group.appendChild(link);
@@ -240,7 +242,8 @@
       const target=picker.querySelector('[data-zl-card="'+key+'"]')||picker.querySelector('#zl-'+key);
       if(target)target.textContent=value;
     });
-    const eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede');
+    const eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede'),title=hero.querySelector('h1');
+    if(title)title.textContent=t.pickerTitle;
     if(eyebrow)eyebrow.textContent=t.glanceEyebrow;
     if(lede)lede.textContent=t.glanceLede;
     const zipLabel=picker.parentElement.querySelector('#zl-zip-label');
