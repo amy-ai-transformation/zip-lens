@@ -85,9 +85,9 @@ export function injectExperienceLayer(html) {
   }
   const css = readFileSync(join(root, 'src', 'experience.css'), 'utf8');
   const js = readFileSync(join(root, 'src', 'experience.js'), 'utf8');
-  const style = '<style id="zip-lens-experience-styles">\\n' + css + '\\n</style>';
-  const script = '<script id="zip-lens-experience-script">\\n' + js + '\\n</script>';
-  return html.replace('</head>', style + '\\n</head>').replace('</body>', script + '\\n</body>');
+  const style = '<style id="zip-lens-experience-styles">\n' + css + '\n</style>';
+  const script = '<script id="zip-lens-experience-script">\n' + js + '\n</script>';
+  return html.replace('</head>', style + '\n</head>').replace('</body>', script + '\n</body>');
 }
 
 // Optional cookie-free page counter. Off unless data/site.json has a GoatCounter code.
