@@ -78,7 +78,7 @@
     }
     table.appendChild(tbody);tableWrap.appendChild(table);
     status.textContent='Showing comparison for ZIP ' + zip + '. Estimates are survey estimates, not exact counts.';
-    caveat.textContent=metadata.geographyNote||'ZCTA boundaries can change between Census vintages. Treat ZIP-area differences with caution.';
+    caveat.textContent=(metadata.geographyNote||'ZCTA boundaries can change between Census vintages. Treat ZIP-area differences with caution.')+' '+(metadata.comparabilityNote||'The Census Bureau advises caution when comparing 2020–2024 ACS estimates with earlier periods because of population-control and weighting changes.');
     sources.replaceChildren();
     const intro=node('span','', 'Earlier-period dollar estimates and MOEs are inflation-adjusted to 2024 dollars. ');
     sources.appendChild(intro);
@@ -86,7 +86,7 @@
     sources.append(' · ');
     const method=node('span','', 'The two period MOEs are combined as √(MOE₁² + MOE₂²). A change is marked statistically different only when its absolute value exceeds that combined 90% margin of error. ');
     sources.appendChild(method);
-    const census=node('a','','Census ACS statistical testing guidance');census.href=metadata.statisticalReference||'https://www.census.gov/programs-surveys/acs/';census.target='_blank';census.rel='noopener';sources.appendChild(census);
+    const census=node('a','','Census ACS statistical testing guidance');census.href=metadata.statisticalReference||'https://www.census.gov/programs-surveys/acs/';census.target='_blank';census.rel='noopener';sources.appendChild(census);\n    sources.append(' · ');\n    const comparability=node('a','','Census guidance on comparing 2024 ACS data');comparability.href=metadata.comparabilityReference||'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html';comparability.target='_blank';comparability.rel='noopener';sources.appendChild(comparability);
   }
   async function loadMeta() {
     if(!metaPromise)metaPromise=fetch('comparison/meta.json').then(r=>{if(!r.ok)throw new Error('Comparison dataset is not published yet.');return r.json();});
