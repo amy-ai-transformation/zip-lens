@@ -10,7 +10,16 @@ import { mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseRows, apiUrl, VARS } from './refresh-census.mjs';
-const COMPARISON_VARS = [...new Set([...VARS, 'B25070_002', 'B25070_003', 'B25070_004', 'B25070_005', 'B25070_006'])];
+const COMPARISON_VARS = [
+  'B19013_001', 'B19301_001', 'B17001_001', 'B17001_002',
+  'B15003_001', 'B15003_022', 'B15003_023', 'B15003_024', 'B15003_025',
+  'B25064_001', 'B25070_001', 'B25070_002', 'B25070_003', 'B25070_004',
+  'B25070_005', 'B25070_006', 'B25070_007', 'B25070_008', 'B25070_009',
+  'B25070_010', 'B25070_011', 'B08013_001', 'B08303_001', 'B08201_001', 'B08201_002'
+];
+// Census API get requests are capped at 50 selected fields. Each ACS variable needs
+// estimate and MOE columns, plus NAME and geography, so split into <=24-variable requests.
+const VARIABLE_BATCH_SIZE = 24;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'comparison');
@@ -97,14 +106,37 @@ export function shard(rows) {
   return files;
 }
 async function getPeriod(year, key) {
-  const url = apiUrl(['*'], key, year, COMPARISON_VARS);
-  const response = await fetch(url, { signal:AbortSignal.timeout(180000) });
-  const body = await response.text();
-  if (!response.ok) throw new Error('Census ACS ' + year + ' request failed: HTTP ' + response.status + ' ' + body.slice(0,250));
-  const rows = JSON.parse(body);
-  const missing = COMPARISON_VARS.flatMap(v => [v + 'E', v + 'M']).filter(name => !rows[0]?.includes(name));
-  if (missing.length) throw new Error('Census ACS ' + year + ' response is missing required variables: ' + missing.slice(0,12).join(', '));
-  const parsed = parseRows(rows, { round:false });
+  const batches = [];
+  for (let i = 0; i < COMPARISON_VARS.length; i += VARIABLE_BATCH_SIZE) {
+    batches.push(COMPARISON_VARS.slice(i, i + VARIABLE_BATCH_SIZE));
+  }
+  const batchRows = [];
+  for (const variables of batches) {
+    const url = apiUrl(['*'], key, year, variables);
+    const response = await fetch(url, { signal:AbortSignal.timeout(180000) });
+    const body = await response.text();
+    if (!response.ok) throw new Error('Census ACS ' + year + ' request failed: HTTP ' + response.status + ' ' + body.slice(0,250));
+    const rows = JSON.parse(body);
+    const missing = variables.flatMap(v => [v + 'E', v + 'M']).filter(name => !rows[0]?.includes(name));
+    if (missing.length) throw new Error('Census ACS ' + year + ' response is missing required variables: ' + missing.slice(0,12).join(', '));
+    batchRows.push(rows);
+  }
+  const geographyColumn = 'zip code tabulation area';
+  const mergedHeaders = [...new Set(batchRows.flatMap(rows => rows[0]))];
+  const mergedByGeo = new Map();
+  for (const rows of batchRows) {
+    const header = rows[0];
+    const geoIndex = header.indexOf(geographyColumn);
+    if (geoIndex < 0) throw new Error('Census ACS ' + year + ' response omitted ZCTA geography column.');
+    for (const row of rows.slice(1)) {
+      const geo = row[geoIndex];
+      if (!mergedByGeo.has(geo)) mergedByGeo.set(geo, Object.fromEntries([[geographyColumn, geo]]));
+      const target = mergedByGeo.get(geo);
+      header.forEach((name, index) => { target[name] = row[index]; });
+    }
+  }
+  const mergedRows = [mergedHeaders, ...[...mergedByGeo.values()].map(record => mergedHeaders.map(name => record[name] ?? ''))];
+  const parsed = parseRows(mergedRows, { round:false });
   const count = Object.keys(parsed).length;
   if (count < 30000) throw new Error('Census ACS ' + year + ' returned only ' + count + ' ZCTAs; refusing to write partial data.');
   return parsed;
