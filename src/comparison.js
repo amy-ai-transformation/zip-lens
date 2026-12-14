@@ -53,7 +53,7 @@
     if(!record){status.textContent='No comparison record was returned for ZIP ' + zip + '.';return;}
     const table=node('table','zl-five-year-table');
     const thead=node('thead'),hr=node('tr');
-    ['Measure','2015–2019 (2024 dollars)','2020–2024','Change','90% MOE of change','Interpretation'].forEach(x=>cell(hr,x,true));
+    ['Measure','2015–2019 estimate','2020–2024 estimate','Change','90% MOE of change','Interpretation'].forEach(x=>cell(hr,x,true));
     thead.appendChild(hr);table.appendChild(thead);
     const tbody=node('tbody');
     for(const key of Object.keys(labels)){
