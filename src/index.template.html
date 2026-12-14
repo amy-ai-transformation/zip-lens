@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>Zip Lens</title>
-<meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Type any US ZIP code, or pick one of 20 samples, to see Census poverty and income with margins of error, CDC health estimates, a US map and sortable table. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
+<meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Type any US ZIP code, or pick one of 18 samples, to see Census poverty and income with margins of error, CDC health estimates, a US map and sortable table. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,7 +349,7 @@ button.drow { cursor: pointer; }
     <h1>Zip Lens</h1>
     <p class="lede" data-i18n="hero_lede">Pick a ZIP code and see how poverty shows up there: income, health, mental health, and the history behind it. Every number carries its source, its date and its margin of error. Where a topic has no public data at the ZIP level, the page says so and links to the nearest source.</p>
     <div class="chips">
-      <span class="chip">20 sample ZIPs across the US</span>
+      <span class="chip">18 sample ZIPs across the US</span>
       <span class="chip">Census ACS __ACS_YEAR__ 5-year</span>
       <span class="chip">CDC PLACES 2025 release</span>
       <span class="chip">Census figures updated __CENSUS_REFRESHED__</span>
@@ -384,7 +384,7 @@ button.drow { cursor: pointer; }
 <section id="lookup">
   <div class="head">
     <h2 data-i18n="sec_lookup">Lookup</h2>
-    <p>Twenty ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Seven belong to the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.</p>
+    <p>Eighteen ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Five represent the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.</p>
   </div>
   <div id="zipbtns"></div>
   <form class="finder" id="finder" autocomplete="off">
@@ -419,7 +419,7 @@ button.drow { cursor: pointer; }
 <section id="compare">
   <div class="head">
     <h2 data-i18n="sec_compare">Compare the sample</h2>
-    <p>Where the 20 ZIPs are, how poverty and health measures line up, and every figure in one sortable table.</p>
+    <p>Where the 18 sample ZIPs are, how poverty and health measures line up, and every figure in one sortable table.</p>
   </div>
   <div class="two">
     <div class="panel fig" id="mapbox"></div>
@@ -657,8 +657,8 @@ button.drow { cursor: pointer; }
   <div class="tablewrap"><table>
     <thead><tr><th>Layer</th><th>Status</th><th>Note</th></tr></thead>
     <tbody>
-      <tr><td><b>Population, income, poverty, education, age</b><br><span class="muted small">Census ACS __ACS_YEAR__ 5-year</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">Pulled straight from the Census Bureau’s data service, last updated __CENSUS_REFRESHED__. Covers the 20 sample ZIPs and any ZIP you type.</td></tr>
-      <tr><td><b>Mental health, depression, binge drinking, insurance, disability, smoking</b><br><span class="muted small">CDC PLACES, ZCTA, 2025 release</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">18 of 20 ZIPs. The CDC record for 41701 and 19134 did not include these measures. Model-based estimates.</td></tr>
+      <tr><td><b>Population, income, poverty, education, age</b><br><span class="muted small">Census ACS __ACS_YEAR__ 5-year</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">Pulled straight from the Census Bureau’s data service, last updated __CENSUS_REFRESHED__. Covers the 18 sample ZIPs and any ZIP you type.</td></tr>
+      <tr><td><b>Mental health, depression, binge drinking, insurance, disability, smoking</b><br><span class="muted small">CDC PLACES, ZCTA, 2025 release</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">16 of 18 sample ZIPs. The CDC record for 41701 and 19134 did not include these measures. Model-based estimates.</td></tr>
       <tr><td><b>Rent, rent burden, commute time, households without a car, earnings</b><br><span class="muted small">Census ACS, ZIP area</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">In each ZIP panel, with margins of error.</td></tr>
       <tr><td><b>Child poverty, internet</b><br><span class="muted small">Census ACS</span></td><td><span class="st off">&#9675; Source link</span></td><td class="small">Available from Census ACS tables on data.census.gov.</td></tr>
       <tr><td><b>Unemployment and wages</b><br><span class="muted small">Department of Labor, BLS</span></td><td><span class="st off">&#9675; Source link</span></td><td class="small">County level at best. Each ZIP panel shows median earnings per worker from the Census instead.</td></tr>
@@ -855,7 +855,7 @@ const SORTED = [...Z].sort((a, b) => b.pov - a.pov);
 /* ---------- any ZIP code: files in zcta/, one per first three digits, built monthly from the same public sources ---------- */
 const ZMETA = __ZCTA_META__;
 const ZFILES = {};
-/* ZIP codes the visitor looked up, added to the map, scatter plot, table and dashboards next to the 20 samples.
+/* ZIP codes the visitor looked up, added to the map, scatter plot, table and dashboards next to the 18 samples.
    Kept in this browser only (localStorage), so they are still there next time. */
 let MINE = [];
 const MINE_MAX = 10;
@@ -1179,7 +1179,7 @@ const ROLES = [
     'PLACES figures are model-based and crude, not age-adjusted. Do not treat them as survey counts.',
     'Read the method notes and send corrections.']},
   {id:'press', label:'Journalist', lens:'work', tips:[
-    'Read the “read with care” notes before quoting a ZIP. 32304’s rate may be inflated by students.',
+    'Read the “read with care” notes before quoting a ZIP. 32304’s rate may be inflated by students; other Tallahassee ZIPs can be looked up separately.',
     'Quote ranges, and say ZIP Code Tabulation Area, not ZIP code.',
     'Every panel links to its source. Check against data.census.gov first.']}
 ];
@@ -1464,7 +1464,7 @@ const H = [
       'Congress passed the Uranium Mill Tailings Radiation Control Act in 1978. The Department of Energy and the Navajo Nation signed a cleanup agreement in 1983. By September 1986 all the tailings and related materials, including contaminated material from nearby properties, had been sealed in a disposal cell built on the old tailings piles.',
       'The department’s Office of Legacy Management still runs the site, with annual inspections, maintenance and groundwater monitoring and no end date. The fact sheet says past milling left ammonia, manganese, nitrate, selenium, strontium, sulfate and uranium in the groundwater, and that about 1 million gallons of floodplain water a month are pumped to an evaporation pond. An agreement between the department and the Navajo Nation bars use of the floodplain groundwater.'],
     read:'The fact sheet says nothing about the health of people who live nearby or what the community has said, and it does not say how much ore was processed.', src:[['U.S. Department of Energy Office of Legacy Management, Shiprock, New Mexico, Disposal Site fact sheet','https://www.energy.gov/lm/articles/shiprock-new-mexico-disposal-site-fact-sheet']]},
-  {id:'h34', year:'1956 to 1957', era:'rights', title:'The Tallahassee bus boycott', chk:'gov', pin:'32304', zip:'32304', zips:['32304', '32305', '32312'], zipNote:'These are Tallahassee ZIPs in the sample. The state archive page covers the city and names the FAMU and Frenchtown bus routes. It names no ZIP code.',
+  {id:'h34', year:'1956 to 1957', era:'rights', title:'The Tallahassee bus boycott', chk:'gov', pin:'32304', zip:'32304', zips:['32304'], zipNote:'This is the one Tallahassee ZIP in the sample. The state archive page covers the city and names the FAMU and Frenchtown bus routes; it does not identify a ZIP code.',
     body:['On May 26, 1956, two Florida A&M students, Wilhelmina Jakes and Carrie Patterson, sat in the whites-only section of a Tallahassee city bus. The driver stopped at a service station and called the police when they would not move to the back. The students were arrested and charged with “placing themselves in a position to incite a riot.”',
       'FAMU students organized a campus-wide boycott, and the Rev. C. K. Steele of Bethel Baptist Church formed the Inter-Civic Council to run it across the city. Most protesters did not own cars, so supporters loaned cars and shared rides. Twenty-one Inter-Civic Council members were convicted of running an illegal transportation system without a franchise and fined $11,000.',
       'A 1956 telegram to Governor LeRoy Collins said Black riders had supplied more than 60 percent of the bus company’s income the year before and had spent over $100,000 with Cities Transit, Inc. in 1955. The company halted all buses for a month and offered to hire Black drivers for the FAMU and Frenchtown routes. The city repealed its segregated-seating ordinance on January 7, 1957, replaced it with an assigned-seating ordinance, and by summer 1957 city buses were integrated.'],
@@ -1625,7 +1625,7 @@ const SHELF = [
 
 /* ---------- public data index ---------- */
 const D = [
- ['American Community Survey','Census Bureau','ZIP area, tract, block group','Yearly; 5-year average','https://www.census.gov/programs-surveys/acs','on','Shown here: six figures, 20 ZIPs',1],
+ ['American Community Survey','Census Bureau','ZIP area, tract, block group','Yearly; 5-year average','https://www.census.gov/programs-surveys/acs','on','Shown here: six figures, 18 ZIPs',1],
  ['CDC PLACES','CDC','ZIP area, tract, county','Yearly','https://www.cdc.gov/places/','on','Shown here: six measures, 18 ZIPs',1],
  ['IRS Statistics of Income, ZIP code data','IRS','ZIP','Yearly','https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi','off','Source link',1],
  ['Small Area Income and Poverty Estimates','Census Bureau','County, school district','Yearly','https://www.census.gov/programs-surveys/saipe.html','part','Source link',0],
@@ -1738,7 +1738,7 @@ function renderReadout() {
   if (!note && d.extra && d.pop != null && d.pop < 1000) note = 'Fewer than 1,000 people live here, so every figure has a wide margin of error.';
   document.getElementById('readout').innerHTML =
     '<div class="readout-head"><h3 style="font-size:1.5rem">' + d.z + ' &middot; ' + d.place + '</h3><span class="chip">ZIP Code Tabulation Area</span></div>' +
-    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + 'Not one of the 20 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.</p>' : '') +
+    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + 'Not one of the 18 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.</p>' : '') +
     '<div class="stats">' +
       stat('People living here', n0(d.pop), '') +
       stat('Poverty rate', pct(d.pov), hasPov ? '&plusmn; ' + d.povM.toFixed(1) + ' points &middot; ' + n0(d.povN) + ' people &plusmn; ' + n0(d.povNM) : '') +
@@ -1820,8 +1820,8 @@ function renderMap() {
   }).join('') + extraDot();
   const key = [1, 2, 3, 4, 5].map(i => '<span><i class="sq" style="background:var(--seq' + i + ')"></i>' + BINLAB[i] + '</span>').join('');
   document.getElementById('mapbox').innerHTML =
-    '<h3>Where the 20 ZIPs are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The three Tallahassee ZIPs are drawn side by side; they are within a few miles of each other.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
-    '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of the 20 sample ZIP codes, colored by poverty rate">' + baseMap() + dots + '</svg>' +
+    '<h3>Where the 18 sample ZIPs are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The three Tallahassee ZIPs are drawn side by side; they are within a few miles of each other.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
+    '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of the 18 sample ZIP codes, colored by poverty rate">' + baseMap() + dots + '</svg>' +
     '<div class="legend">' + key + '<span><i style="background:var(--viz-orange)"></i>Selected</span></div>';
 }
 function renderScatter() {
@@ -1867,7 +1867,7 @@ function renderTable() {
     return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sortDir;
   });
   document.getElementById('tbl').innerHTML =
-    '<h3>Every figure, sortable</h3><p class="sub">The 20 sample ZIPs' + mineNote() + '. Select a column heading to sort. Select a row to open its panel. Census figures: ACS __ACS_YEAR__ 5-year. Health figures: CDC PLACES 2025 release, modeled.</p>' +
+    '<h3>Every figure, sortable</h3><p class="sub">The 18 sample ZIPs' + mineNote() + '. Select a column heading to sort. Select a row to open its panel. Census figures: ACS __ACS_YEAR__ 5-year. Health figures: CDC PLACES 2025 release, modeled.</p>' +
     '<div class="tablewrap wide"><table style="min-width:980px"><thead><tr>' + COLS.map(c => '<th class="' + (c[4] ? 'num' : '') + '" aria-sort="' + (c[0] === sortKey ? (sortDir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-sort="' + c[0] + '">' + c[1] + (c[0] === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>').join('') + '</tr></thead><tbody>' +
     rows.map(d => '<tr class="' + (d.z === sel ? 'sel' : '') + '" data-z="' + d.z + '" style="cursor:pointer">' + COLS.map(c => '<td class="' + (c[4] ? 'num' : '') + '">' + c[3](d) + '</td>').join('') + '</tr>').join('') +
     '</tbody></table></div>';
@@ -2408,7 +2408,7 @@ function dashModel() {
   if (dtab === 'cliff') return cliffModel();
   if (dtab === 'gap') return gapModel();
   if (dtab === 'then') return thenModel();
-  const sampleNote = 'These are 20 sample ZIP codes chosen to span very different places. They are not a random sample of the country.';
+  const sampleNote = 'These are 18 sample ZIP codes chosen to span very different places. They are not a random sample of the country.';
   if (dtab === 'rank') {
     const m = DMBY[dm];
     const all = CMP(), rows = all.map(d => ({d, x:dval(m, d)})).filter(r => r.x).sort((a, b) => b.x.v - a.x.v);
@@ -2439,7 +2439,7 @@ function dashModel() {
       rows: out.map(o => [o.d.z, o.d.place, +o.x.v.toFixed(1), o.x.lo == null ? '' : +o.x.lo.toFixed(1), o.x.hi == null ? '' : +o.x.hi.toFixed(1)]),
       src: m.src,
       chartSeries: [{name:m.name, labels:out.map(o => o.d.place + ' ' + o.d.z), values:out.map(o => +o.x.v.toFixed(1))}],
-      note: 'Sample of 20 ZIP codes' + mineNote() + '. Ranges are shown only where the source publishes one.' + (MINE.length ? '' : ' Type any ZIP code in the Lookup to add it here.')
+      note: 'Sample of 18 ZIP codes' + mineNote() + '. Ranges are shown only where the source publishes one.' + (MINE.length ? '' : ' Type any ZIP code in the Lookup to add it here.')
     };
   }
   if (dtab === 'cost') {
