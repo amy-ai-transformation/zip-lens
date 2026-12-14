@@ -97,7 +97,7 @@ test('comparison interface explains inflation adjustment, MOE and uncertainty in
   assert.match(source, /90% MOE of change/);
   assert.match(source, /√\(MOE₁² \+ MOE₂²\)/);
   assert.match(source, /different ZCTA boundary vintages|ZCTA boundaries can change/);
-  assert.match(source, /population-control and weighting changes/);
+  assert.match(source, /population-control and weighting changes/);\n  assert.match(source, /do not account for covariance between component estimates/);
   assert.match(source, /role="status"/);
   assert.match(source, /setAttribute\('tabindex','0'\)/);
   assert.match(source, /ACS five-year estimates, changes and 90% margins of error/);
