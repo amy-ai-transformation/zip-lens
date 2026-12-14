@@ -33,6 +33,10 @@ test('comparison parsing preserves full estimate and MOE precision before calcul
   assert.equal(precise.pov,100/3);
   assert.equal(rounded.pov,33.3);
   assert.equal(precise.rb,100*40/90);
+  values.B17001_002M = '';
+  const estimateWithoutMoe = parseRows([header,header.map(h=>values[h])],{round:false})['12345'];
+  assert.equal(estimateWithoutMoe.pov,100/3);
+  assert.equal(estimateWithoutMoe.povM,null);
 });
 
 test('Census-recommended R-CPI-U-RS adjustment converts 2019 dollars and MOEs to 2024 dollars', () => {
