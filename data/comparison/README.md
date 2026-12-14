@@ -6,7 +6,7 @@ This is a separate, reproducible comparison layer. It does not replace `data/zip
 - 2015–2019 ACS 5-year estimates (2019 release)
 - 2020–2024 ACS 5-year estimates (2024 release)
 
-The periods do not overlap. ZCTA boundaries differ by vintage, so matching five-digit GEOIDs do not prove identical geographic footprints. The interface must keep that warning visible next to the comparison.
+The periods do not overlap. ZCTA boundaries differ by vintage, so matching five-digit GEOIDs do not prove identical geographic footprints. The Census Bureau also advises caution comparing 2020–2024 with earlier ACS 5-year periods because of 2020 population-control and weighting-method changes, and because five-year estimates smooth short-term changes. The interface must keep both warnings visible next to the comparison. Source: https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html
 
 ## Inflation
 Dollar estimates and their 90% MOEs from the earlier period are converted to 2024 dollars using BLS Consumer Price Index Research Series using current methods (R-CPI-U-RS), as specified by Census for comparing these ACS periods: 2019 = 375.8; 2024 = 462.5; factor = 462.5 / 375.8 = 1.23070782. The Census Bureau states that the 2015–2019 ACS 5-year dollar estimates are in 2019 dollars and recommends this factor to convert them to 2024 dollars. Sources: https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html and https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm
