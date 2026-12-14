@@ -6,10 +6,7 @@ import {
   COMPARISON_VARS, VARIABLE_BATCH_SIZE, CPI, METRICS, comparePeriods
 } from './build-five-year-comparison.mjs';
 
-const SAMPLE_ZCTAS = [
-  {zip:'32301', state:'12'}, {zip:'32303', state:'12'}, {zip:'32304', state:'12'}, {zip:'32308', state:'12'},
-  {zip:'48205', state:'26'}, {zip:'78520', state:'48'}, {zip:'60624', state:'17'}, {zip:'90011', state:'06'}
-];
+const SAMPLE_ZCTAS = ['32301', '32303', '32304', '32308', '48205', '78520', '60624', '90011'];
 const YEARS = [2019, 2024];
 const ALL_ZCTAS = process.argv.includes('--all');
 const REQUIRED_GROUPS = [
@@ -89,16 +86,6 @@ function independentRatioMoe(numerator, numeratorMoe, denominator, denominatorMo
   return Number.isFinite(result) ? result : null;
 }
 
-function sampleApiUrl(zip, state, year, variables) {
-  const get = ['NAME', ...variables.flatMap(variable => [variable + 'E', variable + 'M'])].join(',');
-  const params = new URLSearchParams({
-    get,
-    for:'zip code tabulation area:' + zip,
-    in:'state:' + state
-  });
-  if (process.env.CENSUS_API_KEY) params.set('key', process.env.CENSUS_API_KEY);
-  return 'https://api.census.gov/data/' + year + '/acs/acs5?' + params.toString();
-}
 
 async function fetchJson(url, description) {
   const response = await fetch(url, { signal:AbortSignal.timeout(120000) });
@@ -133,15 +120,11 @@ async function fetchPeriod(year) {
     batches.push(COMPARISON_VARS.slice(index, index + VARIABLE_BATCH_SIZE));
   }
   const merged = new Map();
-  // The Census API accepts one ZCTA predicate per request. The full audit uses
-  // the wildcard query already used by the production comparison builder.
-  const requests = ALL_ZCTAS
-    ? batches.map(variables => ({ variables, zcta:null }))
-    : SAMPLE_ZCTAS.flatMap(zcta => batches.map(variables => ({ variables, zcta })));
-  for (const request of requests) {
-    const url = ALL_ZCTAS
-      ? apiUrl(['*'], process.env.CENSUS_API_KEY || '', year, request.variables)
-      : sampleApiUrl(request.zcta.zip, request.zcta.state, year, request.variables);
+  // ZCTAs are not consistently nested under states in the ACS API hierarchy.
+  // Use the supported national wildcard query, as the production builder does, then
+  // filter to the representative sample unless this is a full national audit.
+  for (const variables of batches) {
+    const url = apiUrl(['*'], process.env.CENSUS_API_KEY || '', year, variables);
     const rows = await fetchJson(url, 'ACS ' + year + ' ZCTA source request');
     const header = rows[0] || [];
     const geography = 'zip code tabulation area';
@@ -157,11 +140,11 @@ async function fetchPeriod(year) {
     }
   }
   if (!ALL_ZCTAS) {
-    const missing = SAMPLE_ZCTAS.filter(item => !merged.has(item.zip)).map(item => item.zip);
+    const missing = SAMPLE_ZCTAS.filter(zip => !merged.has(zip));
     assert.equal(missing.length, 0, 'ACS ' + year + ' did not return selected sample ZCTAs: ' + missing.join(', '));
-  } else {
-    assert.ok(merged.size >= 30000, 'ACS ' + year + ' returned only ' + merged.size + ' ZCTAs; expected national coverage.');
+    return new Map(SAMPLE_ZCTAS.map(zip => [zip, merged.get(zip)]));
   }
+  assert.ok(merged.size >= 30000, 'ACS ' + year + ' returned only ' + merged.size + ' ZCTAs; expected national coverage.');
   return merged;
 }
 
