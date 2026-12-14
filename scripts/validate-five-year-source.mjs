@@ -129,7 +129,7 @@ async function fetchPeriod(year) {
     const header = rows[0] || [];
     const geography = 'zip code tabulation area';
     assert.ok(header.includes(geography), 'ACS ' + year + ' response omitted the ZCTA geography column.');
-    const missing = request.variables.flatMap(variable => [variable + 'E', variable + 'M']).filter(name => !header.includes(name));
+    const missing = variables.flatMap(variable => [variable + 'E', variable + 'M']).filter(name => !header.includes(name));
     assert.equal(missing.length, 0, 'ACS ' + year + ' response omitted requested fields: ' + missing.join(', '));
     const geoIndex = header.indexOf(geography);
     for (const row of rows.slice(1)) {
