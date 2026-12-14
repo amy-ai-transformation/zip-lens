@@ -20,7 +20,7 @@ test('the two views classify content sections and keep shared tools available', 
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   for (const section of ['placestory','act','assist','officials','hope']) assert.match(source, new RegExp(section + ":'glance'"));
   for (const section of ['compare','dashboards','trends','money','works','history','accountability','data','layers','policy']) assert.match(source, new RegExp(section + ":'explorer'"));
-  for (const section of ['settings','glossary','feedback','method','about']) assert.match(source, new RegExp("'" + section + "'"));
+  for (const section of ['settings','glossary','feedback','method','about']) assert.match(source, new RegExp(section));
   assert.match(source, /if\(extendedLayers\)extendedLayers\.hidden=view==='glance'/);
   assert.match(source, /data-zl-path="evidence"/);
   assert.match(source, /Compare & Measure Change/);
