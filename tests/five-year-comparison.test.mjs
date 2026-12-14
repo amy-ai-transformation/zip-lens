@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compareEstimate, comparePeriods, combinedMoe, CPI, GEOGRAPHY_NOTE, METRICS, COMPARISON_VARS, VARIABLE_BATCH_SIZE } from '../scripts/build-five-year-comparison.mjs';
-import { parseRows } from '../scripts/refresh-census.mjs';
+import { parseRows, moeProportion } from '../scripts/refresh-census.mjs';
 
 test('comparison parsing preserves full estimate and MOE precision before calculations', () => {
   const variables = [
@@ -110,4 +110,93 @@ test('comparison interface explains inflation adjustment, MOE and uncertainty in
   assert.match(source, /role="status"/);
   assert.match(source, /setAttribute\('tabindex','0'\)/);
   assert.match(source, /ACS five-year estimates, changes and 90% margins of error/);
+});
+
+
+test('derived proportion MOE follows the Census handbook formula and conservative fallback', () => {
+  // When the subtraction term is non-negative, use the difference of squared terms.
+  const standard = moeProportion(40, 4, 100, 5);
+  const p = 0.4;
+  assert.ok(Math.abs(standard - Math.sqrt(4 ** 2 - p ** 2 * 5 ** 2) / 100) < 1e-12);
+
+  // When the subtraction term is negative, use the prescribed sum fallback.
+  const fallback = moeProportion(90, 2, 100, 20);
+  assert.ok(Math.abs(fallback - Math.sqrt(2 ** 2 + 0.9 ** 2 * 20 ** 2) / 100) < 1e-12);
+});
+
+test('derived proportion MOE rejects unusable denominators and missing inputs', () => {
+  assert.equal(moeProportion(10, 1, 0, 1), null);
+  assert.equal(moeProportion(10, null, 100, 1), null);
+  assert.equal(moeProportion(null, 1, 100, 1), null);
+  assert.equal(moeProportion(10, 1, 100, null), null);
+});
+
+test('ACS parser applies the intended universe and ratio formulas across derived measures', () => {
+  const vars = [
+    'B17001_001','B17001_002',
+    'B15003_001','B15003_022','B15003_023','B15003_024','B15003_025',
+    'B25070_001','B25070_002','B25070_003','B25070_004','B25070_005','B25070_006',
+    'B25070_007','B25070_008','B25070_009','B25070_010','B25070_011',
+    'B08013_001','B08303_001','B08201_001','B08201_002'
+  ];
+  const header = ['NAME', ...vars.flatMap(v => [v + 'E', v + 'M']), 'zip code tabulation area'];
+  const values = Object.fromEntries(header.map(h => [h, '']));
+  values.NAME = 'Formula Test ZCTA';
+  values['zip code tabulation area'] = '54321';
+  const put = (variable, estimate, moe) => {
+    values[variable + 'E'] = String(estimate);
+    values[variable + 'M'] = String(moe);
+  };
+
+  put('B17001_001', 100, 5);
+  put('B17001_002', 20, 3);
+  put('B15003_001', 200, 8);
+  put('B15003_022', 10, 1);
+  put('B15003_023', 5, 1);
+  put('B15003_024', 3, 1);
+  put('B15003_025', 2, 1);
+
+  // Ten mutually exclusive rent-burden categories form the denominator;
+  // categories 007–010 are the 30%+ numerator.
+  for (const [v, e, m] of [
+    ['B25070_002',10,1],['B25070_003',10,1],['B25070_004',10,1],
+    ['B25070_005',10,1],['B25070_006',10,1],['B25070_007',10,1],
+    ['B25070_008',10,1],['B25070_009',10,1],['B25070_010',10,1]
+  ]) put(v,e,m);
+  put('B25070_001', 100, 6);
+  put('B25070_011', 10, 2);
+
+  put('B08013_001', 12000, 300);
+  put('B08303_001', 400, 20);
+  put('B08201_001', 100, 5);
+  put('B08201_002', 25, 3);
+
+  const parsed = parseRows([header, header.map(h => values[h])], { round:false })['54321'];
+  const eduMoe = Math.sqrt(1 ** 2 + 1 ** 2 + 1 ** 2 + 1 ** 2);
+  const rentDenMoe = Math.sqrt(9);
+  const rentNumMoe = Math.sqrt(4);
+  assert.equal(parsed.pov, 20);
+  assert.ok(Math.abs(parsed.povM - 100 * moeProportion(20, 3, 100, 5)) < 1e-12);
+  assert.equal(parsed.ba, 10);
+  assert.ok(Math.abs(parsed.baM - 100 * moeProportion(20, eduMoe, 200, 8)) < 1e-12);
+  assert.equal(parsed.rb, 100 * 40 / 90);
+  assert.ok(Math.abs(parsed.rbM - 100 * moeProportion(40, rentNumMoe, 90, rentDenMoe)) < 1e-12);
+  assert.equal(parsed.com, 30);
+  assert.ok(Math.abs(parsed.comM - Math.sqrt(300 ** 2 + 30 ** 2 * 20 ** 2) / 400) < 1e-12);
+  assert.equal(parsed.nov, 25);
+  assert.ok(Math.abs(parsed.novM - 100 * moeProportion(25, 3, 100, 5)) < 1e-12);
+});
+
+test('ACS parser leaves derived estimates unavailable for zero denominators', () => {
+  const vars = ['B17001_001','B17001_002'];
+  const header = ['NAME', ...vars.flatMap(v => [v + 'E', v + 'M']), 'zip code tabulation area'];
+  const values = {
+    NAME:'Zero denominator ZCTA',
+    'zip code tabulation area':'00001',
+    B17001_001E:'0', B17001_001M:'1',
+    B17001_002E:'0', B17001_002M:'1'
+  };
+  const parsed = parseRows([header, header.map(h => values[h] ?? '')], { round:false })['00001'];
+  assert.equal(parsed.pov, null);
+  assert.equal(parsed.povM, null);
 });
