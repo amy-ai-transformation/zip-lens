@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { compareEstimate, comparePeriods, combinedMoe, CPI, GEOGRAPHY_NOTE, METRICS } from '../scripts/build-five-year-comparison.mjs';
+import { compareEstimate, comparePeriods, combinedMoe, CPI, GEOGRAPHY_NOTE, METRICS, COMPARISON_VARS, VARIABLE_BATCH_SIZE } from '../scripts/build-five-year-comparison.mjs';
 import { parseRows } from '../scripts/refresh-census.mjs';
 
 test('comparison parsing preserves full estimate and MOE precision before calculations', () => {
@@ -37,6 +37,14 @@ test('comparison parsing preserves full estimate and MOE precision before calcul
   const estimateWithoutMoe = parseRows([header,header.map(h=>values[h])],{round:false})['12345'];
   assert.equal(estimateWithoutMoe.pov,100/3);
   assert.equal(estimateWithoutMoe.povM,null);
+});
+
+test('Census API comparison batches stay within the 50-field request limit', () => {
+  assert.ok(COMPARISON_VARS.length > VARIABLE_BATCH_SIZE);
+  for (let i=0;i<COMPARISON_VARS.length;i+=VARIABLE_BATCH_SIZE) {
+    const batch=COMPARISON_VARS.slice(i,i+VARIABLE_BATCH_SIZE);
+    assert.ok(1 + 2*batch.length <= 50);
+  }
 });
 
 test('Census-recommended R-CPI-U-RS adjustment converts 2019 dollars and MOEs to 2024 dollars', () => {
