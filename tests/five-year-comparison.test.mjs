@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compareEstimate, comparePeriods, combinedMoe, CPI, GEOGRAPHY_NOTE, METRICS, COMPARISON_VARS, VARIABLE_BATCH_SIZE } from '../scripts/build-five-year-comparison.mjs';
-import { parseRows, moeProportion } from '../scripts/refresh-census.mjs';
+import { parseRows, moeProportion, moeSum, ratePercent, standardErrorFromMoe, confidenceInterval90, coefficientOfVariation, moeIndependentRatio, ACS_90_Z } from '../scripts/refresh-census.mjs';
 
 test('comparison parsing preserves full estimate and MOE precision before calculations', () => {
   const variables = [
@@ -199,4 +199,35 @@ test('ACS parser leaves derived estimates unavailable for zero denominators', ()
   const parsed = parseRows([header, header.map(h => values[h] ?? '')], { round:false })['00001'];
   assert.equal(parsed.pov, null);
   assert.equal(parsed.povM, null);
+});
+
+
+test('ACS statistical toolkit helpers calculate rates, standard errors, confidence intervals and CV', () => {
+  assert.equal(ACS_90_Z, 1.645);
+  assert.equal(ratePercent(25, 100), 25);
+  assert.equal(ratePercent(0, 100), 0);
+  assert.equal(ratePercent(1, 0), null);
+  assert.equal(ratePercent(-1, 10), null);
+  assert.equal(ratePercent(1, Infinity), null);
+
+  assert.ok(Math.abs(standardErrorFromMoe(16.45) - 10) < 1e-12);
+  assert.equal(standardErrorFromMoe(-1), null);
+  assert.deepEqual(confidenceInterval90(50, 4), { lower:46, upper:54 });
+  assert.equal(confidenceInterval90(50, null), null);
+
+  assert.ok(Math.abs(coefficientOfVariation(100, 16.45) - 0.1) < 1e-12);
+  assert.equal(coefficientOfVariation(0, 10), null);
+  assert.equal(coefficientOfVariation(100, -1), null);
+});
+
+test('ACS MOE aggregation and independent-ratio helpers validate their inputs', () => {
+  assert.equal(moeSum([3, 4]), 5);
+  assert.equal(moeSum([]), null);
+  assert.equal(moeSum([3, -1]), null);
+  assert.equal(moeSum([3, NaN]), null);
+
+  const expected = Math.sqrt(300 ** 2 + 30 ** 2 * 20 ** 2) / 400;
+  assert.ok(Math.abs(moeIndependentRatio(12000, 300, 400, 20) - expected) < 1e-12);
+  assert.equal(moeIndependentRatio(10, 1, 0, 2), null);
+  assert.equal(moeIndependentRatio(10, null, 5, 2), null);
 });
