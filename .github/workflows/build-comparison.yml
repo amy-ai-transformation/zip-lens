@@ -1,0 +1,40 @@
+name: Build five-year comparison dataset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-comparison:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Download and validate both ACS periods
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          if [ -z "$CENSUS_API_KEY" ]; then
+            echo "::error title=Census API key missing::Add the CENSUS_API_KEY repository secret before running this workflow."
+            exit 1
+          fi
+          node scripts/build-five-year-comparison.mjs
+      - name: Upload comparison dataset for review (does not publish or commit it)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-lens-five-year-comparison-review
+          path: data/comparison/
+          if-no-files-found: error
+          retention-days: 14
