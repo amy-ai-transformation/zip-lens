@@ -100,7 +100,10 @@ async function getPeriod(year, key) {
   const response = await fetch(url, { signal:AbortSignal.timeout(180000) });
   const body = await response.text();
   if (!response.ok) throw new Error('Census ACS ' + year + ' request failed: HTTP ' + response.status + ' ' + body.slice(0,250));
-  const parsed = parseRows(JSON.parse(body), { round:false });
+  const rows = JSON.parse(body);
+  const missing = COMPARISON_VARS.flatMap(v => [v + 'E', v + 'M']).filter(name => !rows[0]?.includes(name));
+  if (missing.length) throw new Error('Census ACS ' + year + ' response is missing required variables: ' + missing.slice(0,12).join(', '));
+  const parsed = parseRows(rows, { round:false });
   const count = Object.keys(parsed).length;
   if (count < 30000) throw new Error('Census ACS ' + year + ' returned only ' + count + ' ZCTAs; refusing to write partial data.');
   return parsed;
