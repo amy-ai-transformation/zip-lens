@@ -119,8 +119,9 @@ export function parseRows(rows, { round = true } = {}) {
     const rbKeys = ['B25070_007', 'B25070_008', 'B25070_009', 'B25070_010'];
     const rbNum = rbKeys.every(k => e(k) !== null) ? rbKeys.reduce((t, k) => t + e(k), 0) : null;
     const rbNumM = rbKeys.every(k => m(k) !== null) ? moeSum(rbKeys.map(m)) : null;
-    const rbDen = e('B25070_001') !== null && e('B25070_011') !== null ? e('B25070_001') - e('B25070_011') : null;
-    const rbDenM = m('B25070_001') !== null && m('B25070_011') !== null ? moeSum([m('B25070_001'), m('B25070_011')]) : null;
+    const rbDenKeys = ['B25070_002', 'B25070_003', 'B25070_004', 'B25070_005', 'B25070_006', 'B25070_007', 'B25070_008', 'B25070_009', 'B25070_010'];
+    const rbDen = rbDenKeys.every(k => e(k) !== null) ? rbDenKeys.reduce((t, k) => t + e(k), 0) : null;
+    const rbDenM = rbDenKeys.every(k => m(k) !== null) ? moeSum(rbDenKeys.map(m)) : null;
     const hasRb = rbDen > 0 && rbNum !== null && rbNumM !== null && rbDenM !== null;
     // Average commute in minutes: total minutes over workers who travel (Census ratio formula for the margin).
     const agg = e('B08013_001'), wk = e('B08303_001');
