@@ -87,6 +87,7 @@ export function injectExperienceLayer(html) {
   }
   const css = readFileSync(join(root, 'src', 'experience.css'), 'utf8');
   const js = readFileSync(join(root, 'src', 'experience.js'), 'utf8');
+  const comparisonJs = readFileSync(join(root, 'src', 'comparison.js'), 'utf8');
   const style = '<style id="zip-lens-experience-styles">\n' + css + '\n</style>';
   const script = '<script id="zip-lens-experience-script">\n' + js + '\n</script>';
   const styled = html.replace('</style>', '</style>' + '\n' + style);
