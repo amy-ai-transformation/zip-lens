@@ -18,4 +18,4 @@ ACS published MOEs are at 90%. For non-overlapping periods, the comparison uses 
 Poverty rate, median household income, per-capita income, median gross rent, rent burden, bachelor's degree or higher, average commute time for workers who travel to work, and households with no vehicle.
 
 ## Build
-`CENSUS_API_KEY=... node scripts/build-five-year-comparison.mjs --dry` downloads and validates both periods without writing. Remove `--dry` only after inspecting the output. The output is written to `data/comparison/` and is not connected to the public interface until reviewed.
+`CENSUS_API_KEY=... node scripts/build-five-year-comparison.mjs --dry` downloads and validates both periods without writing. Remove `--dry` only after inspecting the output. The output is written to `data/comparison/` and is not connected to the public interface until reviewed. After the comparison builder has been merged, the repository's **Build five-year comparison dataset** manual GitHub Actions workflow can run it using the stored Census API secret and upload a 14-day review artifact. It does not commit the data or deploy the site.
