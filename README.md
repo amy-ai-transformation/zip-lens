@@ -58,7 +58,7 @@ Zip Lens is in active development and is shared for preview and evaluation. The 
 
 ## Built with
 
-A static site generated with Node.js from public data files, tested automatically, and published with GitHub Actions and GitHub Pages. Maintainer setup is documented in [SETUP.md](SETUP.md).
+A static site generated with Node.js from public data files, tested automatically, and published with GitHub Actions and GitHub Pages. Maintainer refresh and deployment behavior is documented in [the GitHub Actions workflow](.github/workflows/refresh-and-publish.yml) and the [environment-variable example](.env.example).
 
 ## Creator and ownership
 
