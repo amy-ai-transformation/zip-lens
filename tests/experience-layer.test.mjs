@@ -81,6 +81,9 @@ test('the community profile explains ACS estimate reliability with MOE, 90% inte
   assert.match(page, /The coefficient of variation \(CV\)/);
   assert.match(page, /Math\.max\(0, low\)/);
   assert.match(page, /Math\.min\(100, high\)/);
+  assert.match(page, /const topCoded =/);
+  assert.match(page, /\$3,501\+/);
+  assert.match(page, /\$250,001\+/);
   assert.match(page, /Not available/);
   assert.match(page, /A wider interval means greater sampling uncertainty/);
   assert.match(page, /¿Qué tan precisa es esta estimación\?/);
