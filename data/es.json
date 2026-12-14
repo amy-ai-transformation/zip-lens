@@ -166,7 +166,7 @@
 "A ZIP code is a mail route. The Census Bureau publishes ZIP Code Tabulation Areas (ZCTAs) that approximate them. Boundaries do not match neighborhoods or census tracts.": "Un código postal es una ruta de correo. La Oficina del Censo publica Áreas de Tabulación de Códigos Postales (ZCTA) que los aproximan. Los límites no coinciden con los barrios ni con los distritos censales.",
 "In this sample, binge drinking is not higher where poverty is higher: the relationship is slightly negative. Poor mental health and disability track poverty most closely. See the scatter plot under Compare.": "En esta muestra, el consumo excesivo de alcohol no es mayor donde la pobreza es mayor: la relación es ligeramente negativa. La salud mental deficiente y la discapacidad siguen más de cerca a la pobreza. Vea el diagrama de dispersión en Comparar.",
 "Two layers are shown on this page. The rest say what they are, how local the data gets, and where to look. A ZIP sits inside a county, so county data is named here.": "En esta página se muestran dos capas. Las demás dicen qué son, qué tan local llega a ser el dato y dónde buscar. Un código postal está dentro de un condado, así que aquí se nombran los datos del condado.",
-"Twenty ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Seven belong to the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.": "Veinte códigos postales elegidos para abarcar centros urbanos, un distrito universitario, condados de la región carbonífera y del Delta, comunidades tribales, la frontera y algunos de los lugares más ricos. Siete pertenecen a las cinco ciudades piloto. Son una muestra, no una selección al azar. También puede escribir cualquier código postal de EE. UU. para ver sus cifras del Censo y de los CDC.",
+"Eighteen ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Five represent the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.": "Dieciocho códigos postales elegidos para abarcar centros urbanos, un distrito universitario, condados de la región carbonífera y del Delta, comunidades tribales, la frontera y algunos de los lugares más ricos. Cinco representan las cinco ciudades piloto. Son una muestra, no una selección al azar. También puede escribir cualquier código postal de EE. UU. para ver sus cifras del Censo y de los CDC.",
 "Department of Labor and Census, Wayne County, MI": "Departamento de Trabajo y Censo, condado de Wayne, MI",
 "Department of Labor and Census, Perry County, KY": "Departamento de Trabajo y Censo, condado de Perry, KY",
 "Department of Labor and Census, Cameron County, TX": "Departamento de Trabajo y Censo, condado de Cameron, TX",
@@ -3477,7 +3477,7 @@
 "ZIP codes you looked up have a dark outline.": "Los códigos postales que buscó tienen un borde oscuro.",
 "Type any ZIP code above to add it here.": "Escriba cualquier código postal arriba para agregarlo aquí.",
 "Census figures updated {0}": "Cifras del Censo actualizadas el {0}",
-"Pulled straight from the Census Bureau’s data service, last updated {0}. Covers the 20 sample ZIPs and any ZIP you type.": "Tomadas directamente del servicio de datos de la Oficina del Censo, actualizadas por última vez el {0}. Abarcan los 20 códigos postales de muestra y cualquier código postal que escriba.",
+"Pulled straight from the Census Bureau’s data service, last updated {0}. Covers the 18 sample ZIPs and any ZIP you type.": "Tomadas directamente del servicio de datos de la Oficina del Censo, actualizadas por última vez el {0}. Abarcan los 18 códigos postales de muestra y cualquier código postal que escriba.",
 "Census figures are ACS {0} {1}-year estimates, downloaded from the Census Bureau’s own data service (the Census API).": "Las cifras del Censo son estimaciones de la ACS {0} de {1} años, descargadas del propio servicio de datos de la Oficina del Censo (la API del Censo).",
 "They were last updated {0}.": "Se actualizaron por última vez el {0}.",
 "The page checks for newer figures on the first day of each month.": "La página busca cifras más recientes el primer día de cada mes.",
@@ -3550,4 +3550,14 @@
 "3 children or more": "3 hijos o más",
 "Hacienda bulletin BI RI 26-01, February 17, 2026": "boletín de Hacienda BI RI 26-01, 17 de febrero de 2026",
 "April 1, 2026 to April 2027": "el 1 de abril de 2026 a abril de 2027"
+,
+"18 sample ZIPs across the US": "18 códigos postales de muestra en EE. UU."
+,
+"Where the 18 sample ZIPs are": "Dónde se encuentran los 18 códigos postales de muestra"
+,
+"16 of 18 sample ZIPs.": "16 de los 18 códigos postales de muestra."
+,
+"18 sample ZIP codes": "18 códigos postales de muestra"
+,
+"The 18 sample ZIPs": "Los 18 códigos postales de muestra"
 }
