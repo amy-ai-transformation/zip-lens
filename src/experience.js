@@ -212,7 +212,7 @@
   function updateActiveDestination(){
     const hash=window.location.hash;
     const target=hash?document.getElementById(hash.slice(1)):null;
-    const active=/^#zip-\\d{5}$/.test(hash)?'community-overview':target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.some(id=>hash==='#'+id))?.id:null);
+    const active=/^#zip-\d{5}$/.test(hash)?'community-overview':target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.some(id=>hash==='#'+id))?.id:null);
     nav.querySelectorAll('a[data-zl-destination]').forEach(link=>{
       if(link.dataset.zlDestination===active)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
