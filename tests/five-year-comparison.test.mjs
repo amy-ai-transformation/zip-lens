@@ -35,13 +35,13 @@ test('comparison parsing preserves full estimate and MOE precision before calcul
   assert.equal(precise.rb,100*40/90);
 });
 
-test('CPI adjustment converts 2019 dollars and MOEs to 2024 dollars', () => {
-  assert.ok(Math.abs(CPI.factor - 1.2269916333) < 1e-9);
+test('Census-recommended R-CPI-U-RS adjustment converts 2019 dollars and MOEs to 2024 dollars', () => {
+  assert.ok(Math.abs(CPI.factor - 1.23070782) < 1e-8);
   const metric = METRICS.find(m => m.key === 'inc');
   const result = compareEstimate(100, 10, 130, 12, metric);
-  assert.ok(Math.abs(result.earlier - 122.6991633) < 1e-6);
-  assert.ok(Math.abs(result.earlierMoe - 12.2699163) < 1e-6);
-  assert.ok(Math.abs(result.change - 7.3008367) < 1e-6);
+  assert.ok(Math.abs(result.earlier - 123.070782) < 1e-6);
+  assert.ok(Math.abs(result.earlierMoe - 12.3070782) < 1e-6);
+  assert.ok(Math.abs(result.change - 6.929218) < 1e-6);
 });
 
 test('non-dollar percentage measures retain percentage-point changes', () => {
