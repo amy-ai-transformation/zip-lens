@@ -11,57 +11,88 @@
   };
   const navigation = {
     glance: [
-      {title:{en:'Start with a place',es:'Empiece por un lugar'},ids:['lookup','placestory']},
-      {title:{en:'Understand and act',es:'Comprender y actuar'},ids:['lenses','act','assist','officials','hope']},
-      {title:{en:'Tools and trust',es:'Herramientas y confianza'},ids:['settings','glossary','feedback','method','about']}
+      {title:{en:'Community Overview',es:'Resumen de la comunidad'},ids:['lookup']},
+      {title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},ids:['compare']},
+      {title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},ids:['act']},
+      {title:{en:'Research & Evidence',es:'Investigación y evidencia'},ids:['works']},
+      {title:{en:'Data & Methodology',es:'Datos y metodología'},ids:['data']}
     ],
     explorer: [
-      {title:{en:'Explore and compare',es:'Explorar y comparar'},ids:['lookup','compare','dashboards','trends','layers','policy']},
-      {title:{en:'Research and context',es:'Investigación y contexto'},ids:['lenses','money','works','history','accountability','data']},
-      {title:{en:'Tools and trust',es:'Herramientas y confianza'},ids:['settings','glossary','feedback','method','about']}
+      {title:{en:'Community Overview',es:'Resumen de la comunidad'},ids:['lookup']},
+      {title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},ids:['compare']},
+      {title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},ids:['act']},
+      {title:{en:'Research & Evidence',es:'Investigación y evidencia'},ids:['works']},
+      {title:{en:'Data & Methodology',es:'Datos y metodología'},ids:['data']}
     ]
   };
   const labels = {
-    placestory:{en:'Community snapshot',es:'Resumen de la comunidad'},
-    layers:{en:'Maps and layers',es:'Mapas y capas'},
-    glossary:{en:'What the numbers mean',es:'Qué significan las cifras'},
-    settings:{en:'Display settings',es:'Ajustes de pantalla'},
+    lookup:{en:'Community Overview',es:'Resumen de la comunidad'},
+    compare:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},
+    act:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},
+    works:{en:'Research & Evidence',es:'Investigación y evidencia'},
+    data:{en:'Data & Methodology',es:'Datos y metodología'},
     glossary:{en:'Plain-language glossary',es:'Glosario en lenguaje sencillo'},
+    settings:{en:'Display and accessibility settings',es:'Ajustes de pantalla y accesibilidad'},
     feedback:{en:'Feedback',es:'Comentarios'},
-    method:{en:'Sources and method',es:'Fuentes y metodología'},
+    method:{en:'Sources and methodology',es:'Fuentes y metodología'},
     about:{en:'About and privacy',es:'Acerca de y privacidad'}
   };
   const copy = {
     en:{
-      pickerKicker:'Choose your path',pickerTitle:'Two ways to explore Zip Lens',
-      pickerIntro:'Start with the community story or go straight to the evidence. Your ZIP lookup and the underlying public data stay the same.',
-      glanceNumber:'01 · Everyday view',glanceTitle:'Understanding Your Community',
-      glanceCopy:'A clear community snapshot, plain-language explanations, local assistance and practical next steps.',
-      glanceAction:'Use the community view',explorerNumber:'02 · Research view',
-      explorerTitle:'Economic Conditions & Trends',explorerCopy:'Compare ZIP codes, explore dashboards and trends, and examine research, public datasets and sources.',
-      explorerAction:'Explore the full data',glanceEyebrow:'A clear picture of your community',
-      glanceLede:'Start with a ZIP code. Understand local conditions in everyday language, find useful resources and see what you can do next.',
-      explorerEyebrow:'Public data, ready to explore',
-      explorerLede:'Research a ZIP code, compare places and examine the public evidence behind poverty, income, housing and health.',
-      activeGlance:'You are viewing At a Glance.',activeExplorer:'You are viewing Data Explorer.',
-      navGlance:'Understanding Your Community sections',navExplorer:'Economic Conditions & Trends sections',
-      pickerGroup:'Zip Lens viewing experiences'
+      pickerKicker:'A public-data guide to economic conditions and anti-poverty action',
+      pickerTitle:'One place. A clearer picture.',
+      pickerIntro:'Understand your community. See what is changing. Find a way forward.',
+      glanceEyebrow:'ZIP LENS · THE COMMUNITY ATLAS',
+      glanceLede:'Understand your community. See what is changing. Find a way forward.',
+      explorerEyebrow:'PUBLIC DATA · RESEARCH · ACCOUNTABILITY',
+      explorerLede:'Explore the evidence behind economic conditions, compare places and examine what the data can—and cannot—tell us.',
+      communityTitle:'Community Profile',
+      communityIntro:'Start with a few key measures. Open the supporting detail when you want to explore further.',
+      compareTitle:'Compare & Measure Change',
+      compareIntro:'Compare communities and explore how conditions change over time, including five-year trends where data is available.',
+      actionsTitle:'Economic & Anti-Poverty Actions',
+      researchTitle:'Research & Evidence',
+      dataTitle:'Data & Methodology',
+      zipLabel:'Enter a 5-digit ZIP code',
+      exampleLabel:'Or explore an example community',
+      settingsLabel:'Display, text size and language settings',
+      detailsHealth:'Health, access and additional indicators',
+      detailsContext:'More community context and how to read the numbers',
+      detailsMap:'Maps and geographic detail',
+      detailsShare:'Share this community view',
+      trendsLink:'See changes over time',
+      dataMethodLink:'Explore sources, methods and limitations',
+      navGlance:'Primary destinations',
+      navExplorer:'Primary destinations',
+      pickerGroup:'Explore Zip Lens'
     },
     es:{
-      pickerKicker:'Elija su recorrido',pickerTitle:'Dos maneras de explorar Zip Lens',
-      pickerIntro:'Comience con la historia de la comunidad o vaya directamente a los datos. La búsqueda y los datos públicos son los mismos.',
-      glanceNumber:'01 · Vista cotidiana',glanceTitle:'Comprender su comunidad',
-      glanceCopy:'Un resumen claro de la comunidad, explicaciones sencillas, ayuda local y próximos pasos prácticos.',
-      glanceAction:'Usar la vista comunitaria',explorerNumber:'02 · Vista de investigación',
-      explorerTitle:'Condiciones económicas y tendencias',
-      explorerCopy:'Compare códigos postales, explore paneles y tendencias, e investigue estudios, conjuntos de datos y fuentes.',
-      explorerAction:'Explorar todos los datos',glanceEyebrow:'Una imagen clara de su comunidad',
-      glanceLede:'Comience con un código postal. Comprenda las condiciones locales, encuentre recursos y descubra próximos pasos.',
-      explorerEyebrow:'Datos públicos para explorar',
-      explorerLede:'Investigue un código postal, compare lugares y examine los datos públicos sobre pobreza, ingresos, vivienda y salud.',
-      activeGlance:'Está viendo De un vistazo.',activeExplorer:'Está viendo el Explorador de datos.',
-      navGlance:'Secciones para comprender su comunidad',navExplorer:'Secciones de condiciones económicas y tendencias',
-      pickerGroup:'Vistas de Zip Lens'
+      pickerKicker:'Una guía de datos públicos sobre las condiciones económicas y las acciones contra la pobreza',
+      pickerTitle:'Un lugar. Una imagen más clara.',
+      pickerIntro:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir.',
+      glanceEyebrow:'ZIP LENS · EL ATLAS COMUNITARIO',
+      glanceLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir.',
+      explorerEyebrow:'DATOS PÚBLICOS · INVESTIGACIÓN · RENDICIÓN DE CUENTAS',
+      explorerLede:'Explore la evidencia sobre las condiciones económicas, compare lugares y examine lo que los datos pueden —y no pueden— decir.',
+      communityTitle:'Perfil de la comunidad',
+      communityIntro:'Comience con algunas medidas clave. Abra los detalles cuando quiera profundizar.',
+      compareTitle:'Comparar y medir cambios',
+      compareIntro:'Compare comunidades y explore cómo cambian las condiciones con el tiempo, incluidas tendencias de cinco años cuando hay datos disponibles.',
+      actionsTitle:'Acciones económicas y contra la pobreza',
+      researchTitle:'Investigación y evidencia',
+      dataTitle:'Datos y metodología',
+      zipLabel:'Ingrese un código postal de 5 dígitos',
+      exampleLabel:'O explore una comunidad de ejemplo',
+      settingsLabel:'Ajustes de pantalla, tamaño de texto e idioma',
+      detailsHealth:'Salud, acceso e indicadores adicionales',
+      detailsContext:'Más contexto comunitario y cómo leer las cifras',
+      detailsMap:'Mapas y detalles geográficos',
+      detailsShare:'Compartir esta vista comunitaria',
+      trendsLink:'Ver los cambios a lo largo del tiempo',
+      dataMethodLink:'Explorar fuentes, métodos y limitaciones',
+      navGlance:'Destinos principales',
+      navExplorer:'Destinos principales',
+      pickerGroup:'Explore Zip Lens'
     }
   };
   const main=document.querySelector('main.wrap');
@@ -85,11 +116,13 @@
     const grid=document.createElement('div');grid.className='zl-nav-grid';
     navigation[view].forEach(groupInfo=>{
       const group=document.createElement('div');group.className='zl-nav-group';
-      const heading=document.createElement('span');heading.className='zl-nav-label';
-      heading.textContent=groupInfo.title[isSpanish()?'es':'en'];group.appendChild(heading);
+      if(groupInfo.ids.length>1){
+        const heading=document.createElement('span');heading.className='zl-nav-label';
+        heading.textContent=groupInfo.title[isSpanish()?'es':'en'];group.appendChild(heading);
+      }
       groupInfo.ids.forEach(id=>{
         const link=ensureAnchor(id);
-        if(link.dataset.zlGeneratedLink==='true')link.textContent=labels[id][isSpanish()?'es':'en'];
+        link.textContent=(labels[id]||{en:id,es:id})[isSpanish()?'es':'en'];
         link.removeAttribute('aria-current');
         if(window.location.hash==='#'+id)link.setAttribute('aria-current','location');
         group.appendChild(link);
@@ -104,39 +137,131 @@
     picker.setAttribute('aria-labelledby','zl-picker-title');
     picker.innerHTML=[
       '<div class="zl-picker-heading"><div><p class="zl-kicker" id="zl-picker-kicker"></p><h2 id="zl-picker-title"></h2></div><p id="zl-picker-intro"></p></div>',
-      '<div class="zl-view-grid" role="group" aria-label="Zip Lens viewing experiences">',
-      '<button type="button" class="zl-view-card" data-zl-view-choice="glance" aria-pressed="true"><span class="zl-card-number" data-zl-card="glance-number"></span><strong data-zl-card="glance-title"></strong><span class="zl-card-copy" data-zl-card="glance-copy"></span><span class="zl-card-action"><span data-zl-card="glance-action"></span><span aria-hidden="true">→</span></span></button>',
-      '<button type="button" class="zl-view-card" data-zl-view-choice="explorer" aria-pressed="false"><span class="zl-card-number" data-zl-card="explorer-number"></span><strong data-zl-card="explorer-title"></strong><span class="zl-card-copy" data-zl-card="explorer-copy"></span><span class="zl-card-action"><span data-zl-card="explorer-action"></span><span aria-hidden="true">→</span></span></button>',
-      '</div><p class="zl-view-status" id="zl-view-status" aria-live="polite" aria-atomic="true"></p>'
+      '<div class="zl-view-grid" aria-label="Explore Zip Lens">',
+      '<a class="zl-view-card" data-zl-path="community" href="#lookup"><span class="zl-card-number">01</span><strong data-zl-card="community-title"></strong><span class="zl-card-copy" data-zl-card="community-copy"></span><span class="zl-card-action"><span data-zl-card="community-action"></span><span aria-hidden="true">→</span></span></a>',
+      '<a class="zl-view-card" data-zl-path="trends" href="#trends"><span class="zl-card-number">02</span><strong data-zl-card="trends-title"></strong><span class="zl-card-copy" data-zl-card="trends-copy"></span><span class="zl-card-action"><span data-zl-card="trends-action"></span><span aria-hidden="true">→</span></span></a>',
+      '<a class="zl-view-card" data-zl-path="actions" href="#act"><span class="zl-card-number">03</span><strong data-zl-card="actions-title"></strong><span class="zl-card-copy" data-zl-card="actions-copy"></span><span class="zl-card-action"><span data-zl-card="actions-action"></span><span aria-hidden="true">→</span></span></a>',
+      '<a class="zl-view-card" data-zl-path="evidence" href="#works"><span class="zl-card-number">04</span><strong data-zl-card="evidence-title"></strong><span class="zl-card-copy" data-zl-card="evidence-copy"></span><span class="zl-card-action"><span data-zl-card="evidence-action"></span><span aria-hidden="true">→</span></span></a>',
+      '</div>'
     ].join('');
     const lede=hero.querySelector('.lede');
     if(lede)lede.insertAdjacentElement('afterend',picker);else hero.appendChild(picker);
-    picker.addEventListener('click',event=>{
-      const button=event.target instanceof Element?event.target.closest('[data-zl-view-choice]'):null;
-      if(!button)return;
-      const view=button.getAttribute('data-zl-view-choice');
-      if(view==='glance'||view==='explorer')setView(view,{updateUrl:true});
-    });
+    createHomeSearch(picker);
+    createSettingsDisclosure();
+    organizeCommunityDetails();
+    updatePrimarySectionCopy();
     return picker;
+  }
+  function createHomeSearch(picker){
+    if(document.getElementById('zl-home-search'))return;
+    const finder=document.getElementById('finder'),examples=document.getElementById('zipbtns');
+    if(!finder)return;
+    const search=document.createElement('div');search.id='zl-home-search';
+    search.innerHTML='<div class="zl-search-heading"><p class="zl-kicker" id="zl-zip-label"></p></div><div id="zl-finder-slot"></div><details class="zl-examples"><summary id="zl-example-label"></summary><div id="zl-example-slot"></div></details>';
+    picker.insertAdjacentElement('afterend',search);
+    search.querySelector('#zl-finder-slot').appendChild(finder);
+    if(examples)search.querySelector('#zl-example-slot').appendChild(examples);
+    const label=finder.querySelector('label[for="zipin"]');
+    if(label)label.removeAttribute('data-i18n');
+    const chips=hero.querySelector('.chips');
+    if(chips){
+      const coverage=document.createElement('details');coverage.id='zl-coverage';
+      coverage.innerHTML='<summary id="zl-coverage-label"></summary><div class="zl-coverage-content"></div>';
+      coverage.querySelector('.zl-coverage-content').appendChild(chips);
+      search.appendChild(coverage);
+    }
+  }
+  function createSettingsDisclosure(){
+    const settings=document.querySelector('#settings .settings');
+    if(!settings||document.getElementById('zl-settings-details'))return;
+    const details=document.createElement('details');details.id='zl-settings-details';
+    const summary=document.createElement('summary');summary.id='zl-settings-summary';
+    details.appendChild(summary);details.appendChild(settings);
+    document.getElementById('settings').prepend(details);
+  }
+  function wrapInDetails(element,id,summaryId){
+    if(!element||element.closest('details'))return;
+    const details=document.createElement('details');details.className='zl-detail';details.id=id;
+    const summary=document.createElement('summary');summary.id=summaryId;
+    details.appendChild(summary);element.parentNode.insertBefore(details,element);details.appendChild(element);
+  }
+  function organizeCommunityDetails(){
+    const lookup=document.getElementById('lookup');
+    if(!lookup||lookup.dataset.zlOrganized)return;
+    wrapInDetails(document.getElementById('health'),'zl-health-details','zl-health-summary');
+    wrapInDetails(lookup.querySelector('.two.gap14'),'zl-context-details','zl-context-summary');
+    wrapInDetails(document.getElementById('zlayers'),'zl-map-details','zl-map-summary');
+    wrapInDetails(document.getElementById('share'),'zl-share-details','zl-share-summary');
+    lookup.dataset.zlOrganized='true';
+  }
+  function updatePrimarySectionCopy(){
+    const t=languageCopy();
+    const lookup=document.querySelector('#lookup .head');
+    if(lookup){
+      const h=lookup.querySelector('h2'),p=lookup.querySelector('p');
+      if(h){h.removeAttribute('data-i18n');h.textContent=t.communityTitle;}
+      if(p){p.textContent=t.communityIntro;}
+    }
+    const compare=document.querySelector('#compare .head');
+    if(compare){
+      const h=compare.querySelector('h2'),p=compare.querySelector('p');
+      if(h){h.removeAttribute('data-i18n');h.textContent=t.compareTitle;}
+      if(p)p.textContent=t.compareIntro;
+      if(p&&!document.getElementById('zl-trends-link')){
+        const link=document.createElement('a');link.id='zl-trends-link';link.href='#trends';link.textContent=t.trendsLink;
+        p.append(' ');p.appendChild(link);
+      } else if(document.getElementById('zl-trends-link')) document.getElementById('zl-trends-link').textContent=t.trendsLink;
+    }
+    const titles={act:t.actionsTitle,works:t.researchTitle,data:t.dataTitle};
+    Object.entries(titles).forEach(([id,label])=>{
+      const h=document.querySelector('#'+id+' > .head h2');
+      if(h){h.removeAttribute('data-i18n');h.textContent=label;}
+    });
+    const method=document.querySelector('#data .head p');
+    if(method&&!document.getElementById('zl-method-link')){
+      const link=document.createElement('a');link.id='zl-method-link';link.href='#method';link.textContent=t.dataMethodLink;
+      method.append(' ');method.appendChild(link);
+    } else if(document.getElementById('zl-method-link')) document.getElementById('zl-method-link').textContent=t.dataMethodLink;
   }
   function renderPicker(view){
     const picker=createPicker(),t=languageCopy();
     const values={
       'picker-kicker':t.pickerKicker,'picker-title':t.pickerTitle,'picker-intro':t.pickerIntro,
-      'glance-number':t.glanceNumber,'glance-title':t.glanceTitle,'glance-copy':t.glanceCopy,'glance-action':t.glanceAction,
-      'explorer-number':t.explorerNumber,'explorer-title':t.explorerTitle,'explorer-copy':t.explorerCopy,'explorer-action':t.explorerAction
+      'community-title':t.communityTitle,'community-copy':t.communityIntro,'community-action':t.zipLabel,
+      'trends-title':isSpanish()?'Ver qué está cambiando':'See what is changing',
+      'trends-copy':isSpanish()?'Compare períodos y explore tendencias de cinco años.':'Compare periods and explore five-year trends.',
+      'trends-action':t.trendsLink,
+      'actions-title':t.actionsTitle,
+      'actions-copy':isSpanish()?'Encuentre programas, asistencia y organizaciones que trabajan en las comunidades.':'Find programs, assistance and organizations working in communities.',
+      'actions-action':isSpanish()?'Explore recursos':'Explore resources',
+      'evidence-title':t.researchTitle,
+      'evidence-copy':isSpanish()?'Investigue qué funciona, revise auditorías, historia, políticas y fuentes públicas.':'Explore what works, audits, history, policy and public evidence.',
+      'evidence-action':isSpanish()?'Explore la evidencia':'Explore the evidence'
     };
     Object.entries(values).forEach(([key,value])=>{
       const target=picker.querySelector('[data-zl-card="'+key+'"]')||picker.querySelector('#zl-'+key);
       if(target)target.textContent=value;
     });
-    const group=picker.querySelector('.zl-view-grid');if(group)group.setAttribute('aria-label',t.pickerGroup);
-    picker.querySelectorAll('[data-zl-view-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.getAttribute('data-zl-view-choice')===view)));
-    const eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede');
-    if(eyebrow)eyebrow.textContent=view==='glance'?t.glanceEyebrow:t.explorerEyebrow;
-    if(lede)lede.textContent=view==='glance'?t.glanceLede:t.explorerLede;
-    const status=picker.querySelector('#zl-view-status');
-    if(status)status.textContent=view==='glance'?t.activeGlance:t.activeExplorer;
+    const eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede'),title=hero.querySelector('h1');
+    if(title)title.textContent=t.pickerTitle;
+    if(eyebrow)eyebrow.textContent=t.glanceEyebrow;
+    if(lede)lede.textContent=t.glanceLede;
+    const zipLabel=picker.parentElement.querySelector('#zl-zip-label');
+    const exampleLabel=picker.parentElement.querySelector('#zl-example-label');
+    const zipInputLabel=document.querySelector('label[for="zipin"]');
+    if(zipLabel)zipLabel.textContent=t.zipLabel;
+    if(zipInputLabel)zipInputLabel.textContent=t.zipLabel;
+    if(exampleLabel)exampleLabel.textContent=t.exampleLabel;
+    const settingsSummary=document.getElementById('zl-settings-summary');
+    if(settingsSummary)settingsSummary.textContent=t.settingsLabel;
+    const coverageLabel=document.getElementById('zl-coverage-label');
+    if(coverageLabel)coverageLabel.textContent=isSpanish()?'Cobertura y fuentes de datos':'Data coverage and sources';
+    const summaries={
+      'zl-health-summary':t.detailsHealth,'zl-context-summary':t.detailsContext,
+      'zl-map-summary':t.detailsMap,'zl-share-summary':t.detailsShare
+    };
+    Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
+    updatePrimarySectionCopy();
   }
   function viewForHash(hash){
     const id=(hash||'').replace(/^#/,'');if(!id)return null;
