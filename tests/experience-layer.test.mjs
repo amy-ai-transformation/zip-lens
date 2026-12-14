@@ -36,6 +36,12 @@ test('the first experience is organized around five destinations, not competing 
   assert.match(source, /createSettingsDisclosure\(\)/);
   assert.doesNotMatch(source, /function setView\(/);
   assert.doesNotMatch(source, /zl-view-grid/);
+  assert.match(source, /search\.insertBefore\(message,search\.querySelector\('\.zl-examples'\)\)/);
+  assert.match(source, /pendingHomeProfile=true/);
+  assert.match(source, /lookup\.scrollIntoView/);
+  assert.match(source, /#zip-\\d\{5\}/);
+  assert.equal((source.match(/function wrapInDetails\(/g) || []).length, 1);
+  assert.equal((source.match(/function organizeReadout\(/g) || []).length, 1);
 });
 
 test('the original content remains the authority for attribution, methods and privacy', () => {
