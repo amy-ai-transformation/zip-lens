@@ -3,16 +3,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { injectExperienceLayer } from '../scripts/build-site.mjs';
 
-test('the build inserts the experience styles in the head and script before the closing body', () => {
-  const input = '<!doctype html><html><head><title>Test</title></head><body><main></main></body></html>';
+test('the build inserts the experience stylesheet after the original style block and script after the page', () => {
+  const input = '<style>.original{color:inherit}</style><main class="wrap"></main>';
   const output = injectExperienceLayer(input);
-  assert.ok(output.indexOf('zip-lens-experience-styles') < output.indexOf('</head>'));
-  assert.ok(output.indexOf('zip-lens-experience-script') > output.indexOf('<body>'));
-  assert.ok(output.indexOf('zip-lens-experience-script') < output.indexOf('</body>'));
+  const originalStyleEnd = output.indexOf('</style>');
+  const newStyle = output.indexOf('zip-lens-experience-styles');
+  const mainEnd = output.indexOf('</main>');
+  const script = output.indexOf('zip-lens-experience-script');
+  assert.ok(originalStyleEnd < newStyle);
+  assert.ok(newStyle < output.indexOf('<main'));
+  assert.ok(mainEnd < script);
   assert.match(output, /Two ways to explore Zip Lens/);
 });
 
-test('the two views classify core content sections and retain common tools', () => {
+test('the two views classify content sections and keep shared tools available', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   for (const section of ['placestory','act','assist','officials','hope']) assert.match(source, new RegExp(section + ":'glance'"));
   for (const section of ['compare','dashboards','trends','money','works','history','accountability','data','layers','policy']) assert.match(source, new RegExp(section + ":'explorer'"));
