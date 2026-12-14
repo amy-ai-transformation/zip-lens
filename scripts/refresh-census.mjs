@@ -122,32 +122,37 @@ export function parseRows(rows, { round = true } = {}) {
     const rbDenKeys = ['B25070_002', 'B25070_003', 'B25070_004', 'B25070_005', 'B25070_006', 'B25070_007', 'B25070_008', 'B25070_009', 'B25070_010'];
     const rbDen = rbDenKeys.every(k => e(k) !== null) ? rbDenKeys.reduce((t, k) => t + e(k), 0) : null;
     const rbDenM = rbDenKeys.every(k => m(k) !== null) ? moeSum(rbDenKeys.map(m)) : null;
-    const hasRb = rbDen > 0 && rbNum !== null && rbNumM !== null && rbDenM !== null;
+    const hasRbEstimate = rbDen > 0 && rbNum !== null;
+    const hasRbMoe = hasRbEstimate && rbNumM !== null && rbDenM !== null;
     // Average commute in minutes: total minutes over workers who travel (Census ratio formula for the margin).
     const agg = e('B08013_001'), wk = e('B08303_001');
-    const hasCom = wk > 0 && agg !== null && m('B08013_001') !== null && m('B08303_001') !== null;
+    const hasComEstimate = wk > 0 && agg !== null;
+    const hasComMoe = hasComEstimate && m('B08013_001') !== null && m('B08303_001') !== null;
     const com = hasCom ? agg / wk : null;
     const hh = e('B08201_001'), nov = e('B08201_002');
-    const hasNov = hh > 0 && nov !== null && m('B08201_001') !== null && m('B08201_002') !== null;
-    const hasPov = povDen > 0 && povNum !== null && m('B17001_002') !== null && m('B17001_001') !== null;
-    const hasEdu = eduDen > 0 && eduNum !== null && eduNumM !== null && m('B15003_001') !== null;
+    const hasNovEstimate = hh > 0 && nov !== null;
+    const hasNovMoe = hasNovEstimate && m('B08201_001') !== null && m('B08201_002') !== null;
+    const hasPovEstimate = povDen > 0 && povNum !== null;
+    const hasPovMoe = hasPovEstimate && m('B17001_002') !== null && m('B17001_001') !== null;
+    const hasEduEstimate = eduDen > 0 && eduNum !== null;
+    const hasEduMoe = hasEduEstimate && eduNumM !== null && m('B15003_001') !== null;
     out[z] = {
       pop: outR0(e('B01003_001')),
       age: outR1(e('B01002_001')), ageM: outR1(m('B01002_001')),
       inc: outR0(e('B19013_001')), incM: outR0(m('B19013_001')),
       pci: outR0(e('B19301_001')), pciM: outR0(m('B19301_001')),
-      pov: hasPov ? outR1(100 * povNum / povDen) : null,
-      povM: hasPov ? outR1(100 * moeProportion(povNum, m('B17001_002'), povDen, m('B17001_001'))) : null,
+      pov: hasPovEstimate ? outR1(100 * povNum / povDen) : null,
+      povM: hasPovMoe ? outR1(100 * moeProportion(povNum, m('B17001_002'), povDen, m('B17001_001'))) : null,
       povN: outR0(povNum), povNM: outR0(m('B17001_002')),
-      ba: hasEdu ? outR1(100 * eduNum / eduDen) : null,
-      baM: hasEdu ? outR1(100 * moeProportion(eduNum, eduNumM, eduDen, m('B15003_001'))) : null,
+      ba: hasEduEstimate ? outR1(100 * eduNum / eduDen) : null,
+      baM: hasEduMoe ? outR1(100 * moeProportion(eduNum, eduNumM, eduDen, m('B15003_001'))) : null,
       rent: outR0(e('B25064_001')), rentM: outR0(m('B25064_001')),
-      rb: hasRb ? outR1(100 * rbNum / rbDen) : null,
-      rbM: hasRb ? outR1(100 * moeProportion(rbNum, rbNumM, rbDen, rbDenM)) : null,
-      com: hasCom ? outR1(com) : null,
-      comM: hasCom ? outR1(Math.sqrt(m('B08013_001') ** 2 + com * com * m('B08303_001') ** 2) / wk) : null,
-      nov: hasNov ? outR1(100 * nov / hh) : null,
-      novM: hasNov ? outR1(100 * moeProportion(nov, m('B08201_002'), hh, m('B08201_001'))) : null,
+      rb: hasRbEstimate ? outR1(100 * rbNum / rbDen) : null,
+      rbM: hasRbMoe ? outR1(100 * moeProportion(rbNum, rbNumM, rbDen, rbDenM)) : null,
+      com: hasComEstimate ? outR1(com) : null,
+      comM: hasComMoe ? outR1(Math.sqrt(m('B08013_001') ** 2 + com * com * m('B08303_001') ** 2) / wk) : null,
+      nov: hasNovEstimate ? outR1(100 * nov / hh) : null,
+      novM: hasNovMoe ? outR1(100 * moeProportion(nov, m('B08201_002'), hh, m('B08201_001'))) : null,
       earn: outR0(e('B20002_001')), earnM: outR0(m('B20002_001'))
     };
   }
