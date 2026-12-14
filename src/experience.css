@@ -1,7 +1,6 @@
 /* Zip Lens — Civic Data Atlas experience layer.
    Presentation and navigation only; original data, calculations and source notes remain authoritative. */
 
-:root:not([data-theme="dark"]):not([data-theme="contrast"]),
 :root[data-theme="light"] {
   --bg: #F3EFE5;
   --surface: #FFFFFF;
@@ -12,7 +11,7 @@
   --line-strong: #7E8A8D;
   --focus: #245D56;
   --blue: #285B77;
-  --violet: #47766F;
+  --violet: #456F68;
   --on-violet: #FFFFFF;
   --glow-a: rgba(71, 118, 111, .12);
   --glow-b: rgba(213, 154, 72, .10);
@@ -29,6 +28,36 @@
   --seq5: #244E4A;
   color-scheme: light;
 }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="contrast"]) {
+  --bg: #F3EFE5;
+  --surface: #FFFFFF;
+  --surface-2: #EAE6DC;
+  --ink: #172D40;
+  --muted: #425363;
+  --line: #D5CEC1;
+  --line-strong: #7E8A8D;
+  --focus: #245D56;
+  --blue: #285B77;
+  --violet: #456F68;
+  --on-violet: #FFFFFF;
+  --glow-a: rgba(71, 118, 111, .12);
+  --glow-b: rgba(213, 154, 72, .10);
+  --warn-bg: #F8EBD8;
+  --warn-line: #9A6326;
+  --viz-dot: #285B77;
+  --viz-whisker: #47766F;
+  --viz-orange: #B95F50;
+  --viz-bar: #47766F;
+  --seq1: #D8E3D9;
+  --seq2: #AFC9B8;
+  --seq3: #7FA596;
+  --seq4: #47766F;
+  --seq5: #244E4A;
+  color-scheme: light;
+}
+}
+
 :root[data-theme="dark"] {
   --bg: #142330;
   --surface: #1B2F3E;
@@ -350,3 +379,13 @@ button, a, summary, select, input { touch-action: manipulation; }
 @media print {
   #zl-home-search { box-shadow: none; }
 }
+
+
+/* Keep ZIP search feedback adjacent to the input and give the result destination a clear landing point. */
+#zl-home-search #msg {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+#lookup { scroll-margin-top: 18px; }
