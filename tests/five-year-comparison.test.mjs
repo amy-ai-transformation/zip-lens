@@ -8,7 +8,7 @@ test('comparison parsing preserves full estimate and MOE precision before calcul
   const variables = [
     'B01003_001','B01002_001','B19013_001','B19301_001','B17001_001','B17001_002',
     'B15003_001','B15003_022','B15003_023','B15003_024','B15003_025',
-    'B25064_001','B25070_001','B25070_007','B25070_008','B25070_009','B25070_010','B25070_011',
+    'B25064_001','B25070_001','B25070_002','B25070_003','B25070_004','B25070_005','B25070_006','B25070_007','B25070_008','B25070_009','B25070_010','B25070_011',
     'B08013_001','B08303_001','B08201_001','B08201_002','B20002_001'
   ];
   const header = ['NAME', ...variables.flatMap(v => [v+'E',v+'M']), 'zip code tabulation area'];
@@ -21,6 +21,10 @@ test('comparison parsing preserves full estimate and MOE precision before calcul
   values.B17001_002M = '0.2';
   values.B19013_001E = '1000.4';
   values.B19013_001M = '10.4';
+  for (const k of ['B25070_002','B25070_003','B25070_004','B25070_005','B25070_006','B25070_007','B25070_008','B25070_009','B25070_010']) {
+    values[k+'E'] = '10';
+    values[k+'M'] = '1';
+  }
   const rows = [header, header.map(h => values[h])];
   const precise = parseRows(rows,{round:false})['12345'];
   const rounded = parseRows(rows)['12345'];
@@ -28,6 +32,7 @@ test('comparison parsing preserves full estimate and MOE precision before calcul
   assert.equal(precise.incM,10.4);
   assert.equal(precise.pov,100/3);
   assert.equal(rounded.pov,33.3);
+  assert.equal(precise.rb,100*40/90);
 });
 
 test('CPI adjustment converts 2019 dollars and MOEs to 2024 dollars', () => {
