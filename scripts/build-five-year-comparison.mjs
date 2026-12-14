@@ -124,7 +124,9 @@ async function main() {
   const meta = {
     periods:PERIODS,
     geographyNote:GEOGRAPHY_NOTE,
-    comparabilityNote:COMPARABILITY_NOTE,\n    moeNote:MOE_NOTE,\n    derivedMoeReference:'https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf',
+    comparabilityNote:COMPARABILITY_NOTE,
+    moeNote:MOE_NOTE,
+    derivedMoeReference:'https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf',
     comparabilityReference:'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html',
     cpi:CPI,
     comparisonMethod:'ACS 90% MOEs are combined in quadrature for non-overlapping five-year periods. Dollar estimates and their MOEs from 2015–2019 are converted to 2024 dollars before calculating changes. A change is called statistically different only when its absolute value exceeds the combined 90% MOE.',
