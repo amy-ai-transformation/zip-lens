@@ -28,11 +28,11 @@ jobs:
     permissions:
       contents: write
     outputs:
-      commit_sha: \${{ steps.save.outputs.commit_sha }}
+      commit_sha: ${{ steps.save.outputs.commit_sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
@@ -42,17 +42,17 @@ jobs:
         run: npm test
       - name: Refresh Census data (monthly and manual runs only)
         env:
-          CENSUS_API_KEY: \${{ secrets.CENSUS_API_KEY }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: |
           # Without the repository secret, retain the currently published data.
           if [ -z "$CENSUS_API_KEY" ]; then
             echo "::notice title=Census refresh skipped::There is no CENSUS_API_KEY secret configured."
             exit 0
           fi
-          node scripts/refresh-census.mjs \${{ inputs.accept_changes && '--accept' || '' }}
+          node scripts/refresh-census.mjs ${{ inputs.accept_changes && '--accept' || '' }}
       - name: Refresh every ZIP code (monthly and manual runs only)
         env:
-          CENSUS_API_KEY: \${{ secrets.CENSUS_API_KEY }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: |
           if [ -z "$CENSUS_API_KEY" ]; then
             echo "::notice title=All-ZIP refresh skipped::There is no CENSUS_API_KEY secret configured."
@@ -84,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -113,7 +113,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: \${{ needs.refresh.outputs.commit_sha || github.sha }}
+          ref: ${{ needs.refresh.outputs.commit_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -138,7 +138,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
