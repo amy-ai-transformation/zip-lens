@@ -1,6 +1,6 @@
-/* Zip Lens: two clear routes through one shared public-data application.
-   This layer changes navigation and section visibility only. It does not alter
-   ZIP values, calculations, data files, exports, or source attribution. */
+/* Zip Lens: five clear destinations through one shared public-data research publication.
+   This layer organizes navigation and presentation. It does not alter ZIP values,
+   calculations, data files, exports, or source attribution. */
 (() => {
   'use strict';
   const destinations = [
