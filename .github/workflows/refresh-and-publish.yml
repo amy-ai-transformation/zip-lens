@@ -11,6 +11,8 @@ on:
         default: false
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 # Jobs opt into only the permissions they need.
 permissions: {}
@@ -74,7 +76,7 @@ jobs:
   build:
     # A manual run selected on another branch intentionally does not execute repository code.
     needs: refresh
-    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped') }}
+    if: ${{ always() && ((github.ref == 'refs/heads/main' && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')) || github.event_name == 'pull_request') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
