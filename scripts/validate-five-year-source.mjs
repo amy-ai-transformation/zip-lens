@@ -24,8 +24,8 @@ const REQUIRED_GROUPS = [
     B25064_001:/median gross rent/i
   }},
   { id:'B25070', description:/gross rent as a percentage of household income/i, labels:{
-    B25070_007:/30\\.0 to 34\\.9 percent/i,
-    B25070_010:/50\\.0 percent or more/i,
+    B25070_007:/30\.0 to 34\.9 percent/i,
+    B25070_010:/50\.0 percent or more/i,
     B25070_011:/not computed/i
   }},
   { id:'B15003', description:/educational attainment for the population 25 years and over/i, labels:{
