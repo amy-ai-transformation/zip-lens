@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { compareEstimate, comparePeriods, combinedMoe, CPI, GEOGRAPHY_NOTE, METRICS } from '../scripts/build-five-year-comparison.mjs';
 
 test('CPI adjustment converts 2019 dollars and MOEs to 2024 dollars', () => {
@@ -52,4 +53,13 @@ test('ZCTA records keep explicit geography caveats and missing-period flags', ()
   assert.equal(result['99999'].metrics.pov.later,10);
   assert.equal(result['99999'].metrics.pov.earlier,null);
   assert.match(GEOGRAPHY_NOTE,/different ZCTA boundary vintages/);
+});
+
+test('comparison interface explains inflation adjustment, MOE and uncertainty in text', () => {
+  const source = readFileSync(new URL('../src/comparison.js', import.meta.url), 'utf8');
+  assert.match(source, /adjusted to 2024 dollars/);
+  assert.match(source, /90% MOE of change/);
+  assert.match(source, /√\(MOE₁² \+ MOE₂²\)/);
+  assert.match(source, /different ZCTA boundary vintages|ZCTA boundaries can change/);
+  assert.match(source, /role','status'/);
 });
