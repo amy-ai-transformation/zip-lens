@@ -77,6 +77,19 @@ export function buildPage(template, zipsFile, map, site = {}, states = JSON.pars
   return site.fonts === 'local' ? localFonts(html) : html;
 }
 
+// Add the two-experience interface after building the original page.
+// The source template and public data remain the content authority.
+export function injectExperienceLayer(html) {
+  if (!html.includes('</head>') || !html.includes('</body>')) {
+    throw new Error('The Zip Lens page needs closing </head> and </body> tags before interface enhancements can be added.');
+  }
+  const css = readFileSync(join(root, 'src', 'experience.css'), 'utf8');
+  const js = readFileSync(join(root, 'src', 'experience.js'), 'utf8');
+  const style = '<style id="zip-lens-experience-styles">\\n' + css + '\\n</style>';
+  const script = '<script id="zip-lens-experience-script">\\n' + js + '\\n</script>';
+  return html.replace('</head>', style + '\\n</head>').replace('</body>', script + '\\n</body>');
+}
+
 // Optional cookie-free page counter. Off unless data/site.json has a GoatCounter code.
 export function analyticsTag(site = {}) {
   const code = typeof site.goatcounter === 'string' ? site.goatcounter.trim() : '';
@@ -95,7 +108,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   //   node scripts/build-site.mjs --preview      preview/      for a viewer that blocks downloads: export buttons become a note.
   const mode = process.argv.includes('--preview') ? 'preview' : process.argv.includes('--standalone') ? 'standalone' : 'dist';
   const settings = mode === 'preview' ? { ...site, exports: false } : mode === 'standalone' ? site : { ...site, fonts: 'local' };
-  const html = buildPage(template, zipsFile, map, settings);
+  const html = injectExperienceLayer(buildPage(template, zipsFile, map, settings));
   const outDir = join(root, mode);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'index.html'), html);
