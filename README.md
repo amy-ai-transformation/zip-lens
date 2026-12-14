@@ -40,6 +40,12 @@ The ZIP lookup, display settings, glossary, feedback, sources and privacy inform
 - **Automatic refresh.** Census figures are refreshed on the first of each month by an automated job that runs the test suite first and stops for human review if any figure moves more than expected.
 - **Limits.** A ZIP code area is not a neighborhood, and small areas carry wide margins of error, which the page shows next to each figure. CDC figures, history and state benefit lines are updated by hand. Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa have benefit lines, but their programs differ from the states, so they show fewer lines and explain why. Topics without reliable ZIP-level data link to the nearest public source instead of showing a number. The full method and its limits are described on the site.
 
+## Public sources and original work
+
+Zip Lens is an independently developed application that organizes and presents publicly available government statistics, public program tables, historical records, and published research. It cites its sources so readers can identify where information came from and review the underlying material.
+
+Public availability does not mean every accompanying item is free of reuse conditions. Third-party reports, articles, photographs, maps, fonts, software, and datasets may carry their own copyright, license, attribution, or terms-of-use requirements. Zip Lens does not claim ownership of those underlying sources or third-party materials. The original Zip Lens code, interface, data-processing logic, organization, documentation, and original explanatory writing are distinct from the source material and are subject to the ownership notice below.
+
 ## Privacy
 
 Zip Lens asks for no personal information and has no accounts, cookies or analytics. The ZIP codes a visitor looks up stay in that browser and are never sent to the creator. The published site serves its own fonts and data files. Optional feedback can be sent as a public GitHub issue, and the page says so before anyone uses it. The full privacy statement and disclaimer are on the site.
