@@ -17,6 +17,26 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+
+      - name: Report dependency advisories
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          console.log('Dependency vulnerability summary:', JSON.stringify(report.metadata?.vulnerabilities ?? {}, null, 2));
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable,
+              via: item.via.map(v => typeof v === 'string' ? v : {name:v.name,title:v.title,url:v.url,range:v.range,severity:v.severity})
+            }));
+          }
+          NODE
       - name: Run tests
         run: npm test
       - name: Build the GitHub Pages site
