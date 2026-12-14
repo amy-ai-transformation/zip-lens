@@ -44,6 +44,8 @@
       compareIntro:'Compare communities and explore change across non-overlapping five-year periods.',
       actionsTitle:'Economic & Anti-Poverty Actions',
       researchTitle:'Research & Accountability',
+      researchIntro:'Explore topics, evaluated solutions, program funding, audits and accountability. Follow the evidence to its source.',
+      whatWorksTitle:'What Works',
       dataTitle:'Data & Sources',
       trendsLink:'Explore five-year change',
       dataMethodLink:'Read sources, methods and limitations'
@@ -60,6 +62,8 @@
       compareIntro:'Compare comunidades y explore cambios entre períodos de cinco años que no se superponen.',
       actionsTitle:'Acciones económicas y contra la pobreza',
       researchTitle:'Investigación y rendición de cuentas',
+      researchIntro:'Explore temas, soluciones evaluadas, financiación de programas, auditorías y rendición de cuentas. Siga la evidencia hasta su fuente.',
+      whatWorksTitle:'Qué funciona',
       dataTitle:'Datos y fuentes',
       trendsLink:'Explorar cambios de cinco años',
       dataMethodLink:'Leer fuentes, métodos y limitaciones'
@@ -189,11 +193,13 @@
         p.append(' ');p.appendChild(link);
       } else if(document.getElementById('zl-trends-link')) document.getElementById('zl-trends-link').textContent=t.trendsLink;
     }
-    const titles={act:t.actionsTitle,works:t.researchTitle,data:t.dataTitle};
+    const titles={act:t.actionsTitle,lenses:t.researchTitle,works:t.whatWorksTitle,data:t.dataTitle};
     Object.entries(titles).forEach(([id,label])=>{
       const h=document.querySelector('#'+id+' > .head h2');
       if(h){h.removeAttribute('data-i18n');h.textContent=label;}
     });
+    const researchDescription=document.querySelector('#lenses > .head p');
+    if(researchDescription)researchDescription.textContent=t.researchIntro;
     const method=document.querySelector('#data .head p');
     if(method&&!document.getElementById('zl-method-link')){
       const link=document.createElement('a');link.id='zl-method-link';link.href='#method';link.textContent=t.dataMethodLink;
