@@ -9,7 +9,8 @@
 import { mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { parseRows, apiUrl } from './refresh-census.mjs';
+import { parseRows, apiUrl, VARS } from './refresh-census.mjs';
+const COMPARISON_VARS = [...new Set([...VARS, 'B25070_002', 'B25070_003', 'B25070_004', 'B25070_005', 'B25070_006'])];
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'comparison');
@@ -95,7 +96,7 @@ export function shard(rows) {
   return files;
 }
 async function getPeriod(year, key) {
-  const url = apiUrl(['*'], key, year);
+  const url = apiUrl(['*'], key, year, COMPARISON_VARS);
   const response = await fetch(url, { signal:AbortSignal.timeout(180000) });
   const body = await response.text();
   if (!response.ok) throw new Error('Census ACS ' + year + ' request failed: HTTP ' + response.status + ' ' + body.slice(0,250));
