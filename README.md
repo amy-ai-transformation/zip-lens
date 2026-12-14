@@ -6,6 +6,15 @@
 
 Zip Lens brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Every figure shows its source, its date and its margin of error, so readers can check it for themselves.
 
+## Two ways to use Zip Lens
+
+Zip Lens offers two viewing experiences over the same public data and ZIP-code lookup:
+
+- **At a Glance** is the resident-friendly route: a community snapshot, plain-language topic explanations, assistance links, elected-official contacts, and practical next steps.
+- **Data Explorer** is the deeper research route: comparisons, interactive dashboards, trends, maps, public datasets, program evidence, history, accountability, and policy tools.
+
+The ZIP lookup, display settings, glossary, feedback, sources and privacy information remain available across both experiences. Switching views does not remove or duplicate the underlying data; it changes which sections and navigation paths are emphasized. The selected view can be shared in the page URL. The original source template and all existing datasets remain the content authority.
+
 ## Who it is for
 
 - **Residents and families** who want to understand their own community and find help.
