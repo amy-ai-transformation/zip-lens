@@ -40,9 +40,9 @@ PUMS person/household weights and Successive Difference Replication (SDR) are no
 
 ## Independent source verification
 
-Run `node scripts/validate-five-year-source.mjs` to fetch representative ZCTA source records from both Census releases, verify source-table titles and selected field labels, independently recalculate all eight estimates and MOEs, and compare the resulting changes and significance flags with the comparison builder. It is read-only.
+Run `node scripts/validate-five-year-source.mjs` to verify representative ZCTAs from both Census releases. Run `node scripts/validate-five-year-source.mjs --all` to independently recalculate all eight measures and MOEs and verify the two-period comparison results for every ZCTA returned by both releases. It checks source-table concepts and selected variable labels before calculations. The script is read-only and does not write or publish comparison data.
 
-Run `node scripts/validate-five-year-source.mjs --all` from the manual GitHub Actions workflow to audit all ZCTAs returned by both releases. The full run also uses the optional `CENSUS_API_KEY` secret for Census API rate limits. Neither mode writes or publishes comparison data.
+The pull-request validation workflow runs the full `--all` audit against live Census API responses, using the `CENSUS_API_KEY` secret for request limits. The manual GitHub Actions workflow can also run a sample or full national source audit on demand.
 
 ## Build
 `CENSUS_API_KEY=... node scripts/build-five-year-comparison.mjs --dry` downloads and validates both periods without writing. Remove `--dry` only after inspecting the output. The output is written to `data/comparison/` and is not connected to the public interface until reviewed. After the comparison builder has been merged, the repository's **Build five-year comparison dataset** manual GitHub Actions workflow can run it using the stored Census API secret and upload a 14-day review artifact. It does not commit the data or deploy the site.
