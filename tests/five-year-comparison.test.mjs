@@ -35,7 +35,12 @@ test('a point estimate shift is not called statistically different when it is wi
 
 test('missing estimate or MOE is never imputed', () => {
   const metric = METRICS.find(m => m.key === 'inc');
-  assert.equal(compareEstimate(10,null,12,2,metric).status,'unavailable');
+  const noMoe = compareEstimate(10,null,12,2,metric);
+  assert.equal(noMoe.earlier,10 * CPI.factor);
+  assert.equal(noMoe.later,12);
+  assert.equal(noMoe.change,12 - 10 * CPI.factor);
+  assert.equal(noMoe.changeMoe,null);
+  assert.equal(noMoe.status,'uncertainty-unavailable');
   assert.equal(compareEstimate(null,2,12,2,metric).change,null);
 });
 
@@ -43,5 +48,7 @@ test('ZCTA records keep explicit geography caveats and missing-period flags', ()
   const result = comparePeriods({'12345':{pov:20,povM:2}}, {'12345':{pov:18,povM:2},'99999':{pov:10,povM:1}});
   assert.equal(result['12345'].geographyWarning,true);
   assert.equal(result['99999'].metrics.pov.status,'geography-not-returned-in-both-periods');
+  assert.equal(result['99999'].metrics.pov.later,10);
+  assert.equal(result['99999'].metrics.pov.earlier,null);
   assert.match(GEOGRAPHY_NOTE,/different ZCTA boundary vintages/);
 });
