@@ -15,7 +15,8 @@ test('non-dollar percentage measures retain percentage-point changes', () => {
   const metric = METRICS.find(m => m.key === 'pov');
   const result = compareEstimate(20, 2, 17, 1, metric);
   assert.equal(result.change, -3);
-  assert.equal(result.unit, undefined);
+  assert.equal(result.unit, 'percent');
+  assert.equal(result.kind, 'percentage-points');
   assert.equal(result.significant, true);
 });
 
