@@ -149,6 +149,7 @@
     createHomeSearch(picker);
     createSettingsDisclosure();
     organizeCommunityDetails();
+    organizeReadout();
     updatePrimarySectionCopy();
     return picker;
   }
@@ -158,7 +159,7 @@
     if(!finder)return;
     const search=document.createElement('div');search.id='zl-home-search';
     search.innerHTML='<div class="zl-search-heading"><p class="zl-kicker" id="zl-zip-label"></p></div><div id="zl-finder-slot"></div><details class="zl-examples"><summary id="zl-example-label"></summary><div id="zl-example-slot"></div></details>';
-    picker.insertAdjacentElement('afterend',search);
+    picker.insertAdjacentElement('beforebegin',search);
     search.querySelector('#zl-finder-slot').appendChild(finder);
     if(examples)search.querySelector('#zl-example-slot').appendChild(examples);
     const label=finder.querySelector('label[for="zipin"]');
@@ -193,6 +194,33 @@
     wrapInDetails(document.getElementById('zlayers'),'zl-map-details','zl-map-summary');
     wrapInDetails(document.getElementById('share'),'zl-share-details','zl-share-summary');
     lookup.dataset.zlOrganized='true';
+  }
+  function organizeReadout(){
+    const readout=document.getElementById('readout');
+    if(!readout||readout.querySelector(':scope > .zl-profile-core'))return;
+    const primaryLabels=['Poverty rate','Median household income','Median rent','Renters paying 30%+ of income on rent'];
+    const stats=Array.from(readout.querySelectorAll(':scope > .stats .stat, :scope > .sublab + .stats .stat'));
+    if(!stats.length)return;
+    const labelOf=el=>el.querySelector('.k')?.textContent.trim()||'';
+    const primary=primaryLabels.map(label=>stats.find(el=>labelOf(el)===label)).filter(Boolean);
+    if(primary.length<2)return;
+    const core=document.createElement('div');core.className='stats zl-profile-core';core.setAttribute('aria-label',isSpanish()?'Indicadores principales':'Key community measures');
+    primary.forEach(el=>core.appendChild(el));
+    const supporting=stats.filter(el=>!primary.includes(el));
+    const originalStats=readout.querySelector(':scope > .stats');
+    const localLabel=readout.querySelector(':scope > .sublab');
+    const localStats=localLabel?.nextElementSibling?.classList.contains('stats')?localLabel.nextElementSibling:null;
+    if(originalStats)originalStats.replaceWith(core);
+    if(localLabel)localLabel.remove();
+    if(localStats)localStats.remove();
+    if(supporting.length){
+      const details=document.createElement('details');details.className='zl-profile-more';
+      const summary=document.createElement('summary');summary.textContent=isSpanish()?'Más indicadores de la comunidad':'Additional community measures';
+      const grid=document.createElement('div');grid.className='stats';
+      supporting.forEach(el=>grid.appendChild(el));
+      details.append(summary,grid);
+      core.insertAdjacentElement('afterend',details);
+    }
   }
   function updatePrimarySectionCopy(){
     const t=languageCopy();
@@ -243,7 +271,7 @@
       if(target)target.textContent=value;
     });
     const eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede'),title=hero.querySelector('h1');
-    if(title)title.textContent=t.pickerTitle;
+    if(title)title.textContent='Zip Lens';
     if(eyebrow)eyebrow.textContent=t.glanceEyebrow;
     if(lede)lede.textContent=t.glanceLede;
     const zipLabel=picker.parentElement.querySelector('#zl-zip-label');
@@ -306,6 +334,8 @@
   });
   const initial=viewFromLocation();
   setView(initial,{scrollToTarget:Boolean(viewForHash(window.location.hash)),targetId:window.location.hash.slice(1)});
+  const readout=document.getElementById('readout');
+  if(readout){const readoutObserver=new MutationObserver(()=>organizeReadout());readoutObserver.observe(readout,{childList:true});organizeReadout();}
   const languageObserver=new MutationObserver(()=>{renderNavigation(currentView);renderPicker(currentView);});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
