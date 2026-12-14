@@ -30,6 +30,10 @@ test('the first experience is organized around five destinations, not competing 
     assert.match(source, new RegExp("id:'" + group[0] + "'"));
     for (const section of group.slice(1)) assert.match(source, new RegExp("'" + section + "'"));
   }
+  const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
+  const mainSections = [...page.matchAll(/<section\\b[^>]*\\bid=\"([^\"]+)\"/g)].map(match => match[1]).filter(id => id !== 'settings');
+  const groupedSections = expected.flatMap(group => group.slice(1));
+  for (const section of mainSections) assert.ok(groupedSections.includes(section), `Existing section ${section} is not assigned to a destination.`);
   assert.match(source, /function createHomeSearch\(\)/);
   assert.match(source, /function organizeDestinations\(\)/);
   assert.match(source, /function organizeReadout\(\)/);
