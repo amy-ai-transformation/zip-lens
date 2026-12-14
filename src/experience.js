@@ -22,6 +22,9 @@
     ]
   };
   const labels = {
+    placestory:{en:'Community snapshot',es:'Resumen de la comunidad'},
+    layers:{en:'Maps and layers',es:'Mapas y capas'},
+    glossary:{en:'What the numbers mean',es:'Qué significan las cifras'},
     settings:{en:'Display settings',es:'Ajustes de pantalla'},
     glossary:{en:'Plain-language glossary',es:'Glosario en lenguaje sencillo'},
     feedback:{en:'Feedback',es:'Comentarios'},
