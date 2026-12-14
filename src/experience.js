@@ -35,32 +35,32 @@
     en:{
       pickerKicker:'Choose your path',pickerTitle:'Two ways to explore Zip Lens',
       pickerIntro:'Start with the community story or go straight to the evidence. Your ZIP lookup and the underlying public data stay the same.',
-      glanceNumber:'01 · Everyday view',glanceTitle:'At a Glance',
+      glanceNumber:'01 · Everyday view',glanceTitle:'Understanding Your Community',
       glanceCopy:'A clear community snapshot, plain-language explanations, local assistance and practical next steps.',
       glanceAction:'Use the community view',explorerNumber:'02 · Research view',
-      explorerTitle:'Data Explorer',explorerCopy:'Compare ZIP codes, explore dashboards and trends, and examine research, public datasets and sources.',
+      explorerTitle:'Economic Conditions & Trends',explorerCopy:'Compare ZIP codes, explore dashboards and trends, and examine research, public datasets and sources.',
       explorerAction:'Explore the full data',glanceEyebrow:'A clear picture of your community',
       glanceLede:'Start with a ZIP code. Understand local conditions in everyday language, find useful resources and see what you can do next.',
       explorerEyebrow:'Public data, ready to explore',
       explorerLede:'Research a ZIP code, compare places and examine the public evidence behind poverty, income, housing and health.',
       activeGlance:'You are viewing At a Glance.',activeExplorer:'You are viewing Data Explorer.',
-      navGlance:'At a Glance sections',navExplorer:'Data Explorer sections',
+      navGlance:'Understanding Your Community sections',navExplorer:'Economic Conditions & Trends sections',
       pickerGroup:'Zip Lens viewing experiences'
     },
     es:{
       pickerKicker:'Elija su recorrido',pickerTitle:'Dos maneras de explorar Zip Lens',
       pickerIntro:'Comience con la historia de la comunidad o vaya directamente a los datos. La búsqueda y los datos públicos son los mismos.',
-      glanceNumber:'01 · Vista cotidiana',glanceTitle:'De un vistazo',
+      glanceNumber:'01 · Vista cotidiana',glanceTitle:'Comprender su comunidad',
       glanceCopy:'Un resumen claro de la comunidad, explicaciones sencillas, ayuda local y próximos pasos prácticos.',
       glanceAction:'Usar la vista comunitaria',explorerNumber:'02 · Vista de investigación',
-      explorerTitle:'Explorador de datos',
+      explorerTitle:'Condiciones económicas y tendencias',
       explorerCopy:'Compare códigos postales, explore paneles y tendencias, e investigue estudios, conjuntos de datos y fuentes.',
       explorerAction:'Explorar todos los datos',glanceEyebrow:'Una imagen clara de su comunidad',
       glanceLede:'Comience con un código postal. Comprenda las condiciones locales, encuentre recursos y descubra próximos pasos.',
       explorerEyebrow:'Datos públicos para explorar',
       explorerLede:'Investigue un código postal, compare lugares y examine los datos públicos sobre pobreza, ingresos, vivienda y salud.',
       activeGlance:'Está viendo De un vistazo.',activeExplorer:'Está viendo el Explorador de datos.',
-      navGlance:'Secciones de De un vistazo',navExplorer:'Secciones del Explorador de datos',
+      navGlance:'Secciones para comprender su comunidad',navExplorer:'Secciones de condiciones económicas y tendencias',
       pickerGroup:'Vistas de Zip Lens'
     }
   };
