@@ -86,7 +86,9 @@
     sources.append(' · ');
     const method=node('span','', 'The two period MOEs are combined as √(MOE₁² + MOE₂²). A change is marked statistically different only when its absolute value exceeds that combined 90% margin of error. ');
     sources.appendChild(method);
-    const census=node('a','','Census ACS statistical testing guidance');census.href=metadata.statisticalReference||'https://www.census.gov/programs-surveys/acs/';census.target='_blank';census.rel='noopener';sources.appendChild(census);\n    sources.append(' · ');\n    const comparability=node('a','','Census guidance on comparing 2024 ACS data');comparability.href=metadata.comparabilityReference||'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html';comparability.target='_blank';comparability.rel='noopener';sources.appendChild(comparability);
+    const census=node('a','','Census ACS statistical testing guidance');census.href=metadata.statisticalReference||'https://www.census.gov/programs-surveys/acs/';census.target='_blank';census.rel='noopener';sources.appendChild(census);
+    sources.append(' · ');
+    const comparability=node('a','','Census guidance on comparing 2024 ACS data');comparability.href=metadata.comparabilityReference||'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html';comparability.target='_blank';comparability.rel='noopener';sources.appendChild(comparability);
   }
   async function loadMeta() {
     if(!metaPromise)metaPromise=fetch('comparison/meta.json').then(r=>{if(!r.ok)throw new Error('Comparison dataset is not published yet.');return r.json();});
