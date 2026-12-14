@@ -99,9 +99,10 @@ test('apiUrl lists every ZIP and stays under 50 variables', () => {
   assert.ok(url.searchParams.get('get').split(',').length <= 50);
 });
 
-test('the data file holds 20 ZIP codes with unique codes and the five pilot cities', () => {
-  assert.equal(data.zips.length, 20);
-  assert.equal(new Set(data.zips.map(z => z.z)).size, 20);
+test('the data file holds 18 ZIP codes, one Tallahassee sample, and the five pilot cities', () => {
+  assert.equal(data.zips.length, 18);
+  assert.equal(new Set(data.zips.map(z => z.z)).size, 18);
+  assert.deepEqual(data.zips.filter(z => z.place === 'Tallahassee, FL').map(z => z.z), ['32304']);
   assert.equal(data.zips.filter(z => z.pilot).length, 7); // 7 pilot ZIPs: three in Tallahassee plus four other cities
   assert.equal(new Set(data.zips.filter(z => z.pilot).map(z => z.place.split(',')[0])).size, 5);
 });
