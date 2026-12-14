@@ -37,6 +37,14 @@ jobs:
             }));
           }
           NODE
+      - name: Fail on high or critical dependency advisories
+        run: npm audit --audit-level=high
+      - name: Verify the patched image-size-compatible dependency
+        run: npm ls image-size
+      - name: Verify ACS formulas against live Census source records
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: node scripts/validate-five-year-source.mjs --all
       - name: Run tests
         run: npm test
       - name: Build the GitHub Pages site
