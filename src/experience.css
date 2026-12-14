@@ -389,3 +389,23 @@ button, a, summary, select, input { touch-action: manipulation; }
   font-weight: 600;
 }
 #lookup { scroll-margin-top: 18px; }
+
+/* Five-year comparison: readable first, detailed evidence in a structured table. */
+.zl-five-year { margin: 22px 0 28px; }
+.zl-five-year-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.zl-five-year-head h3 { margin:.25rem 0; font-size:1.55rem; }
+.zl-five-year-head p { max-width:70ch; }
+.zl-five-year-status { max-width:28ch; font-weight:700; color:var(--ink); }
+.zl-five-year-caveat { margin:14px 0; padding:14px 16px; border-left:4px solid var(--warn-line); background:var(--warn-bg); color:var(--ink); }
+.zl-five-year-table-wrap { overflow-x:auto; max-width:100%; }
+.zl-five-year-table { width:100%; border-collapse:collapse; font-size:.94rem; }
+.zl-five-year-table th,.zl-five-year-table td { padding:12px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+.zl-five-year-table th { background:var(--surface-2); color:var(--ink); font-weight:800; }
+.zl-five-year-table td:first-child { min-width:190px; font-weight:700; }
+.zl-five-year-table td:last-child { min-width:190px; }
+.zl-five-year-sources { margin-top:14px; font-size:.88rem; }
+@media(max-width:720px) {
+  .zl-five-year-table { min-width:920px; }
+  .zl-five-year-head { display:block; }
+  .zl-five-year-status { max-width:none; }
+}

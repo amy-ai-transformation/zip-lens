@@ -87,8 +87,9 @@ export function injectExperienceLayer(html) {
   }
   const css = readFileSync(join(root, 'src', 'experience.css'), 'utf8');
   const js = readFileSync(join(root, 'src', 'experience.js'), 'utf8');
+  const comparisonJs = readFileSync(join(root, 'src', 'comparison.js'), 'utf8');
   const style = '<style id="zip-lens-experience-styles">\n' + css + '\n</style>';
-  const script = '<script id="zip-lens-experience-script">\n' + js + '\n</script>';
+  const script = '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>';
   const styled = html.replace('</style>', '</style>' + '\n' + style);
   return styled + '\n' + script + '\n';
 }
@@ -129,6 +130,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // The "any ZIP code" files. The page downloads one of them when someone types a ZIP outside the 20 samples.
     const zdir = join(root, 'data', 'zcta');
     if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);
+    const comparisonDir = join(root, 'data', 'comparison');
+    if (existsSync(comparisonDir)) for (const f of readdirSync(comparisonDir)) if (f === 'meta.json' || /^\d{3}\.json$/.test(f)) copy(join(comparisonDir, f), 'comparison/' + f);
   }
   console.log(`Built ${mode}/index.html (${html.length.toLocaleString('en-US')} bytes, ${zipsFile.zips.length} ZIP codes).`);
 }
