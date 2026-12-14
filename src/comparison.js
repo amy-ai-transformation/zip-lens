@@ -7,7 +7,7 @@
   panel.id = 'zl-five-year';
   panel.className = 'panel gap14 zl-five-year';
   panel.setAttribute('aria-labelledby','zl-five-year-title');
-  panel.innerHTML = '<div class="zl-five-year-head"><div><p class="zl-kicker">COMMUNITY CHANGE · ACS FIVE-YEAR ESTIMATES</p><h3 id="zl-five-year-title">Five-year comparison</h3><p id="zl-five-year-intro">Compare 2015–2019 with 2020–2024 for the ZIP area selected above. Earlier-period income and rent estimates, including their margins of error, are adjusted to 2024 dollars.</p></div><p class="zl-five-year-status" id="zl-five-year-status" role="status" aria-live="polite">Select a ZIP code to load its comparison.</p></div><div id="zl-five-year-caveat" class="zl-five-year-caveat"></div><div class="zl-five-year-table-wrap" id="zl-five-year-table-wrap"><p class="muted">The comparison dataset has not been generated yet. No figures are being estimated or filled in.</p></div><p class="zl-five-year-sources" id="zl-five-year-sources">Sources: U.S. Census Bureau American Community Survey; U.S. Bureau of Labor Statistics CPI-U.</p>';
+  panel.innerHTML = '<div class="zl-five-year-head"><div><p class="zl-kicker">COMMUNITY CHANGE · ACS FIVE-YEAR ESTIMATES</p><h3 id="zl-five-year-title">Five-year comparison</h3><p id="zl-five-year-intro">Compare 2015–2019 with 2020–2024 for the ZIP area selected above. Earlier-period income and rent estimates, including their margins of error, are adjusted to 2024 dollars.</p></div><p class="zl-five-year-status" id="zl-five-year-status" role="status" aria-live="polite">Select a ZIP code to load its comparison.</p></div><div id="zl-five-year-caveat" class="zl-five-year-caveat"></div><div class="zl-five-year-table-wrap" id="zl-five-year-table-wrap"><p class="muted">The comparison dataset has not been generated yet. No figures are being estimated or filled in.</p></div><p class="zl-five-year-sources" id="zl-five-year-sources">Sources: U.S. Census Bureau American Community Survey; BLS R-CPI-U-RS inflation research series.</p>';
   const head = compareSection.querySelector('.head');
   if (head) head.insertAdjacentElement('afterend',panel); else compareSection.prepend(panel);
   const status = panel.querySelector('#zl-five-year-status');
@@ -82,7 +82,7 @@
     sources.replaceChildren();
     const intro=node('span','', 'Earlier-period dollar estimates and MOEs are inflation-adjusted to 2024 dollars. ');
     sources.appendChild(intro);
-    const bls=node('a','','BLS CPI-U series');bls.href=metadata.cpi?.source||'https://www.bls.gov/cpi/';bls.target='_blank';bls.rel='noopener';sources.appendChild(bls);
+    const bls=node('a','','Census inflation-adjustment guidance');bls.href=metadata.cpi?.source||'https://www.bls.gov/cpi/';bls.target='_blank';bls.rel='noopener';sources.appendChild(bls);
     sources.append(' · ');
     const method=node('span','', 'The two period MOEs are combined as √(MOE₁² + MOE₂²). A change is marked statistically different only when its absolute value exceeds that combined 90% margin of error. ');
     sources.appendChild(method);
