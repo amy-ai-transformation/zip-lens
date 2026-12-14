@@ -427,7 +427,7 @@ a.zl-view-card:focus-visible {
 #zl-coverage .chips { margin-top: 10px; }
 #settings details { border: 1px solid var(--line); border-radius: 5px; padding: 10px 14px; background: var(--surface); }
 #settings details > .settings { border: 0; padding: 12px 0 4px; background: transparent; }
-#settings .langtog { display: none !important; }
+#settings .langtog, .topnav .langtog { display: none !important; }
 #lookup .head h2 { margin-bottom: 2px; }
 #lookup .head p { max-width: 64ch; }
 #lookup #readout { margin-top: 6px; }
