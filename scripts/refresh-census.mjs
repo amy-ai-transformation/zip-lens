@@ -70,14 +70,79 @@ const num = v => {
 const r1 = v => (v === null ? null : Math.round(v * 10) / 10);
 const r0 = v => (v === null ? null : Math.round(v));
 
-export const moeSum = list => Math.sqrt(list.reduce((t, m) => t + m * m, 0));
+// ACS 90% confidence limits use 1.645 standard errors.
+export const ACS_90_Z = 1.645;
 
-// Margin of error for a proportion (Census handbook formula). Returns a share from 0 to 1.
-export function moeProportion(num_, numM, den, denM) {
-  const p = num_ / den;
-  let inside = numM * numM - p * p * denM * denM;
-  if (inside < 0) inside = numM * numM + p * p * denM * denM;
-  return Math.sqrt(inside) / den;
+function isNonNegativeFinite(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+// Add MOEs for mutually exclusive components using root-sum-square.
+// Return null rather than a misleading number for empty or invalid input.
+export function moeSum(list) {
+  if (!Array.isArray(list) || list.length === 0 || !list.every(isNonNegativeFinite)) return null;
+  const result = Math.sqrt(list.reduce((total, moe) => total + moe * moe, 0));
+  return Number.isFinite(result) ? result : null;
+}
+
+// Compute a percentage from a numerator and its matching denominator.
+// The caller is responsible for selecting compatible ACS universes.
+export function ratePercent(numerator, denominator) {
+  if (!isNonNegativeFinite(numerator) || !isNonNegativeFinite(denominator) || denominator === 0) return null;
+  const result = 100 * numerator / denominator;
+  return Number.isFinite(result) ? result : null;
+}
+
+// Convert an ACS 90% margin of error to its standard error.
+export function standardErrorFromMoe(moe) {
+  return isNonNegativeFinite(moe) ? moe / ACS_90_Z : null;
+}
+
+// Return the unbounded 90% interval. For bounded measures such as percentages,
+// callers should explain or appropriately present any interval beyond the scale.
+export function confidenceInterval90(estimate, moe) {
+  if (typeof estimate !== 'number' || !Number.isFinite(estimate) || !isNonNegativeFinite(moe)) return null;
+  return { lower: estimate - moe, upper: estimate + moe };
+}
+
+// CV is SE divided by the absolute estimate. It is undefined for a zero estimate.
+export function coefficientOfVariation(estimate, moe) {
+  if (typeof estimate !== 'number' || !Number.isFinite(estimate) || estimate === 0) return null;
+  const se = standardErrorFromMoe(moe);
+  return se === null ? null : se / Math.abs(estimate);
+}
+
+// Census ratio approximation for numerator/denominator measures that are not
+// treated as a subset proportion (for example, aggregate commute minutes / workers).
+export function moeIndependentRatio(numerator, numeratorMoe, denominator, denominatorMoe) {
+  if (
+    !isNonNegativeFinite(numerator) ||
+    !isNonNegativeFinite(numeratorMoe) ||
+    !isNonNegativeFinite(denominator) ||
+    !isNonNegativeFinite(denominatorMoe) ||
+    denominator === 0
+  ) return null;
+  const ratio = numerator / denominator;
+  const result = Math.sqrt(numeratorMoe ** 2 + ratio ** 2 * denominatorMoe ** 2) / denominator;
+  return Number.isFinite(result) ? result : null;
+}
+
+// Margin of error for a proportion where the numerator is a component of the
+// denominator. Returns a share (0–1), not percentage points. When the difference
+// radicand is negative, use the Census handbook's conservative sum alternative.
+export function moeProportion(numerator, numeratorMoe, denominator, denominatorMoe) {
+  if (
+    !isNonNegativeFinite(numerator) ||
+    !isNonNegativeFinite(numeratorMoe) ||
+    !isNonNegativeFinite(denominator) ||
+    !isNonNegativeFinite(denominatorMoe) ||
+    denominator === 0
+  ) return null;
+  const proportion = numerator / denominator;
+  let radicand = numeratorMoe ** 2 - proportion ** 2 * denominatorMoe ** 2;
+  if (radicand < 0) radicand = numeratorMoe ** 2 + proportion ** 2 * denominatorMoe ** 2;
+  const result = Math.sqrt(radicand) / denominator;
+  return Number.isFinite(result) ? result : null;
 }
 
 export function apiUrl(zips, key, year, vars = VARS) {
@@ -153,17 +218,17 @@ export function parseRows(rows, { round = true } = {}) {
       age: outR1(e('B01002_001')), ageM: outR1(m('B01002_001')),
       inc: outR0(e('B19013_001')), incM: outR0(m('B19013_001')),
       pci: outR0(e('B19301_001')), pciM: outR0(m('B19301_001')),
-      pov: hasPovEstimate ? outR1(100 * povNum / povDen) : null,
+      pov: hasPovEstimate ? outR1(ratePercent(povNum, povDen)) : null,
       povM: hasPovMoe ? outR1(100 * moeProportion(povNum, m('B17001_002'), povDen, m('B17001_001'))) : null,
       povN: outR0(povNum), povNM: outR0(m('B17001_002')),
-      ba: hasEduEstimate ? outR1(100 * eduNum / eduDen) : null,
+      ba: hasEduEstimate ? outR1(ratePercent(eduNum, eduDen)) : null,
       baM: hasEduMoe ? outR1(100 * moeProportion(eduNum, eduNumM, eduDen, m('B15003_001'))) : null,
       rent: outR0(e('B25064_001')), rentM: outR0(m('B25064_001')),
-      rb: hasRbEstimate ? outR1(100 * rbNum / rbDen) : null,
+      rb: hasRbEstimate ? outR1(ratePercent(rbNum, rbDen)) : null,
       rbM: hasRbMoe ? outR1(100 * moeProportion(rbNum, rbNumM, rbDen, rbDenM)) : null,
       com: hasComEstimate ? outR1(com) : null,
-      comM: hasComMoe ? outR1(Math.sqrt(m('B08013_001') ** 2 + com * com * m('B08303_001') ** 2) / wk) : null,
-      nov: hasNovEstimate ? outR1(100 * nov / hh) : null,
+      comM: hasComMoe ? outR1(moeIndependentRatio(agg, m('B08013_001'), wk, m('B08303_001'))) : null,
+      nov: hasNovEstimate ? outR1(ratePercent(nov, hh)) : null,
       novM: hasNovMoe ? outR1(100 * moeProportion(nov, m('B08201_002'), hh, m('B08201_001'))) : null,
       earn: outR0(e('B20002_001')), earnM: outR0(m('B20002_001'))
     };
