@@ -50,20 +50,20 @@ export function combinedMoe(moeA, moeB, multiplier = 1) {
 export function compareEstimate(earlier, earlierMoe, later, laterMoe, metric, factor = CPI.factor) {
   const a0 = finite(earlier), b0 = finite(later);
   const ma0 = finite(earlierMoe), mb0 = finite(laterMoe);
-  if ([a0,b0,ma0,mb0].some(v => v === null)) {
-    return { earlier:null, earlierMoe:null, later:null, laterMoe:null, change:null, changeMoe:null, percentChange:null, significant:null, status:'unavailable' };
-  }
   const isDollars = metric.kind === 'dollars';
-  const a = isDollars ? a0 * factor : a0;
-  const ma = isDollars ? ma0 * factor : ma0;
+  const a = a0 === null ? null : isDollars ? a0 * factor : a0;
+  const ma = ma0 === null ? null : isDollars ? ma0 * factor : ma0;
   const b = b0, mb = mb0;
+  const base = { unit:metric.unit, kind:metric.kind };
+  if (a === null || b === null) {
+    return { ...base, earlier:a, earlierMoe:ma, later:b, laterMoe:mb, change:null, changeMoe:null, percentChange:null, significant:null, status:'estimate-unavailable' };
+  }
   const change = b - a;
   const changeMoe = combinedMoe(ma, mb);
-  const percentChange = a !== 0 ? (change / Math.abs(a)) * 100 : null;
+  const percentChange = isDollars && a !== 0 ? (change / Math.abs(a)) * 100 : null;
   return {
-    earlier:a, earlierMoe:ma, later:b, laterMoe:mb,
-    change, changeMoe,
-    percentChange,
+    ...base, earlier:a, earlierMoe:ma, later:b, laterMoe:mb,
+    change, changeMoe, percentChange,
     significant:changeMoe === null ? null : Math.abs(change) > changeMoe,
     status:changeMoe === null ? 'uncertainty-unavailable' : Math.abs(change) > changeMoe ? 'statistically-different-at-90-percent' : 'not-statistically-different-at-90-percent'
   };
@@ -78,7 +78,8 @@ export function comparePeriods(earlierRows, laterRows, factor = CPI.factor) {
     for (const metric of METRICS) {
       metrics[metric.key] = a && b
         ? compareEstimate(a[metric.key], a[metric.moe], b[metric.key], b[metric.moe], metric, factor)
-        : { earlier:null, earlierMoe:null, later:null, laterMoe:null, change:null, changeMoe:null, percentChange:null, significant:null, status:'geography-not-returned-in-both-periods' };
+        : compareEstimate(a?.[metric.key] ?? null, a?.[metric.moe] ?? null, b?.[metric.key] ?? null, b?.[metric.moe] ?? null, metric, factor);
+      if (!a || !b) metrics[metric.key].status = 'geography-not-returned-in-both-periods';
     }
     out[z] = { metrics, geographyWarning:true, earlierAvailable:!!a, laterAvailable:!!b };
   }
