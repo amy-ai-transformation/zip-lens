@@ -409,3 +409,77 @@ button, a, summary, select, input { touch-action: manipulation; }
   .zl-five-year-head { display:block; }
   .zl-five-year-status { max-width:none; }
 }
+
+
+/* ACS estimate reliability disclosure: keyboard, high-contrast and magnification friendly. */
+.zl-estimate-reliability {
+  margin: 16px 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.zl-estimate-reliability > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.zl-estimate-reliability > summary:focus-visible,
+.zl-estimate-table-wrap:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.zl-estimate-reliability-body {
+  padding: 0 14px 14px;
+  color: var(--ink);
+}
+.zl-estimate-reliability-body p { max-width: 76ch; }
+.zl-estimate-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.zl-estimate-table-wrap table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  font-size: .95rem;
+}
+.zl-estimate-table-wrap caption {
+  padding: 10px;
+  text-align: left;
+  color: var(--ink);
+  font-weight: 700;
+}
+.zl-estimate-table-wrap th,
+.zl-estimate-table-wrap td {
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.zl-estimate-table-wrap thead th {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.zl-estimate-table-wrap tbody th {
+  min-width: 190px;
+  font-weight: 700;
+}
+.zl-estimate-reliability-note { font-weight: 600; }
+.zl-estimate-reliability-formula { font-size: .9rem; }
+:root[data-theme="contrast"] .zl-estimate-reliability,
+:root[data-theme="contrast"] .zl-estimate-table-wrap { border-width: 3px; }
+@media(max-width:640px) {
+  .zl-estimate-reliability > summary { min-height: 56px; }
+  .zl-estimate-reliability-body { padding-inline: 10px; }
+}

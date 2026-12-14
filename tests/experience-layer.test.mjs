@@ -70,3 +70,25 @@ test('light theme follows explicit and system preferences with accessible accent
   assert.match(css, /--violet: #456F68/);
   assert.doesNotMatch(css, /:root:not\(\[data-theme="dark"\]\):not\(\[data-theme="contrast"\]\),\s*:root\[data-theme="light"\]/);
 });
+
+
+test('the community profile explains ACS estimate reliability with MOE, 90% interval and CV', () => {
+  const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
+  assert.match(page, /function estimateReliability\(d\)/);
+  assert.match(page, /90% confidence interval/);
+  assert.match(page, /MOE ÷ \(1\.645 × \|estimate\|\)/);
+  assert.match(page, /The coefficient of variation \(CV\)/);
+  assert.match(page, /Math\.max\(0, low\)/);
+  assert.match(page, /Math\.min\(100, high\)/);
+  assert.match(page, /const topCoded =/);
+  assert.match(page, /\$3,501\+/);
+  assert.match(page, /\$250,001\+/);
+  assert.match(page, /Not available/);
+  assert.match(page, /A wider interval means greater sampling uncertainty/);
+  assert.match(page, /¿Qué tan precisa es esta estimación\?/);
+  assert.match(page, /role="region" tabindex="0" aria-label=/);
+  assert.match(css, /\.zl-estimate-reliability > summary/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /--focus/);
+});
