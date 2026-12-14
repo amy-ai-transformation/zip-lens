@@ -29,6 +29,7 @@ export const PERIODS = Object.freeze({
   later: '2020–2024 ACS 5-year estimates'
 });
 export const GEOGRAPHY_NOTE = 'The 2015–2019 and 2020–2024 ACS 5-year estimates use different ZCTA boundary vintages. A matching five-digit ZCTA GEOID does not guarantee the same geographic footprint. Treat ZIP-area changes as directional context, not a precise like-for-like neighborhood trend.';
+export const COMPARABILITY_NOTE = 'The Census Bureau advises caution when comparing 2020–2024 ACS 5-year estimates with earlier periods. The 2020–2024 estimates use population controls informed by the 2020 Census and include changes to weighting methods intended to address nonresponse bias in 2020. Five-year estimates also smooth short-term changes across the full period. Observed differences should not be attributed to a single event or policy.';
 export const METRICS = Object.freeze([
   { key:'pov', moe:'povM', label:'People below poverty level', unit:'percent', kind:'percentage-points', source:'B17001' },
   { key:'inc', moe:'incM', label:'Median household income', unit:'USD', kind:'dollars', source:'B19013' },
@@ -117,7 +118,7 @@ async function main() {
   const files = shard(rows);
   const meta = {
     periods:PERIODS,
-    geographyNote:GEOGRAPHY_NOTE,
+    geographyNote:GEOGRAPHY_NOTE,\n    comparabilityNote:COMPARABILITY_NOTE,\n    comparabilityReference:'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html',
     cpi:CPI,
     comparisonMethod:'ACS 90% MOEs are combined in quadrature for non-overlapping five-year periods. Dollar estimates and their MOEs from 2015–2019 are converted to 2024 dollars before calculating changes. A change is called statistically different only when its absolute value exceeds the combined 90% MOE.',
     statisticalReference:'https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf',
