@@ -31,6 +31,7 @@ export const PERIODS = Object.freeze({
 });
 export const GEOGRAPHY_NOTE = 'The 2015–2019 and 2020–2024 ACS 5-year estimates use different ZCTA boundary vintages. A matching five-digit ZCTA GEOID does not guarantee the same geographic footprint. Treat ZIP-area changes as directional context, not a precise like-for-like neighborhood trend.';
 export const COMPARABILITY_NOTE = 'The Census Bureau advises caution when comparing 2020–2024 ACS 5-year estimates with earlier periods. The 2020–2024 estimates use population controls informed by the 2020 Census and include changes to weighting methods intended to address nonresponse bias in 2020. Five-year estimates also smooth short-term changes across the full period. Observed differences should not be attributed to a single event or policy.';
+export const MOE_NOTE = 'Margins of error for derived percentages are approximations. They are calculated from component estimates using Census guidance; root-sum-square aggregation does not account for covariance between components and may overstate or understate uncertainty. Treat significance labels for these derived measures as approximate.';
 export const METRICS = Object.freeze([
   { key:'pov', moe:'povM', label:'People below poverty level', unit:'percent', kind:'percentage-points', source:'B17001' },
   { key:'inc', moe:'incM', label:'Median household income', unit:'USD', kind:'dollars', source:'B19013' },
@@ -123,7 +124,7 @@ async function main() {
   const meta = {
     periods:PERIODS,
     geographyNote:GEOGRAPHY_NOTE,
-    comparabilityNote:COMPARABILITY_NOTE,
+    comparabilityNote:COMPARABILITY_NOTE,\n    moeNote:MOE_NOTE,\n    derivedMoeReference:'https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf',
     comparabilityReference:'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html',
     cpi:CPI,
     comparisonMethod:'ACS 90% MOEs are combined in quadrature for non-overlapping five-year periods. Dollar estimates and their MOEs from 2015–2019 are converted to 2024 dollars before calculating changes. A change is called statistically different only when its absolute value exceeds the combined 90% MOE.',
