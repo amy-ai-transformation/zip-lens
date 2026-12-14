@@ -44,3 +44,11 @@ test('the original content remains the authority for attribution, methods and pr
   assert.match(page, /privacy/i);
   assert.match(page, /margin of error/i);
 });
+
+test('ZIP lookup feedback stays with the home search and successful selections reveal the profile', () => {
+  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  assert.match(source, /finder\.insertAdjacentElement\('afterend',message\)/);
+  assert.match(source, /message\.setAttribute\('role','status'\)/);
+  assert.match(source, /window\.pick=function\(\.\.\.args\)/);
+  assert.match(source, /target\.scrollIntoView\(\{behavior:reduce\?'auto':'smooth',block:'start'\}\)/);
+});
