@@ -51,4 +51,17 @@ test('ZIP lookup feedback stays with the home search and successful selections r
   assert.match(source, /message\.setAttribute\('role','status'\)/);
   assert.match(source, /window\.pick=function\(\.\.\.args\)/);
   assert.match(source, /target\.scrollIntoView\(\{behavior:reduce\?'auto':'smooth',block:'start'\}\)/);
+  assert.match(source, /const shouldScroll=pendingHomeProfile/);
+  assert.match(source, /message&& !message\.startsWith\('Looking up '\)/);
+  assert.match(source, /#zip-\\d\{5\}/);
+  assert.equal((source.match(/function wrapInDetails\(/g) || []).length, 1);
+  assert.equal((source.match(/function organizeReadout\(/g) || []).length, 1);
+});
+
+test('light theme follows explicit and system preferences with accessible accent contrast', () => {
+  const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
+  assert.match(css, /:root\[data-theme="light"\]/);
+  assert.match(css, /@media \(prefers-color-scheme: light\)/);
+  assert.match(css, /--violet: #456F68/);
+  assert.doesNotMatch(css, /:root:not\(\[data-theme="dark"\]\):not\(\[data-theme="contrast"\]\),\s*:root\[data-theme="light"\]/);
 });
