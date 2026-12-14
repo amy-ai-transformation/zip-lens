@@ -10,15 +10,9 @@
     {id:'research-accountability',title:{en:'Research & Accountability',es:'Investigación y rendición de cuentas'},sections:['lenses','hope','works','history','accountability','money','policy']},
     {id:'data-sources',title:{en:'Data & Sources',es:'Datos y fuentes'},sections:['data','layers','feedback','method','about','glossary']}
   ];
-  const labels = {
-    lookup:{en:'Community Overview',es:'Resumen de la comunidad'},
-    compare:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},
-    act:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},
-    works:{en:'Research & Accountability',es:'Investigación y rendición de cuentas'},
-    data:{en:'Data & Sources',es:'Datos y fuentes'}
-  };
   const main=document.querySelector('main.wrap');
   const nav=document.getElementById('secnav');
+  let pendingHomeProfile=false;
   const hero=document.querySelector('.hero-in');
   if(!main||!nav||!hero)return;
   function isSpanish(){return(document.documentElement.lang||'en').toLowerCase().startsWith('es');}
@@ -80,7 +74,11 @@
     const lede=hero.querySelector('.lede');
     if(lede)lede.insertAdjacentElement('afterend',search);else hero.appendChild(search);
     search.querySelector('#zl-finder-slot').appendChild(finder);
+    const message=document.getElementById('msg');
+    if(message)search.insertBefore(message,search.querySelector('.zl-examples'));
     if(examples)search.querySelector('#zl-example-slot').appendChild(examples);
+    search.addEventListener('submit',()=>{pendingHomeProfile=true;});
+    search.addEventListener('click',event=>{if(event.target.closest('[data-z]'))pendingHomeProfile=true;});
     const label=finder.querySelector('label[for="zipin"]');if(label)label.removeAttribute('data-i18n');
     const chips=hero.querySelector('.chips');
     if(chips){
@@ -98,76 +96,6 @@
       first.parentNode.insertBefore(wrapper,first);
       item.sections.forEach(id=>{const section=document.getElementById(id);if(section)wrapper.appendChild(section);});
     });
-  }
-  function organizeCommunityDetails(){
-    const lookup=document.getElementById('lookup');
-    if(!lookup||lookup.dataset.zlOrganized)return;
-    wrapInDetails(document.getElementById('health'),'zl-health-details','zl-health-summary');
-    wrapInDetails(lookup.querySelector('.two.gap14'),'zl-context-details','zl-context-summary');
-    wrapInDetails(document.getElementById('zlayers'),'zl-map-details','zl-map-summary');
-    wrapInDetails(document.getElementById('share'),'zl-share-details','zl-share-summary');
-    lookup.dataset.zlOrganized='true';
-  }
-  function wrapInDetails(element,id,summaryId){
-    if(!element||element.closest('details'))return;
-    const details=document.createElement('details');details.className='zl-detail';details.id=id;
-    const summary=document.createElement('summary');summary.id=summaryId;
-    details.appendChild(summary);element.parentNode.insertBefore(details,element);details.appendChild(element);
-  }
-  function organizeReadout(){
-    const readout=document.getElementById('readout');
-    if(!readout||readout.querySelector(':scope > .zl-profile-core'))return;
-    const primaryLabels=['Poverty rate','Median household income','Median rent','Renters paying 30%+ of income on rent'];
-    const stats=Array.from(readout.querySelectorAll(':scope > .stats .stat, :scope > .sublab + .stats .stat'));
-    if(!stats.length)return;
-    const labelOf=el=>el.querySelector('.k')?.textContent.trim()||'';
-    const primary=primaryLabels.map(label=>stats.find(el=>labelOf(el)===label)).filter(Boolean);
-    if(primary.length<2)return;
-    const core=document.createElement('div');core.className='stats zl-profile-core';
-    core.setAttribute('aria-label',isSpanish()?'Indicadores principales':'Key community measures');
-    primary.forEach(el=>core.appendChild(el));
-    const supporting=stats.filter(el=>!primary.includes(el));
-    const originalStats=readout.querySelector(':scope > .stats');
-    const localLabel=readout.querySelector(':scope > .sublab');
-    const localStats=localLabel?.nextElementSibling?.classList.contains('stats')?localLabel.nextElementSibling:null;
-    if(originalStats)originalStats.replaceWith(core);
-    if(localLabel)localLabel.remove();if(localStats)localStats.remove();
-    if(supporting.length){
-      const details=document.createElement('details');details.className='zl-profile-more';
-      const summary=document.createElement('summary');
-      summary.textContent=isSpanish()?'Más indicadores de la comunidad':'Additional community measures';
-      const grid=document.createElement('div');grid.className='stats';supporting.forEach(el=>grid.appendChild(el));
-      details.append(summary,grid);core.insertAdjacentElement('afterend',details);
-    }
-  }
-  function updatePrimarySectionCopy(){
-    const t=languageCopy();
-    const lookup=document.querySelector('#lookup .head');
-    if(lookup){
-      const h=lookup.querySelector('h2'),p=lookup.querySelector('p');
-      if(h){h.removeAttribute('data-i18n');h.textContent=t.communityTitle;}
-      if(p)p.textContent=t.communityIntro;
-    }
-    const compare=document.querySelector('#compare .head');
-    if(compare){
-      const h=compare.querySelector('h2'),p=compare.querySelector('p');
-      if(h){h.removeAttribute('data-i18n');h.textContent=t.compareTitle;}
-      if(p)p.textContent=t.compareIntro;
-      if(p&&!document.getElementById('zl-trends-link')){
-        const link=document.createElement('a');link.id='zl-trends-link';link.href='#trends';link.textContent=t.trendsLink;
-        p.append(' ');p.appendChild(link);
-      }else if(document.getElementById('zl-trends-link'))document.getElementById('zl-trends-link').textContent=t.trendsLink;
-    }
-    const titles={act:t.actionsTitle,works:t.researchTitle,data:t.dataTitle};
-    Object.entries(titles).forEach(([id,label])=>{
-      const h=document.querySelector('#'+id+' > .head h2');
-      if(h){h.removeAttribute('data-i18n');h.textContent=label;}
-    });
-    const method=document.querySelector('#method .head p');
-    if(method&&!document.getElementById('zl-method-link')){
-      const link=document.createElement('a');link.id='zl-method-link';link.href='#glossary';link.textContent=t.dataMethodLink;
-      method.append(' ');method.appendChild(link);
-    }else if(document.getElementById('zl-method-link'))document.getElementById('zl-method-link').textContent=t.dataMethodLink;
   }
   function renderHome(){
     const t=languageCopy();
@@ -283,7 +211,7 @@
   function updateActiveDestination(){
     const hash=window.location.hash;
     const target=hash?document.getElementById(hash.slice(1)):null;
-    const active=target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.some(id=>hash==='#'+id))?.id:null);
+    const active=/^#zip-\\d{5}$/.test(hash)?'community-overview':target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.some(id=>hash==='#'+id))?.id:null);
     nav.querySelectorAll('a[data-zl-destination]').forEach(link=>{
       if(link.dataset.zlDestination===active)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -293,6 +221,20 @@
   initialize();
   const readout=document.getElementById('readout');
   if(readout){const observer=new MutationObserver(()=>organizeReadout());observer.observe(readout,{childList:true});organizeReadout();}
+  const status=document.getElementById('msg');
+  if(status){
+    const statusObserver=new MutationObserver(()=>{
+      if(!pendingHomeProfile)return;
+      const message=status.textContent.trim();
+      if(message.startsWith('Now showing ')){
+        pendingHomeProfile=false;
+        updateActiveDestination();
+        const lookup=document.getElementById('lookup');
+        if(lookup)lookup.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      }else if(message&& !message.startsWith('Looking up '))pendingHomeProfile=false;
+    });
+    statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
+  }
   const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   updateActiveDestination();
