@@ -33,8 +33,8 @@
   }
   const copy = {
     en:{
-      heroEyebrow:'PUBLIC DATA · COMMUNITY CONDITIONS · PRACTICAL ACTION',
-      heroLede:'Explore economic conditions in any U.S. ZIP code. Understand the numbers, compare change over time and find evidence and resources.',
+      heroEyebrow:'ECONOMIC WELL-BEING · PUBLIC DATA · PRACTICAL ACTION',
+      heroLede:'A public-data guide to economic conditions and anti-poverty action. Understand a community, see what is changing and explore practical responses.',
       zipLabel:'Start with a 5-digit ZIP code',
       exampleLabel:'Or explore an example community',
       settingsLabel:'Display and accessibility settings',
@@ -51,8 +51,8 @@
       dataMethodLink:'Read sources, methods and limitations'
     },
     es:{
-      heroEyebrow:'DATOS PÚBLICOS · CONDICIONES COMUNITARIAS · ACCIÓN PRÁCTICA',
-      heroLede:'Explore las condiciones económicas en cualquier código postal de EE. UU. Comprenda las cifras, compare los cambios y encuentre evidencia y recursos.',
+      heroEyebrow:'BIENESTAR ECONÓMICO · DATOS PÚBLICOS · ACCIÓN PRÁCTICA',
+      heroLede:'Una guía de datos públicos sobre las condiciones económicas y las acciones contra la pobreza. Comprenda una comunidad, vea qué cambia y explore respuestas prácticas.',
       zipLabel:'Comience con un código postal de 5 dígitos',
       exampleLabel:'O explore una comunidad de ejemplo',
       settingsLabel:'Ajustes de pantalla y accesibilidad',
@@ -206,12 +206,39 @@
       method.append(' ');method.appendChild(link);
     } else if(document.getElementById('zl-method-link')) document.getElementById('zl-method-link').textContent=t.dataMethodLink;
   }
+  function organizeSecondarySections(){
+    destinations.forEach(item=>{
+      item.sections.slice(1).forEach(id=>{
+        const section=document.getElementById(id);
+        if(!section||section.dataset.zlAccordion==='true')return;
+        const heading=section.querySelector('.head h2');
+        if(!heading)return;
+        const details=document.createElement('details');
+        details.className='zl-section-accordion';
+        details.id='zl-accordion-'+id;
+        const summary=document.createElement('summary');
+        summary.appendChild(heading);
+        details.appendChild(summary);
+        section.parentNode.insertBefore(details,section);
+        details.appendChild(section);
+        section.dataset.zlAccordion='true';
+      });
+    });
+  }
+  function openHashDetails(){
+    const id=decodeURIComponent((window.location.hash||'').slice(1));
+    if(!id)return;
+    const target=document.getElementById(id);
+    const details=target?.closest('details.zl-section-accordion');
+    if(details)details.open=true;
+  }
   function initialize(){
     createHomeSearch();
     createSettingsDisclosure();
     organizeCommunityDetails();
     organizeReadout();
     organizeDestinations();
+    organizeSecondarySections();
     renderHome();
     renderNavigation();
   }
@@ -224,7 +251,7 @@
       else link.removeAttribute('aria-current');
     });
   }
-  window.addEventListener('hashchange',()=>{renderNavigation();updateActiveDestination();});
+  window.addEventListener('hashchange',()=>{openHashDetails();renderNavigation();updateActiveDestination();});
   initialize();
   const originalPick=window.pick;
   if(typeof originalPick==='function'&&!window.__zlPickWrapped){
@@ -254,5 +281,6 @@
   }
   const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();updateActiveDestination();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  openHashDetails();
   updateActiveDestination();
 })();
