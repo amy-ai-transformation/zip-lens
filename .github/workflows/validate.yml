@@ -37,6 +37,8 @@ jobs:
             }));
           }
           NODE
+      - name: Verify ACS formulas against live Census source records
+        run: node scripts/validate-five-year-source.mjs
       - name: Run tests
         run: npm test
       - name: Build the GitHub Pages site
