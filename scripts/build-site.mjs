@@ -80,14 +80,17 @@ export function buildPage(template, zipsFile, map, site = {}, states = JSON.pars
 // Add the two-experience interface after building the original page.
 // The source template and public data remain the content authority.
 export function injectExperienceLayer(html) {
-  if (!html.includes('</head>') || !html.includes('</body>')) {
-    throw new Error('The Zip Lens page needs closing </head> and </body> tags before interface enhancements can be added.');
+  // The original GitHub Pages source is intentionally an HTML fragment:
+  // it contains the page's <style> block and <main>, but no head/body wrapper.
+  if (!html.includes('</style>') || !html.includes('</main>')) {
+    throw new Error('The Zip Lens page needs its original style block and main content before interface enhancements can be added.');
   }
   const css = readFileSync(join(root, 'src', 'experience.css'), 'utf8');
   const js = readFileSync(join(root, 'src', 'experience.js'), 'utf8');
-  const style = '<style id="zip-lens-experience-styles">\n' + css + '\n</style>';
-  const script = '<script id="zip-lens-experience-script">\n' + js + '\n</script>';
-  return html.replace('</head>', style + '\n</head>').replace('</body>', script + '\n</body>');
+  const style = '<style id="zip-lens-experience-styles">\\n' + css + '\\n</style>';
+  const script = '<script id="zip-lens-experience-script">\\n' + js + '\\n</script>';
+  const styled = html.replace('</style>', '</style>' + '\\n' + style);
+  return styled + '\\n' + script + '\\n';
 }
 
 // Optional cookie-free page counter. Off unless data/site.json has a GoatCounter code.
