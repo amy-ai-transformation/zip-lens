@@ -84,7 +84,7 @@ test('the community profile explains ACS estimate reliability with MOE, 90% inte
   assert.match(page, /Not available/);
   assert.match(page, /A wider interval means greater sampling uncertainty/);
   assert.match(page, /¿Qué tan precisa es esta estimación\?/);
-  assert.match(page, /tabindex="0" role="region" aria-label=/);
+  assert.match(page, /role="region" tabindex="0" aria-label=/);
   assert.match(css, /\.zl-estimate-reliability > summary/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /--focus/);
