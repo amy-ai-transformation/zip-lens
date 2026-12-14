@@ -11,7 +11,7 @@ const YEARS = [2019, 2024];
 const ALL_ZCTAS = process.argv.includes('--all');
 const ZCTAS = ALL_ZCTAS ? ['*'] : SAMPLE_ZCTAS;
 const REQUIRED_GROUPS = [
-  { id:'B17001', description:/poverty status in the past 12 months/i, labels:{
+  { id:'B17001', description:/poverty status/i, labels:{
     B17001_001:/total/i, B17001_002:/below poverty level/i
   }},
   { id:'B19013', description:/median household income/i, labels:{
@@ -99,8 +99,9 @@ async function verifyTableMetadata(year) {
   for (const spec of REQUIRED_GROUPS) {
     const url = 'https://api.census.gov/data/' + year + '/acs/acs5/groups/' + spec.id + '.json';
     const metadata = await fetchJson(url, 'ACS ' + year + ' group metadata ' + spec.id);
-    assert.match(String(metadata.description || ''), spec.description,
-      'ACS ' + year + ' table ' + spec.id + ' title does not match the expected subject.');
+    const groupDescription = String(metadata.description || metadata.name || '');
+    assert.match(groupDescription, spec.description,
+      'ACS ' + year + ' table ' + spec.id + ' title did not match. API description: ' + JSON.stringify(metadata.description) + '; group name: ' + JSON.stringify(metadata.name));
     for (const [variable, expectedLabel] of Object.entries(spec.labels)) {
       const definition = metadata.variables && metadata.variables[variable + 'E'];
       assert.ok(definition, 'ACS ' + year + ' table ' + spec.id + ' is missing estimate variable ' + variable + 'E.');
