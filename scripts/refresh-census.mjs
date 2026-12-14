@@ -120,8 +120,20 @@ export function parseRows(rows, { round = true } = {}) {
     const rbNum = rbKeys.every(k => e(k) !== null) ? rbKeys.reduce((t, k) => t + e(k), 0) : null;
     const rbNumM = rbKeys.every(k => m(k) !== null) ? moeSum(rbKeys.map(m)) : null;
     const rbDenKeys = ['B25070_002', 'B25070_003', 'B25070_004', 'B25070_005', 'B25070_006', 'B25070_007', 'B25070_008', 'B25070_009', 'B25070_010'];
-    const rbDen = rbDenKeys.every(k => e(k) !== null) ? rbDenKeys.reduce((t, k) => t + e(k), 0) : null;
-    const rbDenM = rbDenKeys.every(k => m(k) !== null) ? moeSum(rbDenKeys.map(m)) : null;
+    // The comparison download requests all categories and sums the mutually exclusive groups.
+    // The regular refresh requests only the rent-burden numerator groups, so retain its
+    // established denominator (total less "not computed") when those extra groups are absent.
+    const hasAllRbCategories = rbDenKeys.every(k => e(k) !== null);
+    const rbDen = hasAllRbCategories
+      ? rbDenKeys.reduce((t, k) => t + e(k), 0)
+      : e('B25070_001') !== null && e('B25070_011') !== null
+        ? e('B25070_001') - e('B25070_011')
+        : null;
+    const rbDenM = hasAllRbCategories && rbDenKeys.every(k => m(k) !== null)
+      ? moeSum(rbDenKeys.map(m))
+      : m('B25070_001') !== null && m('B25070_011') !== null
+        ? moeSum([m('B25070_001'), m('B25070_011')])
+        : null;
     const hasRbEstimate = rbDen > 0 && rbNum !== null;
     const hasRbMoe = hasRbEstimate && rbNumM !== null && rbDenM !== null;
     // Average commute in minutes: total minutes over workers who travel (Census ratio formula for the margin).
