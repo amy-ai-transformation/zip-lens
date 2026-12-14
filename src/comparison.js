@@ -12,6 +12,9 @@
   if (head) head.insertAdjacentElement('afterend',panel); else compareSection.prepend(panel);
   const status = panel.querySelector('#zl-five-year-status');
   const tableWrap = panel.querySelector('#zl-five-year-table-wrap');
+  tableWrap.setAttribute('role','region');
+  tableWrap.setAttribute('aria-label','Scrollable five-year comparison table');
+  tableWrap.setAttribute('tabindex','0');
   const caveat = panel.querySelector('#zl-five-year-caveat');
   const sources = panel.querySelector('#zl-five-year-sources');
   const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
@@ -52,6 +55,8 @@
     tableWrap.replaceChildren();
     if(!record){status.textContent='No comparison record was returned for ZIP ' + zip + '.';return;}
     const table=node('table','zl-five-year-table');
+    const caption=node('caption','', 'ACS five-year estimates, changes and 90% margins of error');
+    table.appendChild(caption);
     const thead=node('thead'),hr=node('tr');
     ['Measure','2015–2019 estimate (2024 dollars for money measures)','2020–2024 estimate','Change','90% MOE of change','Interpretation'].forEach(x=>cell(hr,x,true));
     thead.appendChild(hr);table.appendChild(thead);
