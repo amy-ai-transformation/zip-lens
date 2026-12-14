@@ -16,13 +16,13 @@ const OUT = join(ROOT, 'data', 'comparison');
 export const EARLIER_YEAR = 2019;
 export const LATER_YEAR = 2024;
 export const CPI = Object.freeze({
-  series: 'CUUR0000SA0',
-  description: 'CPI-U, U.S. city average, all items, annual average (1982–84=100)',
-  earlier: 255.657,
-  later: 313.689,
+  series: 'R-CPI-U-RS',
+  description: 'BLS Consumer Price Index Research Series using current methods, all items (R-CPI-U-RS)',
+  earlier: 375.8,
+  later: 462.5,
   baseYear: 2024,
-  factor: 313.689 / 255.657,
-  source: 'https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm'
+  factor: 462.5 / 375.8,
+  source: 'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html'
 });
 export const PERIODS = Object.freeze({
   earlier: '2015–2019 ACS 5-year estimates',
