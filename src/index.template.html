@@ -1719,13 +1719,15 @@ function estimateReliability(d) {
   const moeFmt = (v, unit) => unit === 'percent' ? v.toFixed(1) + ' percentage points' : fmt(v, unit);
   const rows = available.map(x => {
     const value = d[x.k], rawMoe = d[x.m];
-    const moe = typeof rawMoe === 'number' && Number.isFinite(rawMoe) && rawMoe >= 0 ? rawMoe : null;
+    const topCoded = (x.k === 'inc' || x.k === 'earn') && value >= 250001 || x.k === 'rent' && value >= 3501;
+    const moe = !topCoded && typeof rawMoe === 'number' && Number.isFinite(rawMoe) && rawMoe >= 0 ? rawMoe : null;
     const low = moe == null ? null : value - moe, high = moe == null ? null : value + moe;
     const lower = low == null ? null : x.unit === 'percent' ? Math.max(0, low) : low;
     const upper = high == null ? null : x.unit === 'percent' ? Math.min(100, high) : high;
     const cv = moe == null || value === 0 ? null : moe / (1.645 * Math.abs(value));
     const unavailable = es ? 'No disponible' : 'Not available';
-    const estimate = fmt(value, x.unit) + (moe == null ? '' : ' ± ' + moeFmt(moe, x.unit));
+    const shownValue = topCoded ? (x.k === 'rent' ? '$3,501+' : '$250,001+') : fmt(value, x.unit);
+    const estimate = shownValue + (moe == null ? '' : ' ± ' + moeFmt(moe, x.unit));
     const interval = lower == null ? unavailable : fmt(lower, x.unit) + ' – ' + fmt(upper, x.unit);
     const cvText = cv == null || !Number.isFinite(cv) ? unavailable : (cv * 100).toFixed(1) + '%';
     return '<tr><th scope="row">' + x.label[es ? 1 : 0] + '</th><td>' + estimate + '</td><td>' + interval + '</td><td>' + cvText + '</td></tr>';
