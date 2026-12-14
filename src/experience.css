@@ -350,3 +350,11 @@ button, a, summary, select, input { touch-action: manipulation; }
 @media print {
   #zl-home-search { box-shadow: none; }
 }
+
+#zl-home-search .msg {
+  margin: 0;
+  min-height: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+#zl-home-search .msg:empty { display: none; }
