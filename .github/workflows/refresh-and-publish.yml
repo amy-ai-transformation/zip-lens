@@ -12,53 +12,56 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# Start with no GITHUB_TOKEN permissions. Each job receives only what it needs.
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  # This is the only job that receives the Census API key or write access to repository contents.
+  # It runs only for scheduled/manual runs on main. A manual run from another branch cannot access the secret.
+  refresh:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit_sha: \${{ steps.save.outputs.commit_sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: \${{ github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
       - name: Install packages
         run: npm ci
-      - name: Run tests
+      - name: Run tests before using the secret
         run: npm test
       - name: Refresh Census data (monthly and manual runs only)
-        if: github.event_name != 'push'
         env:
-          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          CENSUS_API_KEY: \${{ secrets.CENSUS_API_KEY }}
         run: |
-          # Until the CENSUS_API_KEY secret is added (SETUP.md, step 5), skip the refresh and publish the page as it is.
+          # Without the repository secret, retain the currently published data.
           if [ -z "$CENSUS_API_KEY" ]; then
-            echo "::notice title=Census refresh skipped::There is no CENSUS_API_KEY secret yet, so the page was published with the numbers it already has. Add the secret to turn on the monthly refresh."
+            echo "::notice title=Census refresh skipped::There is no CENSUS_API_KEY secret configured."
             exit 0
           fi
-          node scripts/refresh-census.mjs ${{ inputs.accept_changes && '--accept' || '' }}
+          node scripts/refresh-census.mjs \${{ inputs.accept_changes && '--accept' || '' }}
       - name: Refresh every ZIP code (monthly and manual runs only)
-        if: github.event_name != 'push'
         env:
-          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          CENSUS_API_KEY: \${{ secrets.CENSUS_API_KEY }}
         run: |
-          # Downloads Census, CDC and Census boundary figures for every ZIP area into data/zcta/, so the page can look up any ZIP code.
           if [ -z "$CENSUS_API_KEY" ]; then
-            echo "::notice title=All-ZIP refresh skipped::There is no CENSUS_API_KEY secret yet."
+            echo "::notice title=All-ZIP refresh skipped::There is no CENSUS_API_KEY secret configured."
             exit 0
           fi
           node scripts/refresh-all-zips.mjs
       - name: Save refreshed data
-        if: github.event_name != 'push'
+        id: save
         run: |
-          # Stage first, so brand-new files (such as data/zcta/) count as changes too.
           git add data/
           if ! git diff --cached --quiet; then
             git config user.name "github-actions"
@@ -68,21 +71,74 @@ jobs:
           else
             echo "No data changes."
           fi
+          # The build job checks out this exact commit so it includes refreshed files.
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Manual runs on non-main branches remain useful for testing, but receive no secrets
+  # and no Pages/OIDC permissions.
+  test:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: \${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+      - name: Install packages
+        run: npm ci
+      - name: Run tests
+        run: npm test
       - name: Build site
         run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+  # Only trusted main-branch code receives Pages/OIDC permissions.
+  # A skipped refresh (push event or no refresh requested) is allowed; a failed/cancelled refresh blocks publishing.
+  build:
+    needs: refresh
+    if: >-
+      always() &&
+      github.ref == 'refs/heads/main' &&
+      needs.refresh.result != 'failure' &&
+      needs.refresh.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: \${{ needs.refresh.outputs.commit_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+      - name: Install packages
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Build site
+        run: npm run build
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist
 
   deploy:
     needs: build
-    # Only the main branch publishes the site. A manual run on another branch refreshes and tests, but does not publish.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
