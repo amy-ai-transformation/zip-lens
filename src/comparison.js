@@ -108,4 +108,5 @@
   }
   const match=location.hash.match(/^#zip-(\d{5})$/);
   if(match)show(match[1]);
+  else if(typeof sel !== 'undefined' && /^\\d{5}$/.test(String(sel)))show(String(sel));
 })();
