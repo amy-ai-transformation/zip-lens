@@ -99,11 +99,13 @@ async function verifyTableMetadata(year) {
   for (const spec of REQUIRED_GROUPS) {
     const url = 'https://api.census.gov/data/' + year + '/acs/acs5/groups/' + spec.id + '.json';
     const metadata = await fetchJson(url, 'ACS ' + year + ' group metadata ' + spec.id);
-    const groupDescription = String(metadata.description || metadata.name || '');
-    assert.match(groupDescription, spec.description,
-      'ACS ' + year + ' table ' + spec.id + ' title did not match. Metadata response: ' + JSON.stringify(metadata).slice(0, 1600));
+    const definitions = metadata.variables || {};
+    const concepts = [...new Set(Object.values(definitions).map(item => item && item.concept).filter(Boolean))];
+    const groupConcept = concepts.join(' | ');
+    assert.match(groupConcept, spec.description,
+      'ACS ' + year + ' table ' + spec.id + ' concept did not match. Concepts: ' + JSON.stringify(concepts));
     for (const [variable, expectedLabel] of Object.entries(spec.labels)) {
-      const definition = metadata.variables && metadata.variables[variable + 'E'];
+      const definition = definitions[variable + 'E'];
       assert.ok(definition, 'ACS ' + year + ' table ' + spec.id + ' is missing estimate variable ' + variable + 'E.');
       assert.match(String(definition.label || ''), expectedLabel,
         'ACS ' + year + ' variable ' + variable + ' label did not match the expected category.');
