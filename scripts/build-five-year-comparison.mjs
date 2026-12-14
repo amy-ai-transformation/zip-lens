@@ -118,7 +118,9 @@ async function main() {
   const files = shard(rows);
   const meta = {
     periods:PERIODS,
-    geographyNote:GEOGRAPHY_NOTE,\n    comparabilityNote:COMPARABILITY_NOTE,\n    comparabilityReference:'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html',
+    geographyNote:GEOGRAPHY_NOTE,
+    comparabilityNote:COMPARABILITY_NOTE,
+    comparabilityReference:'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html',
     cpi:CPI,
     comparisonMethod:'ACS 90% MOEs are combined in quadrature for non-overlapping five-year periods. Dollar estimates and their MOEs from 2015–2019 are converted to 2024 dollars before calculating changes. A change is called statistically different only when its absolute value exceeds the combined 90% MOE.',
     statisticalReference:'https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf',
