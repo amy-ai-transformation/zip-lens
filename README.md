@@ -1,17 +1,18 @@
 # Zip Lens
 
-**Poverty, income, health, history and next steps for any U.S. ZIP code, built entirely from public data.**
+**Economic Well-Being & Anti-Poverty Action**  
+*Helping communities understand economic conditions, measure disparities, explore solutions, and find opportunities for change.*
 
 [View the live site](https://amy-ai-transformation.github.io/zip-lens/)
 
-Zip Lens brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Every figure shows its source, its date and its margin of error, so readers can check it for themselves.
+Zip Lens is a public-data tool for understanding economic well-being and anti-poverty action. It brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Every figure shows its source, its date and its margin of error, so readers can check it for themselves.
 
 ## Two ways to use Zip Lens
 
 Zip Lens offers two viewing experiences over the same public data and ZIP-code lookup:
 
-- **At a Glance** is the resident-friendly route: a community snapshot, plain-language topic explanations, assistance links, elected-official contacts, and practical next steps.
-- **Data Explorer** is the deeper research route: comparisons, interactive dashboards, trends, maps, public datasets, program evidence, history, accountability, and policy tools.
+- **Understanding Your Community** (At a Glance) is the resident-friendly route: a community snapshot, plain-language topic explanations, assistance links, elected-official contacts, and practical next steps.
+- **Economic Conditions & Trends** (Data Explorer) is the deeper research route: comparisons, interactive dashboards, trends, maps, public datasets, program evidence, history, accountability, and policy tools.
 
 The ZIP lookup, display settings, glossary, feedback, sources and privacy information remain available across both experiences. Switching views does not remove or duplicate the underlying data; it changes which sections and navigation paths are emphasized. The selected view can be shared in the page URL. The original source template and all existing datasets remain the content authority.
 
@@ -22,12 +23,20 @@ The ZIP lookup, display settings, glossary, feedback, sources and privacy inform
 - **Journalists, researchers and policymakers** looking for a fast, transparent starting point.
 - **Educators**, as a reference for lessons on poverty, opportunity and public policy.
 
+## Understand, investigate and take action
+
+1. **Understand:** What are the economic conditions in this community?
+2. **Investigate:** What factors contribute to those conditions, and how have they changed?
+3. **Take action:** What programs, policies, resources and evidence-based approaches address them?
+
+The overall concept is **Economic Well-Being & Anti-Poverty Action**. Zip Lens remains the product name. Statistical labels such as poverty rate, median household income and rent burden remain precise and unchanged.
+
 ## What it includes
 
 - **Any-ZIP lookup.** Census income, poverty, rent, rent burden, commute, car access and earnings figures, CDC health estimates, the town and county, state benefit lines and a map point for every Census ZIP area in the country.
 - **Interactive dashboards.** Compare ZIP codes side by side, put two places head to head, view state benefit lines, look at change over time, see what it costs to live, and see the nation as a whole. Any ZIP code a visitor looks up can be added to the comparisons.
 - **Benefit lines for all 50 states and DC,** covering Medicaid, SNAP, child care, housing, minimum wage, cash assistance and state tax credits, read from official tables.
-- **Help and action.** How to get assistance, how to contact elected officials, and practical next steps.
+- **Anti-Poverty Actions & Resources.** How to get assistance, how to contact elected officials, and practical next steps.
 - **Stories and research.** Seventeen sourced life stories, a "What works" table of tested programs (including studies that found no effect), and research findings on economic mobility.
 - **History.** A sourced timeline of how poverty took shape in the United States, including the Great Migration, Native nations, farmworkers, rural communities, disaster recovery and the safety net.
 - **Accountability.** Government audit findings, improper-payment data, a follow-the-money map, and plain-language guides to predatory lending and scams.
