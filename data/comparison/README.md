@@ -9,7 +9,7 @@ This is a separate, reproducible comparison layer. It does not replace `data/zip
 The periods do not overlap. ZCTA boundaries differ by vintage, so matching five-digit GEOIDs do not prove identical geographic footprints. The interface must keep that warning visible next to the comparison.
 
 ## Inflation
-Dollar estimates and their 90% MOEs from the earlier period are converted to 2024 dollars using CPI-U U.S. city average, all items, annual averages: 2019 = 255.657; 2024 = 313.689; factor = 313.689 / 255.657 = 1.2269916333. Source: https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm
+Dollar estimates and their 90% MOEs from the earlier period are converted to 2024 dollars using BLS Consumer Price Index Research Series using current methods (R-CPI-U-RS), as specified by Census for comparing these ACS periods: 2019 = 375.8; 2024 = 462.5; factor = 462.5 / 375.8 = 1.23070782. The Census Bureau states that the 2015–2019 ACS 5-year dollar estimates are in 2019 dollars and recommends this factor to convert them to 2024 dollars. Sources: https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html and https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm
 
 ## Statistical comparison
 ACS published MOEs are at 90%. For non-overlapping periods, the comparison uses the root-sum-square of the two period MOEs. A change is marked statistically different at 90% only when the absolute change exceeds this combined MOE. Missing estimates or MOEs remain unavailable; no values are imputed.
