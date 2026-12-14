@@ -105,3 +105,9 @@ button,a,summary,select,input { touch-action:manipulation; }
   #zl-view-picker { display:none !important; }
   main.wrap > section[hidden] { display:block !important; }
 }
+
+/* Preserve the existing phone navigation toggle after grouping its links. */
+@media (max-width:640px) {
+  .js .topnav nav.zl-nav { display:none; }
+  .js .topnav.open nav.zl-nav { display:block; }
+}
