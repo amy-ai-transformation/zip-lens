@@ -13,21 +13,29 @@ test('the build inserts the experience stylesheet after the original style block
   assert.ok(originalStyleEnd < newStyle);
   assert.ok(newStyle < output.indexOf('<main'));
   assert.ok(mainEnd < script);
-  assert.match(output, /One place\. A clearer picture\./);
+  assert.match(output, /Start with a 5-digit ZIP code/);
+  assert.match(output, /Community Overview/);
 });
 
-test('the two views classify content sections and keep shared tools available', () => {
+test('the first experience is organized around five destinations, not competing view modes', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  for (const section of ['placestory','act','assist','officials','hope']) assert.match(source, new RegExp(section + ":'glance'"));
-  for (const section of ['compare','dashboards','trends','money','works','history','accountability','data','layers','policy']) assert.match(source, new RegExp(section + ":'explorer'"));
-  for (const section of ['settings','glossary','feedback','method','about']) assert.match(source, new RegExp(section));
-  assert.match(source, /if\(extendedLayers\)extendedLayers\.hidden=view==='glance'/);
-  assert.match(source, /data-zl-path="evidence"/);
-  assert.match(source, /Compare & Measure Change/);
-  assert.match(source, /Economic & Anti-Poverty Actions/);
-  assert.match(source, /createHomeSearch\(picker\)/);
+  const expected = [
+    ['community-overview', 'lookup', 'placestory'],
+    ['compare-change', 'compare', 'dashboards', 'trends'],
+    ['action-center', 'act', 'assist', 'officials'],
+    ['research-accountability', 'lenses', 'hope', 'works', 'history', 'accountability', 'money', 'policy'],
+    ['data-sources', 'data', 'layers', 'feedback', 'method', 'about', 'glossary']
+  ];
+  for (const group of expected) {
+    assert.match(source, new RegExp("id:'" + group[0] + "'"));
+    for (const section of group.slice(1)) assert.match(source, new RegExp("'" + section + "'"));
+  }
+  assert.match(source, /function createHomeSearch\(\)/);
+  assert.match(source, /function organizeDestinations\(\)/);
+  assert.match(source, /function organizeReadout\(\)/);
   assert.match(source, /createSettingsDisclosure\(\)/);
-  assert.match(source, /window\.history\.pushState/);
+  assert.doesNotMatch(source, /function setView\(/);
+  assert.doesNotMatch(source, /zl-view-grid/);
 });
 
 test('the original content remains the authority for attribution, methods and privacy', () => {
