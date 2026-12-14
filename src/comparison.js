@@ -7,7 +7,7 @@
   panel.id = 'zl-five-year';
   panel.className = 'panel gap14 zl-five-year';
   panel.setAttribute('aria-labelledby','zl-five-year-title');
-  panel.innerHTML = '<div class="zl-five-year-head"><div><p class="zl-kicker">COMMUNITY CHANGE · ACS FIVE-YEAR ESTIMATES</p><h3 id="zl-five-year-title">Five-year comparison</h3><p id="zl-five-year-intro">Compare 2015–2019 with 2020–2024 for the ZIP area selected above.</p></div><p class="zl-five-year-status" id="zl-five-year-status" role="status" aria-live="polite">Select a ZIP code to load its comparison.</p></div><div id="zl-five-year-caveat" class="zl-five-year-caveat"></div><div class="zl-five-year-table-wrap" id="zl-five-year-table-wrap"><p class="muted">The comparison dataset has not been generated yet. No figures are being estimated or filled in.</p></div><p class="zl-five-year-sources" id="zl-five-year-sources">Sources: U.S. Census Bureau American Community Survey; U.S. Bureau of Labor Statistics CPI-U.</p>';
+  panel.innerHTML = '<div class="zl-five-year-head"><div><p class="zl-kicker">COMMUNITY CHANGE · ACS FIVE-YEAR ESTIMATES</p><h3 id="zl-five-year-title">Five-year comparison</h3><p id="zl-five-year-intro">Compare 2015–2019 with 2020–2024 for the ZIP area selected above. Earlier-period income and rent estimates, including their margins of error, are adjusted to 2024 dollars.</p></div><p class="zl-five-year-status" id="zl-five-year-status" role="status" aria-live="polite">Select a ZIP code to load its comparison.</p></div><div id="zl-five-year-caveat" class="zl-five-year-caveat"></div><div class="zl-five-year-table-wrap" id="zl-five-year-table-wrap"><p class="muted">The comparison dataset has not been generated yet. No figures are being estimated or filled in.</p></div><p class="zl-five-year-sources" id="zl-five-year-sources">Sources: U.S. Census Bureau American Community Survey; U.S. Bureau of Labor Statistics CPI-U.</p>';
   const head = compareSection.querySelector('.head');
   if (head) head.insertAdjacentElement('afterend',panel); else compareSection.prepend(panel);
   const status = panel.querySelector('#zl-five-year-status');
@@ -53,7 +53,7 @@
     if(!record){status.textContent='No comparison record was returned for ZIP ' + zip + '.';return;}
     const table=node('table','zl-five-year-table');
     const thead=node('thead'),hr=node('tr');
-    ['Measure','2015–2019 estimate','2020–2024 estimate','Change','90% MOE of change','Interpretation'].forEach(x=>cell(hr,x,true));
+    ['Measure','2015–2019 estimate (2024 dollars for money measures)','2020–2024 estimate','Change','90% MOE of change','Interpretation'].forEach(x=>cell(hr,x,true));
     thead.appendChild(hr);table.appendChild(thead);
     const tbody=node('tbody');
     for(const key of Object.keys(labels)){
@@ -79,6 +79,8 @@
     sources.appendChild(intro);
     const bls=node('a','','BLS CPI-U series');bls.href=metadata.cpi?.source||'https://www.bls.gov/cpi/';bls.target='_blank';bls.rel='noopener';sources.appendChild(bls);
     sources.append(' · ');
+    const method=node('span','', 'The two period MOEs are combined as √(MOE₁² + MOE₂²). A change is marked statistically different only when its absolute value exceeds that combined 90% margin of error. ');
+    sources.appendChild(method);
     const census=node('a','','Census ACS statistical testing guidance');census.href=metadata.statisticalReference||'https://www.census.gov/programs-surveys/acs/';census.target='_blank';census.rel='noopener';sources.appendChild(census);
   }
   async function loadMeta() {
