@@ -38,6 +38,8 @@ jobs:
           }
           NODE
       - name: Verify ACS formulas against live Census source records
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: node scripts/validate-five-year-source.mjs
       - name: Run tests
         run: npm test
