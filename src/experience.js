@@ -147,6 +147,9 @@
     if(view!=='glance'&&view!=='explorer')return;
     currentView=view;document.documentElement.dataset.zlView=view;document.body.dataset.zlView=view;
     Object.entries(sectionModes).forEach(([id,owner])=>{const section=document.getElementById(id);if(section)section.hidden=owner!==view;});
+    // The extended map/data-layer controls stay in Explorer; the everyday ZIP snapshot stays concise.
+    const extendedLayers=document.getElementById('zlayers');
+    if(extendedLayers)extendedLayers.hidden=view==='glance';
     renderNavigation(view);renderPicker(view);window.dispatchEvent(new Event('resize'));
     if(options.updateUrl){
       const url=new URL(window.location.href);url.searchParams.set('view',view);
