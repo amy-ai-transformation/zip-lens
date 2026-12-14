@@ -118,6 +118,7 @@
       'zl-share-summary':isSpanish()?'Compartir este perfil':'Share this profile'
     };
     Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
+    destinations.forEach(item=>{const wrapper=document.getElementById(item.id);if(wrapper)wrapper.setAttribute('aria-label',item.title[isSpanish()?'es':'en']);});
     updatePrimarySectionCopy();
   }
   function createSettingsDisclosure(){
@@ -235,7 +236,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();});
+  const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();updateActiveDestination();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   updateActiveDestination();
 })();
