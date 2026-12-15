@@ -81,7 +81,7 @@
   }
   const copy = {
     en:{
-      heroEyebrow:'ECONOMIC WELL-BEING & ANTI-POVERTY ACTION',
+      heroEyebrow:'PUBLIC DATA · COMMUNITY CONDITIONS · PRACTICAL ACTION',
       heroLede:'Understand your community. See what is changing. Find a way forward. Start with a ZIP code, explore the story behind the numbers, and go deeper when you need the evidence.',
       zipLabel:'Look up a 5-digit ZIP code',
       exampleLabel:'Try an example ZIP code',
@@ -99,7 +99,7 @@
       dataMethodLink:'Read methodology and limitations'
     },
     es:{
-      heroEyebrow:'BIENESTAR ECONÓMICO Y ACCIÓN CONTRA LA POBREZA',
+      heroEyebrow:'DATOS PÚBLICOS · CONDICIONES COMUNITARIAS · ACCIÓN PRÁCTICA',
       heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir. Comience con un código postal y profundice cuando necesite la evidencia.',
       zipLabel:'Busque un código postal de 5 dígitos',
       exampleLabel:'Pruebe un código postal de ejemplo',
