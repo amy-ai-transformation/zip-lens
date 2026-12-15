@@ -995,3 +995,24 @@ td,th { border-color:var(--line); }
   .hero,#settings,.skip,#tip,.tourcard,.noprint,.expbar { display:none !important; }
   #zl-home-search { box-shadow:none; }
 }
+
+
+/* Visitor help: familiar disclosure rows, with accessibility status stated honestly. */
+#faq .panel { padding:clamp(15px,2.2vw,22px); }
+#faq .panel details { border-bottom:1px solid var(--line); }
+#faq .panel details:last-child { border-bottom:0; }
+#faq .panel details>summary {
+  display:flex;
+  align-items:center;
+  min-height:54px;
+  padding:10px 4px;
+  color:var(--ink);
+  font-weight:800;
+  cursor:pointer;
+  text-underline-offset:4px;
+}
+#faq .panel details>summary:hover { color:var(--violet); }
+#faq .panel details>p { max-width:78ch; padding:0 4px 14px; margin:0; color:var(--muted); }
+#accessibility .panel h3 { margin-top:0; }
+#accessibility .panel li { margin-bottom:9px; }
+.sitefoot a { font-weight:750; }
