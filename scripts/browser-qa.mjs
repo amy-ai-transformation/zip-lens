@@ -52,8 +52,8 @@ try {
   assert.match(await page.title(), /Zip Lens/);
   await page.getByRole('button', { name: 'Community View' }).waitFor({ state: 'visible' });
   assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
-  assert.equal(await page.getByRole('link', { name: 'Help & About' }).isVisible(), true);
-  assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).count(), 0);
+  assert.equal(await page.getByRole('link', { name: 'Data & Methodology' }).isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Research & Evidence' }).count(), 0);
   await page.screenshot({ path: 'artifacts/community-view-top.png' });
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -84,8 +84,8 @@ try {
   await page.screenshot({ path: 'artifacts/research-academic-view-top.png', fullPage: false });
   assert.equal(await page.locator('[data-zl-view-choice="research"]').getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), false);
-  assert.equal(await page.getByRole('link', { name: 'Research & Policy' }).isVisible(), true);
-  assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Research & Evidence' }).isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Data & Methodology' }).isVisible(), true);
   await page.locator('#zl-accordion-dashboards > summary').click();
   assert.equal(await page.locator('#dashboards').isVisible(), true);
   await page.screenshot({ path: 'artifacts/research-academic-view.png' });
@@ -94,7 +94,8 @@ try {
   await page.getByRole('button', { name: 'Community View' }).click();
   assert.equal(await page.locator('[data-zl-view-choice="community"]').getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
-  await page.getByRole('link', { name: 'Help & About' }).click();
+  await page.getByRole('link', { name: 'Data & Methodology' }).click();
+  await page.locator('#zl-accordion-faq > summary').click();
   assert.equal(await page.locator('#faq').isVisible(), true);
 
   await page.locator('#zipin').fill('32301');

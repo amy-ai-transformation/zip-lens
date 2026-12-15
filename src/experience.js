@@ -6,10 +6,9 @@
   const destinations = [
     {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
     {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
-    {id:'action-center',title:{en:'Find Support & Take Action',es:'Encontrar apoyo y actuar'},sections:['act','assist','officials']},
-    {id:'visitor-help',title:{en:'Help & About',es:'Ayuda e información'},sections:['faq','accessibility','feedback','about']},
-    {id:'research-accountability',title:{en:'Research & Policy',es:'Investigación y políticas'},sections:['lenses','hope','works','history','accountability','money','policy']},
-    {id:'data-sources',title:{en:'Data & Methods',es:'Datos y métodos'},sections:['data','layers','method','glossary']}
+    {id:'action-center',title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},sections:['act','assist','officials']},
+    {id:'research-evidence',title:{en:'Research & Evidence',es:'Investigación y evidencia'},sections:['lenses','hope','works','history','accountability','money','policy']},
+    {id:'data-methods',title:{en:'Data & Methodology',es:'Datos y metodología'},sections:['data','layers','method','glossary','faq','accessibility','feedback','about']}
   ];
   const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
   function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
