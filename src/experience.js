@@ -175,7 +175,7 @@
     const summaries={
       'zl-health-summary':isSpanish()?'Salud e indicadores adicionales':'Health and additional indicators',
       'zl-context-summary':isSpanish()?'Contexto y cómo leer las cifras':'Context and how to read the figures',
-      'zl-map-summary':isSpanish()?'Mapas y detalles geográficos':'Maps and geographic detail',
+      'zl-map-summary':isSpanish()?'Geografía de la comunidad':'Community geography',
       'zl-share-summary':isSpanish()?'Compartir este perfil':'Share this profile'
     };
     Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
@@ -193,7 +193,7 @@
   function wrapInDetails(element,id,summaryId){
     if(!element||element.closest('details'))return;
     const details=document.createElement('details');details.className='zl-detail';details.id=id;
-    const summary=document.createElement('summary');summary.id=summaryId;
+    const summary=document.createElement('summary');summary.id=summaryId;if(id==='zl-map-details')details.open=true;
     details.appendChild(summary);element.parentNode.insertBefore(details,element);details.appendChild(element);
   }
   function organizeCommunityDetails(){
