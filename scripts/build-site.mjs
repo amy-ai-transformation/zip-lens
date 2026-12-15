@@ -34,13 +34,28 @@ export function censusRefreshed(zipsFile) {
   return m ? m[1] : null;
 }
 
+// Formats the all-ZIP data refresh date from data/zcta/meta.json.
+export function dataRefreshed(meta) {
+  const value = meta && meta.refreshed;
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value || '')) return null;
+  const date = new Date(value + 'T00:00:00Z');
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
+  return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date);
+}
+
 // Puts the survey year into the page wherever the template says __ACS_YEAR__ or __ACS_PERIOD__,
-// and the refresh date wherever it says __CENSUS_REFRESHED__.
-export function fillYears(template, zipsFile) {
+// the Census refresh date wherever it says __CENSUS_REFRESHED__, and the complete data refresh
+// date wherever it says __DATA_REFRESHED__.
+export function fillYears(template, zipsFile, zmeta = zctaMeta()) {
   if (template.includes('__CENSUS_REFRESHED__')) {
     const day = censusRefreshed(zipsFile);
     if (!day) throw new Error('data/zips.json needs a "source" line that ends "refreshed YYYY-MM-DD." (the refresh script writes it).');
     template = template.replaceAll('__CENSUS_REFRESHED__', day);
+  }
+  if (template.includes('__DATA_REFRESHED__')) {
+    const day = dataRefreshed(zmeta);
+    if (!day) throw new Error('data/zcta/meta.json needs a valid "refreshed" date in YYYY-MM-DD format.');
+    template = template.replaceAll('__DATA_REFRESHED__', day);
   }
   if (!/__ACS_(YEAR|PERIOD)__/.test(template)) return template;
   const year = acsYear(zipsFile);
@@ -58,7 +73,7 @@ export function buildPage(template, zipsFile, map, site = {}, states = JSON.pars
   for (const key of ['__ZIPS__', '__MAPDATA__', '__STATES__', '__ES__', '__SITE__']) {
     if (!template.includes(key)) throw new Error('The template is missing the ' + key + ' placeholder.');
   }
-  const html = fillYears(template, zipsFile)
+  const html = fillYears(template, zipsFile, zmeta)
     .replace('__ZIPS__', () => safeJson(zipsFile.zips))
     .replace('__MAPDATA__', () => safeJson(map))
     .replace('__STATES__', () => safeJson(states))
