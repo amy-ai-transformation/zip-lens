@@ -21,7 +21,7 @@ test('the build inserts the experience stylesheet after the original style block
 
 test('the redesign separates everyday and research audiences while preserving every existing section', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  const expectedDestinations = ['community-overview','compare-change','action-center','research-accountability','data-sources'];
+  const expectedDestinations = ['community-overview','compare-change','action-center','visitor-help','research-accountability','data-sources'];
   for (const destination of expectedDestinations) assert.match(source, new RegExp("id:'" + destination + "'"));
   const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','faq','accessibility','feedback','about','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
   for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
