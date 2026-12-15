@@ -1021,3 +1021,82 @@ td,th { border-color:var(--line); }
 /* Keep the ZIP prompt legible on its white search surface, not the dark hero palette. */
 #zl-home-search .zl-search-heading .zl-kicker { color:#142C3B !important; }
 .hero .small a,.hero .muted a { color:#F5FAF7 !important; text-decoration:underline; text-underline-offset:3px; }
+
+
+/* Civic Data Atlas identity — approved creative direction, applied after the existing layout rules. */
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) {
+  --bg:#F3EFE5;
+  --surface:#FFFFFF;
+  --surface-2:#E8E3D8;
+  --ink:#172D40;
+  --muted:#435565;
+  --line:#D7D0C3;
+  --line-strong:#74827F;
+  --focus:#8B4A37;
+  --blue:#244F69;
+  --violet:#47766F;
+  --on-violet:#FFFFFF;
+  --glow-a:rgba(71,118,111,.12);
+  --glow-b:rgba(213,154,72,.12);
+  --warn-bg:#F8E9D7;
+  --warn-line:#9B5B3C;
+  --viz-dot:#244F69;
+  --viz-whisker:#47766F;
+  --viz-orange:#B95F50;
+  --viz-bar:#47766F;
+  --seq1:#DCE7DF;
+  --seq2:#B8CEC2;
+  --seq3:#8EADA0;
+  --seq4:#47766F;
+  --seq5:#244E4A;
+  --font-display:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="light"] {
+  --bg:#F3EFE5;
+  --surface:#FFFFFF;
+  --surface-2:#E8E3D8;
+  --ink:#172D40;
+  --muted:#435565;
+  --line:#D7D0C3;
+  --line-strong:#74827F;
+  --focus:#8B4A37;
+  --blue:#244F69;
+  --violet:#47766F;
+  --on-violet:#FFFFFF;
+  --glow-a:rgba(71,118,111,.12);
+  --glow-b:rgba(213,154,72,.12);
+  --warn-bg:#F8E9D7;
+  --warn-line:#9B5B3C;
+  --viz-dot:#244F69;
+  --viz-whisker:#47766F;
+  --viz-orange:#B95F50;
+  --viz-bar:#47766F;
+  --seq1:#DCE7DF;
+  --seq2:#B8CEC2;
+  --seq3:#8EADA0;
+  --seq4:#47766F;
+  --seq5:#244E4A;
+  --font-display:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme:light;
+}
+body { font-family:var(--font-body); background:var(--bg); color:var(--ink); }
+h1,h2,h3,.stat .v,.hbtn b { font-family:var(--font-display); }
+.hero { background:#172D40 !important; }
+.topnav strong { font-family:var(--font-display); }
+.topnav strong::after {
+  content:"UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME.";
+  color:#F3EFE5;
+  font:700 .58rem/1.4 var(--font-body);
+  letter-spacing:.1em;
+}
+.hero .eyebrow,.hero .zl-kicker { color:#D59A48 !important; }
+.hero .lede { color:#F3EFE5 !important; }
+#zl-home-search { border-left-color:#D59A48; }
+#zl-home-search .finder button { background:#47766F; border-color:#315D57; }
+#zl-home-search .finder button:hover { background:#315D57; }
+.zl-view-switcher button[aria-pressed="true"] { border-color:#D59A48; }
+.zl-section-accordion>summary::marker { color:#47766F; }
+.zl-five-year-caveat { border-left-color:#B95F50; }
