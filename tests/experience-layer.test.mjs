@@ -21,7 +21,7 @@ test('the build inserts the experience stylesheet after the original style block
 
 test('the redesign separates everyday and research audiences while preserving every existing section', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  const expectedDestinations = ['community-overview','compare-change','action-center','visitor-help','research-accountability','data-sources'];
+  const expectedDestinations = ['community-overview','compare-change','action-center','research-evidence','data-methods'];
   for (const destination of expectedDestinations) assert.match(source, new RegExp("id:'" + destination + "'"));
   const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','faq','accessibility','feedback','about','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
   for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
@@ -112,11 +112,11 @@ test('the refreshed audience selector explains who each view is for and keeps th
   assert.match(source, /Choose how you want to explore the data/);
   assert.match(source, /For residents, families, students and community groups/);
   assert.match(source, /For researchers, educators, analysts and policy teams/);
-  assert.match(source, /Research & Policy/);
-  assert.match(source, /Data & Methods/);
+  assert.match(source, /Research &amp; evidence/i);
+  assert.match(source, /Data, methods &amp; sources/i);
   assert.match(source, /anchor=hero\.querySelector\('\.zl-view-switcher'\)/);
   assert.match(css, /\.zl-view-options\s*\{/);
-  assert.match(css, /--violet:#08766D/);
+  assert.match(css, /--violet:\s*#456F68/i);
   assert.match(css, /\.hero\s*\{/);
 });
 
@@ -134,7 +134,7 @@ test('the fixed upstream image-size override is locked and enforced by CI', () =
 test('community visitors can reach the FAQ, accessibility guidance, feedback and About without entering Research View', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
-  assert.match(source, /id:'visitor-help'.*?sections:\['faq','accessibility','feedback','about'\]/s);
+  assert.match(source, /id:'data-methods'.*?sections:\[[^\]]*'faq'.*?'accessibility'.*?'feedback'.*?'about'/s);
   assert.doesNotMatch(source, /const researchOnlySections=\[[^\]]*'faq'[^\]]*\]/);
   assert.doesNotMatch(source, /const researchOnlySections=\[[^\]]*'accessibility'[^\]]*\]/);
   for (const id of ['faq','accessibility']) assert.match(page, new RegExp('<section id="' + id + '"'));
