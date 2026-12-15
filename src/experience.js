@@ -4,9 +4,60 @@
 (() => {
   'use strict';
   const destinations = [
-    {id:'everyday-view',title:{en:'Everyday users',es:'Uso cotidiano'},sections:['lookup','placestory','act','assist','officials']},
-    {id:'research-view',title:{en:'Research & Academia',es:'Investigación y academia'},sections:['compare','dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary']}
+    {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
+    {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
+    {id:'action-center',title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},sections:['act','assist','officials']},
+    {id:'research-accountability',title:{en:'Research & Accountability',es:'Investigación y rendición de cuentas'},sections:['lenses','hope','works','history','accountability','money','policy']},
+    {id:'data-sources',title:{en:'Data & Sources',es:'Datos y fuentes'},sections:['data','layers','feedback','method','about','glossary']}
   ];
+  const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
+  function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
+  function isResearchOnly(id){return researchOnlySections.includes(id);}
+  function destinationIsVisible(item){return item.sections.some(id=>!isResearchOnly(id)||currentView()==='research');}
+  function applyView(){
+    const research=currentView()==='research';
+    document.documentElement.dataset.zlView=research?'research':'community';
+    researchOnlySections.forEach(id=>{
+      const section=document.getElementById(id);
+      if(!section)return;
+      const container=section.closest('details.zl-section-accordion')||section;
+      container.hidden=!research;
+    });
+    destinations.forEach(item=>{
+      const wrapper=document.getElementById(item.id);
+      if(wrapper)wrapper.hidden=!destinationIsVisible(item);
+    });
+    updateViewButtons();
+  }
+  function updateViewButtons(){
+    const research=currentView()==='research';
+    const community=document.querySelector('[data-zl-view-choice="community"]');
+    const academic=document.querySelector('[data-zl-view-choice="research"]');
+    if(community){community.setAttribute('aria-pressed',String(!research));community.textContent=isSpanish()?'Vista comunitaria':'Community View';}
+    if(academic){academic.setAttribute('aria-pressed',String(research));academic.textContent=isSpanish()?'Vista de investigación y académica':'Research & Academic View';}
+  }
+  function setView(view){
+    document.documentElement.dataset.zlView=view==='research'?'research':'community';
+    applyView();
+    renderNavigation();
+    updateActiveDestination();
+  }
+  function createViewSelector(){
+    if(document.getElementById('zl-view-switcher'))return;
+    const selector=document.createElement('div');
+    selector.id='zl-view-switcher';
+    selector.className='zl-view-switcher';
+    selector.setAttribute('role','group');
+    selector.setAttribute('aria-label','Choose a Zip Lens view');
+    selector.innerHTML='<button type="button" data-zl-view-choice="community" aria-pressed="true">Community View</button><button type="button" data-zl-view-choice="research" aria-pressed="false">Research &amp; Academic View</button>';
+    selector.addEventListener('click',event=>{
+      const button=event.target.closest('[data-zl-view-choice]');
+      if(button)setView(button.dataset.zlViewChoice);
+    });
+    const nav=hero.querySelector('.topnav');
+    if(nav)nav.insertAdjacentElement('afterend',selector);else hero.prepend(selector);
+    updateViewButtons();
+  }
   const main=document.querySelector('main.wrap');
   const nav=document.getElementById('secnav');
   const hero=document.querySelector('.hero-in');
@@ -18,7 +69,7 @@
     nav.classList.add('zl-nav');
     nav.setAttribute('aria-label',isSpanish()?'Destinos principales':'Primary destinations');
     const grid=document.createElement('div');grid.className='zl-nav-grid';
-    destinations.forEach(item=>{
+    destinations.filter(destinationIsVisible).forEach(item=>{
       const link=document.createElement('a');
       link.href='#'+item.id;
       link.textContent=item.title[isSpanish()?'es':'en'];
@@ -110,6 +161,7 @@
     if(exampleLabel)exampleLabel.textContent=t.exampleLabel;
     const settingsSummary=document.getElementById('zl-settings-summary');
     if(settingsSummary)settingsSummary.textContent=t.settingsLabel;
+    updateViewButtons();
     const coverageLabel=document.getElementById('zl-coverage-label');
     if(coverageLabel)coverageLabel.textContent=isSpanish()?'Cobertura y fuentes de datos':'Data coverage and sources';
     const summaries={
@@ -225,17 +277,20 @@
   function openHashDetails(){
     const id=decodeURIComponent((window.location.hash||'').slice(1));
     if(!id)return;
+    if(isResearchOnly(id)&&currentView()==='community')setView('research');
     const target=document.getElementById(id);
     const details=target?.closest('details.zl-section-accordion');
     if(details)details.open=true;
   }
   function initialize(){
+    createViewSelector();
     createHomeSearch();
     createSettingsDisclosure();
     organizeCommunityDetails();
     organizeReadout();
     organizeDestinations();
     organizeSecondarySections();
+    applyView();
     renderHome();
     renderNavigation();
   }
@@ -276,7 +331,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();updateActiveDestination();});
+  const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();applyView();updateActiveDestination();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   openHashDetails();
   updateActiveDestination();
