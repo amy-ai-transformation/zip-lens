@@ -57,7 +57,7 @@ Public availability does not mean every accompanying item is free of reuse condi
 
 ## Privacy
 
-Zip Lens asks for no personal information and has no accounts, cookies or analytics. The ZIP codes a visitor looks up stay in that browser and are never sent to the creator. The published site serves its own fonts and data files. Optional feedback can be sent as a public GitHub issue, and the page says so before anyone uses it. The full privacy statement and disclaimer are on the site.
+Zip Lens asks for no personal information and has no accounts, cookies or analytics. The ZIP codes a visitor looks up stay in that browser and are never sent to the creator. The published site serves its own data files and loads the Source Serif 4 and Inter typefaces from Google Fonts. A browser may contact Google to retrieve those font files; the site does not send ZIP lookups to Google Fonts. Optional feedback can be sent as a public GitHub issue, and the page says so before anyone uses it. The full privacy statement and disclaimer are on the site.
 
 Zip Lens is an independent project. It is not affiliated with or endorsed by any government agency, nonprofit organization or university, and it does not give medical, legal, financial or benefits advice.
 
@@ -77,6 +77,6 @@ Conceived, designed and developed by **Amy Smith** with AI assistance (Claude, b
 
 © 2026 Amy Smith. All rights reserved in the original project code and materials, subject to applicable law. No general open-source license is granted. This repository is public for viewing and evaluation only. Copying, modifying, distributing or commercially reusing the original materials requires prior written permission, except as permitted by GitHub's Terms of Service or applicable law.
 
-Third-party software, fonts, map assets, datasets and public-agency data remain subject to their own licenses and terms, including U.S. Census Bureau and CDC data, map shapes derived from Census boundary files through the `us-atlas` project, and the Bricolage Grotesque and DM Sans fonts (SIL Open Font License).
+Third-party software, fonts, map assets, datasets and public-agency data remain subject to their own licenses and terms, including U.S. Census Bureau and CDC data, map shapes derived from Census boundary files through the `us-atlas` project, and the Source Serif 4 and Inter typefaces served by Google Fonts under their respective font licenses.
 
 For partnership, research or licensing inquiries, contact the creator through LinkedIn.
