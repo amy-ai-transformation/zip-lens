@@ -8,7 +8,7 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 - [~] Partially implemented or only partly verified.
 - [ ] Not yet verified or not yet complete.
 
-**Current assessment:** preliminary source and CI review only. No full browser, mobile-device, screen-reader, or formal accessibility audit has been completed. Do not treat this checklist as a launch approval.
+**Current assessment:** source review, automated tests, production build, Chromium interaction checks, responsive-width checks, and automated axe scans have run successfully on the redesign branch. These automated checks do not replace manual browser, real-device, screen-reader, magnification, or usability testing. Do not treat this checklist as a launch approval.
 
 ## Design and presentation (5)
 
@@ -23,20 +23,20 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 - [x] High-contrast display option exists in the application.
 - [x] Readable and adjustable text options exist in the application.
 - [~] Keyboard accessibility — visible focus styling and some keyboard-friendly controls exist; full keyboard-only testing is outstanding.
-- [ ] Screen-reader compatibility — not yet verified with screen readers.
-- [ ] Accessible charts, tables and forms — labels, descriptions, data alternatives and interactions need a complete audit.
+- [ ] Screen-reader compatibility — not yet verified with NVDA, JAWS, VoiceOver or TalkBack.
+- [~] Accessible charts, tables and forms — axe scans report no serious or critical violations across both views and display themes; chart/table alternatives and all data interactions still need manual review.
 
 ## Functionality (5)
 
-- [ ] Every button and link works — requires end-to-end browser testing.
-- [~] Search and input validation — automated coverage exists; test invalid, unavailable and boundary cases in browsers.
-- [ ] No broken pages or images — requires link, route and asset checks in a browser.
-- [~] Helpful error messages — some live status messaging exists; all failure states need review.
-- [~] All major features tested — 83 automated tests passed on the latest reviewed branch head; this is not full feature or browser coverage.
+- [~] Every button and link works — Chromium smoke tests cover the two-view selector, key navigation, Help & About and ZIP search; full link/button inventory remains.
+- [~] Search and input validation — successful sample ZIP lookup is browser-tested; invalid, unavailable and boundary cases still need manual review.
+- [~] No broken pages or images — main routes load in Chromium; a complete link, route and asset check remains.
+- [~] Helpful error messages — live search status is present; all failure states need review.
+- [x] Automated feature baseline — 87 automated tests passed, and browser checks cover view switching, navigation, a sample ZIP lookup, keyboard skip link and mobile-width overflow. Not all features have end-to-end coverage.
 
 ## Trust and transparency (5)
 
-- [~] About and contact/feedback information — About and feedback sections exist; confirm that visitors can easily find a usable contact route.
+- [x] About and contact/feedback information — Help & About navigation now exposes FAQ, accessibility guidance, feedback and About.
 - [~] Privacy policy — privacy information exists; review completeness and clarity for visitors.
 - [x] Data sources and citations — source information is present; verify every displayed measure and its source date.
 - [x] Methodology and limitations — methods and statistical reliability material exist; complete a subject-matter review.
@@ -48,15 +48,15 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 - [ ] Mobile performance checked — collect real performance measurements; do not infer speed from a successful build.
 - [~] SEO metadata and page descriptions — title, description, canonical URL, indexing and social metadata were added on the redesign branch; verify the generated page and published result.
 - [ ] Security and dependency review — two high-severity advisories were reported for the current dependency tree. PR #28 proposes `image-size-next@1.2.2`, a community fork based on upstream `image-size@1.2.1`; its provenance and compatibility require independent review. Newer upstream advisories published on December 14, 2026 affect `image-size` before 2.1.0, so the proposed 1.2.2 fork must also be checked against those issues before it can be considered a complete fix.
-- [x] Automated tests and GitHub Actions — automated validation passed 83 tests with zero failures and completed a production build on the latest reviewed metadata commit.
+- [x] Automated tests and GitHub Actions — latest validation passed 87 tests, completed the production build, verified the dependency override, and passed Chromium interaction and axe scans.
 - [ ] No exposed credentials or sensitive information — complete repository, history, workflow and generated-output secret review.
 
 ## Public launch (5)
 
 - [ ] Tested in multiple browsers — Chrome, Edge, Firefox and Safari where available.
-- [ ] Tested on mobile devices — Android and iPhone, including narrow screens and zoom.
+- [~] Responsive-width check — Chromium at 390px showed no horizontal page overflow; physical Android/iPhone devices, tablet layouts and zoom behavior remain to be tested.
 - [ ] No console errors — inspect both views and key workflows in browser developer tools.
-- [ ] Accessibility audit completed — automated checks plus manual keyboard, screen-reader, contrast and magnification review.
+- [~] Accessibility audit — axe scans reported no violations in Community View (light, dark and high-contrast themes at 22px text) or Research & Academic View. Manual keyboard, screen-reader, magnification and human usability review remain.
 - [ ] Final production deployment verified — verify the approved commit, HTTPS, routes, data date and live behavior after an explicitly approved deployment.
 
 ## Non-negotiable release gates
