@@ -1553,3 +1553,13 @@ html[data-zl-view="research"] .panel {
 :root[data-theme="light"] .zl-view-description { color:#435565; }
 :root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-switcher button[aria-pressed="true"] .zl-view-description,
 :root[data-theme="light"] .zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
+
+
+/* Links in the light introductory area use dark ink; retain light links only on the navy brand bar. */
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .small a,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .muted a,
+:root[data-theme="light"] .hero .small a,
+:root[data-theme="light"] .hero .muted a {
+  color:#172D40 !important;
+  text-decoration-color:#47766F;
+}
