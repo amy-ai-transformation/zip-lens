@@ -53,7 +53,14 @@ try {
   assert.equal(await page.getByRole('link', { name: 'Help & About' }).isVisible(), true);
   assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).count(), 0);
 
-  await auditAccessibility(page, 'Community View');
+  await page.locator('#zl-settings-summary').click();
+  await page.locator('#size').selectOption('22');
+  assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--fs')), '22px');
+  for (const theme of ['light', 'dark', 'contrast']) {
+    await page.locator('#theme').selectOption(theme);
+    assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+    await auditAccessibility(page, `Community View — ${theme} theme, extra-large text`);
+  }
 
   await page.getByRole('button', { name: 'Research & Academic View' }).click();
   assert.equal(await page.locator('[data-zl-view-choice="research"]').getAttribute('aria-pressed'), 'true');
