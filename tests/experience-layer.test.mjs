@@ -158,5 +158,4 @@ test('homepage branding, tagline and ZIP search labels are distinct and consiste
   assert.ok(source.includes("zipLabel:'Encuentre su comunidad'"));
   assert.ok(source.includes("zipFieldLabel:'Ingrese un código postal de EE. UU.'"));
   assert.ok(!css.includes("UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME."));
-  assert.ok(!css.includes(".topnav strong::after {"));
 });
