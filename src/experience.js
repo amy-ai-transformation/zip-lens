@@ -296,6 +296,26 @@
       });
     });
   }
+  function enhanceDisclosures(){
+    const language=isSpanish();
+    document.querySelectorAll('details > summary').forEach(summary=>{
+      if(summary.dataset.zlDisclosureEnhanced==='true')return;
+      const details=summary.parentElement;
+      if(!details)return;
+      summary.dataset.zlDisclosureEnhanced='true';
+      const hint=document.createElement('span');
+      hint.className='zl-disclosure-hint';
+      hint.setAttribute('aria-hidden','true');
+      summary.appendChild(hint);
+      const update=()=>{
+        hint.textContent=details.open ? (language?'Cerrar':'Close') : (language?'Ver información':'View details');
+        summary.setAttribute('aria-label',(summary.textContent.replace(/Ver información|View details|Cerrar|Close/g,'').trim()||'Additional information')+(details.open?(language?' — seleccionar para cerrar':' — select to close'):(language?' — seleccionar para ver información adicional':' — select to view additional information')));
+      };
+      details.addEventListener('toggle',update);
+      update();
+    });
+  }
+
   function openHashDetails(){
     const id=decodeURIComponent((window.location.hash||'').slice(1));
     if(!id)return;
@@ -313,6 +333,7 @@
     organizeReadout();
     organizeDestinations();
     organizeSecondarySections();
+    enhanceDisclosures();
     applyView();
     renderHome();
     renderNavigation();
