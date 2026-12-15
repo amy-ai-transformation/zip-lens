@@ -100,7 +100,9 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && needs.build.result == 'success'
+    # The refresh job is intentionally skipped on push events. Use always() so that
+    # its skipped state does not implicitly skip deployment after a successful build.
+    if: ${{ always() && github.ref == 'refs/heads/main' && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # Deployment credentials are available only to this job.
     permissions:
