@@ -1474,5 +1474,5 @@ html[data-zl-view="research"] .panel {
 }
 
 /* Keep both audience choices readable in light and dark display modes. */
-.zl-view-description { color:var(--muted); }
+.zl-view-description { color:#D6E4DE; }
 .zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
