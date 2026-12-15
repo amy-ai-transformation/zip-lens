@@ -65,6 +65,7 @@ try {
     await auditAccessibility(page, `Community View — ${theme} theme, extra-large text`);
   }
 
+  await page.locator('#theme').selectOption('light');
   await page.getByRole('button', { name: 'Research & Academic View' }).click();
   assert.equal(await page.locator('[data-zl-view-choice="research"]').getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), false);
