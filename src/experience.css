@@ -1331,3 +1331,144 @@ html[data-zl-view="research"] #method .plain li {
   #readout .zl-profile-core .stat { min-height:112px; }
   #zl-map-details>.zl-community-map { padding:10px; }
 }
+
+
+/* Final Civic Data Atlas palette: use the approved navy, paper, field green,
+   research amber and terracotta consistently across both audience experiences. */
+:root {
+  --bg:#102331;
+  --surface:#172D40;
+  --surface-2:#243D4A;
+  --ink:#F3EFE5;
+  --muted:#CAD4D1;
+  --line:#405661;
+  --line-strong:#829397;
+  --focus:#F0C16F;
+  --blue:#A8CDDC;
+  --violet:#8FB6A8;
+  --on-violet:#102331;
+  --glow-a:rgba(71,118,111,.16);
+  --glow-b:rgba(213,154,72,.12);
+  --warn-bg:#3A3024;
+  --warn-line:#D59A48;
+  --viz-dot:#A8CDDC;
+  --viz-whisker:#8FB6A8;
+  --viz-orange:#E58D78;
+  --viz-bar:#8FB6A8;
+  --seq1:#294C49;
+  --seq2:#37645B;
+  --seq3:#568477;
+  --seq4:#8FB6A8;
+  --seq5:#D7E8DD;
+  --font-display:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-theme="light"] {
+  --bg:#F3EFE5;
+  --surface:#FFFFFF;
+  --surface-2:#EAE6DC;
+  --ink:#172D40;
+  --muted:#425363;
+  --line:#D5CEC1;
+  --line-strong:#718087;
+  --focus:#172D40;
+  --blue:#285B77;
+  --violet:#47766F;
+  --on-violet:#FFFFFF;
+  --glow-a:rgba(71,118,111,.10);
+  --glow-b:rgba(213,154,72,.10);
+  --warn-bg:#F8EBD8;
+  --warn-line:#9A6326;
+  --viz-dot:#285B77;
+  --viz-whisker:#47766F;
+  --viz-orange:#B95F50;
+  --viz-bar:#47766F;
+  --seq1:#DCE7DF;
+  --seq2:#B8CEC2;
+  --seq3:#8EADA0;
+  --seq4:#47766F;
+  --seq5:#244E4A;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:light) {
+  :root:not([data-theme]) {
+    --bg:#F3EFE5;
+    --surface:#FFFFFF;
+    --surface-2:#EAE6DC;
+    --ink:#172D40;
+    --muted:#425363;
+    --line:#D5CEC1;
+    --line-strong:#718087;
+    --focus:#172D40;
+    --blue:#285B77;
+    --violet:#47766F;
+    --on-violet:#FFFFFF;
+    --glow-a:rgba(71,118,111,.10);
+    --glow-b:rgba(213,154,72,.10);
+    --warn-bg:#F8EBD8;
+    --warn-line:#9A6326;
+    --viz-dot:#285B77;
+    --viz-whisker:#47766F;
+    --viz-orange:#B95F50;
+    --viz-bar:#47766F;
+    --seq1:#DCE7DF;
+    --seq2:#B8CEC2;
+    --seq3:#8EADA0;
+    --seq4:#47766F;
+    --seq5:#244E4A;
+    color-scheme:light;
+  }
+}
+
+/* The Community View uses a warm editorial surface; Research uses the same
+   identity with a more restrained, publication-like reading rhythm. */
+.hero { background:#172D40 !important; }
+.hero .eyebrow,.hero .zl-kicker { color:#D59A48 !important; }
+#zl-home-search { border-left-color:#D59A48; }
+#zl-home-search .finder button { background:#47766F; border-color:#315D57; }
+#zl-home-search .finder button:hover { background:#315D57; }
+.zl-view-switcher { border-bottom-color:var(--line-strong); }
+.zl-view-switcher button[aria-pressed="true"] {
+  background:#47766F;
+  border-color:#D59A48;
+  color:#FFFFFF;
+  box-shadow:inset 0 -3px 0 #D59A48;
+}
+.zl-view-switcher button[aria-pressed="false"] {
+  background:transparent;
+  border-color:var(--line-strong);
+}
+.topnav nav.zl-nav a[aria-current="location"] {
+  box-shadow:inset 0 -3px 0 #D59A48;
+}
+#readout.zl-editorial-readout { border-top-color:#47766F; }
+#readout .zl-profile-core .stat:first-child { border-top-color:#B95F50; }
+#readout .zl-profile-core .stat:nth-child(2) { border-top-color:#47766F; }
+#readout .facts { border-left-color:#D59A48; }
+#readout .note { border-left-color:#B95F50; }
+#zl-map-details { border-top-color:#47766F; }
+.zl-section-accordion > summary::marker { color:#D59A48; }
+html[data-zl-view="research"] .zl-section-accordion {
+  border-radius:3px;
+  box-shadow:none;
+}
+html[data-zl-view="research"] .zl-section-accordion > summary h2 {
+  font-family:var(--font-display);
+  font-size:1.2rem;
+  font-weight:600;
+}
+html[data-zl-view="research"] .tablewrap,
+html[data-zl-view="research"] .panel {
+  border-radius:3px;
+  box-shadow:none;
+}
+:root[data-theme="contrast"] .zl-view-switcher button[aria-pressed="true"] {
+  background:#000000;
+  color:#FFFFFF;
+  border:3px solid #FFEB3B;
+  box-shadow:none;
+}
+@media(max-width:640px) {
+  #readout .zl-profile-core { grid-template-columns:minmax(0,1fr); }
+  #readout .zl-profile-core .stat { min-height:108px; }
+}
