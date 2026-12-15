@@ -62,7 +62,7 @@ test('light theme follows explicit and system preferences with accessible accent
   const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
   assert.match(css, /:root\[data-theme="light"\]/);
   assert.match(css, /@media \(prefers-color-scheme: light\)/);
-  assert.match(css, /--violet: #47766F/);
+  assert.match(css, /--violet: #456F68/);
   assert.doesNotMatch(css, /:root:not\(\[data-theme="dark"\]\):not\(\[data-theme="contrast"\]\),\s*:root\[data-theme="light"\]/);
 });
 
