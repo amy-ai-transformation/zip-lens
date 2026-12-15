@@ -13,7 +13,7 @@ test('the build inserts the experience stylesheet after the original style block
   assert.ok(originalStyleEnd < newStyle);
   assert.ok(newStyle < output.indexOf('<main'));
   assert.ok(mainEnd < script);
-  assert.match(output, /Enter a U\\.S\\. ZIP code/);
+  assert.match(output, /Enter a U\.S\. ZIP code/);
   assert.match(output, /Community View/);
   assert.match(output, /Research &amp; Academic View/);
   assert.match(output, /zip-lens-comparison-script/);
