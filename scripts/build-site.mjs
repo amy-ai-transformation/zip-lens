@@ -14,13 +14,6 @@ export function safeJson(value) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-const FONT_FACES = `<style>
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/dm-sans-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/dm-sans-latin-500-normal.woff2) format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/dm-sans-latin-700-normal.woff2) format('woff2'); }
-</style>`;
-
 // The template keeps the Google Fonts stylesheet link so the selected Source Serif 4
 // and Inter typefaces remain consistent in production and preview builds.
 
