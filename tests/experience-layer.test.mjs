@@ -96,7 +96,7 @@ test('switching back to Community View replaces a research-only deep link with a
 
 test('the page includes standard search-engine and social-sharing metadata', () => {
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
-  assert.match(page, /<title>Zip Lens \\| Economic Well-Being &amp; Anti-Poverty Action<\\/title>/);
+  assert.ok(page.includes('<title>Zip Lens | Economic Well-Being &amp; Anti-Poverty Action</title>'));
   assert.match(page, /<meta name="description" content="Explore U\.S\. community data on poverty, income, housing and health\./);
   assert.match(page, /<link rel="canonical" href="https:\/\/amy-ai-transformation\.github\.io\/zip-lens\/">/);
   assert.match(page, /<meta name="robots" content="index,follow">/);
