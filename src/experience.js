@@ -90,8 +90,10 @@
   const copy = {
     en:{
       heroEyebrow:'THE COMMUNITY ATLAS',
-      heroLede:'Understanding America, one ZIP code at a time. Explore the economic and social conditions shaping communities across the United States, with public data, clear explanations and visible sources.',
-      zipLabel:'Enter a U.S. ZIP code',
+      heroLede:'Understand your community. See what’s changing. Find a way forward.',
+      heroTitle:'Economic well-being in your community',
+      zipLabel:'Find your community',
+      zipFieldLabel:'Enter a U.S. ZIP code',
       exampleLabel:'Or try a sample ZIP code',
       settingsLabel:'Display and accessibility settings',
       communityTitle:'Your community at a glance',
@@ -108,8 +110,10 @@
     },
     es:{
       heroEyebrow:'EL ATLAS COMUNITARIO',
-      heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir. Explore datos sobre pobreza, ingresos, vivienda y salud en áreas de códigos postales de EE. UU. Cada cifra incluye su fuente y sus límites.',
-      zipLabel:'Ingrese un código postal de EE. UU.',
+      heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir.',
+      heroTitle:'Bienestar económico en su comunidad',
+      zipLabel:'Encuentre su comunidad',
+      zipFieldLabel:'Ingrese un código postal de EE. UU.',
       exampleLabel:'O pruebe un código postal de ejemplo',
       settingsLabel:'Ajustes de pantalla y accesibilidad',
       communityTitle:'Su comunidad de un vistazo',
@@ -160,12 +164,12 @@
   function renderHome(){
     const t=languageCopy();
     const title=hero.querySelector('h1'),eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede');
-    if(title)title.textContent='Zip Lens';
+    if(title)title.textContent=t.heroTitle;
     if(eyebrow){eyebrow.removeAttribute('data-i18n');eyebrow.textContent=t.heroEyebrow;}
     if(lede){lede.removeAttribute('data-i18n');lede.textContent=t.heroLede;}
     const zipLabel=document.getElementById('zl-zip-label'),exampleLabel=document.getElementById('zl-example-label');
     const zipInputLabel=document.querySelector('label[for="zipin"]');
-    if(zipLabel)zipLabel.textContent=t.zipLabel;if(zipInputLabel)zipInputLabel.textContent=t.zipLabel;
+    if(zipLabel)zipLabel.textContent=t.zipLabel;if(zipInputLabel)zipInputLabel.textContent=t.zipFieldLabel;
     if(exampleLabel)exampleLabel.textContent=t.exampleLabel;
     const settingsSummary=document.getElementById('zl-settings-summary');
     if(settingsSummary)settingsSummary.textContent=t.settingsLabel;
