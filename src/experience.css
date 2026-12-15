@@ -1100,3 +1100,10 @@ h1,h2,h3,.stat .v,.hbtn b { font-family:var(--font-display); }
 .zl-view-switcher button[aria-pressed="true"] { border-color:#D59A48; }
 .zl-section-accordion>summary::marker { color:#47766F; }
 .zl-five-year-caveat { border-left-color:#B95F50; }
+
+
+/* Typeface choice is part of the identity in every theme, including dark and high contrast. */
+:root {
+  --font-display:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
