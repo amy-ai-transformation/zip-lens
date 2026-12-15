@@ -202,6 +202,14 @@
     wrapInDetails(document.getElementById('health'),'zl-health-details','zl-health-summary');
     wrapInDetails(lookup.querySelector('.two.gap14'),'zl-context-details','zl-context-summary');
     wrapInDetails(document.getElementById('zlayers'),'zl-map-details','zl-map-summary');
+    const geography=document.getElementById('zl-map-details');
+    const map=document.getElementById('mapbox');
+    const layerTable=document.getElementById('zlayers');
+    if(geography&&map&&layerTable&&!geography.contains(map)){
+      map.classList.add('zl-community-map');
+      geography.insertBefore(map,layerTable);
+      geography.open=true;
+    }
     wrapInDetails(document.getElementById('share'),'zl-share-details','zl-share-summary');
     lookup.dataset.zlOrganized='true';
   }
@@ -209,12 +217,15 @@
     const readout=document.getElementById('readout');
     if(!readout||readout.querySelector(':scope > .zl-profile-core'))return;
     const primaryLabels=['Poverty rate','Median household income','Median rent','Renters paying 30%+ of income on rent'];
+    readout.classList.add('zl-editorial-readout');
+    readout.querySelector('.readout-head')?.classList.add('zl-readout-masthead');
     const stats=Array.from(readout.querySelectorAll(':scope > .stats .stat, :scope > .sublab + .stats .stat'));
+    stats.forEach(el=>el.classList.add('zl-editorial-metric'));
     if(!stats.length)return;
     const labelOf=el=>el.querySelector('.k')?.textContent.trim()||'';
     const primary=primaryLabels.map(label=>stats.find(el=>labelOf(el)===label)).filter(Boolean);
     if(primary.length<2)return;
-    const core=document.createElement('div');core.className='stats zl-profile-core';core.setAttribute('aria-label',isSpanish()?'Indicadores principales':'Key community measures');
+    const core=document.createElement('div');core.className='stats zl-profile-core zl-metric-leads';core.setAttribute('aria-label',isSpanish()?'Indicadores principales':'Key community measures');
     primary.forEach(el=>core.appendChild(el));
     const supporting=stats.filter(el=>!primary.includes(el));
     const originalStats=readout.querySelector(':scope > .stats');
@@ -226,7 +237,7 @@
     if(supporting.length){
       const details=document.createElement('details');details.className='zl-profile-more';
       const summary=document.createElement('summary');summary.textContent=isSpanish()?'Más indicadores de la comunidad':'Additional community measures';
-      const grid=document.createElement('div');grid.className='stats';
+      const grid=document.createElement('div');grid.className='stats zl-supporting-metrics';
       supporting.forEach(el=>grid.appendChild(el));
       details.append(summary,grid);
       core.insertAdjacentElement('afterend',details);
