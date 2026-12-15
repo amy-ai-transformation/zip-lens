@@ -1765,3 +1765,164 @@ a { text-decoration-thickness:1px; text-underline-offset:4px; }
 :root[data-theme="dark"] .zl-five-year-head > div > .zl-kicker {
   color: #B8D8CC !important;
 }
+
+
+/* Audience modes must be unmistakably different, not just a selected toggle.
+   Community is a plain-language, action-first experience; Research is a
+   publication-style evidence workspace. Shared data and calculations remain unchanged. */
+
+/* COMMUNITY VIEW — warm, welcoming, larger reading surfaces and fewer competing details. */
+html[data-zl-view="community"] body {
+  background:#F3EFE5;
+  color:#172D40;
+}
+html[data-zl-view="community"] main.wrap {
+  max-width:1120px;
+  gap:clamp(34px,5vw,62px);
+}
+html[data-zl-view="community"] .zl-destination {
+  padding:clamp(22px,3.5vw,38px);
+  background:#FFFFFF;
+  border:1px solid #D5CEC1;
+  border-top:6px solid #47766F;
+  border-radius:10px;
+  box-shadow:0 8px 26px rgba(23,45,64,.07);
+  gap:clamp(26px,4vw,42px);
+}
+html[data-zl-view="community"] .zl-destination > section > .head h2 {
+  font-size:clamp(1.9rem,4vw,2.7rem);
+  line-height:1.12;
+}
+html[data-zl-view="community"] .zl-destination > section > .head p {
+  max-width:68ch;
+  font-size:1.08rem;
+  line-height:1.75;
+}
+html[data-zl-view="community"] .zl-destination .panel,
+html[data-zl-view="community"] #readout .stat {
+  border-radius:8px;
+  box-shadow:0 3px 14px rgba(23,45,64,.055);
+}
+html[data-zl-view="community"] .zl-destination details.zl-section-accordion {
+  border-radius:8px;
+}
+html[data-zl-view="community"] .zl-destination .zl-section-accordion > summary {
+  font-size:1.04rem;
+  min-height:62px;
+}
+html[data-zl-view="community"] .zl-destination .zl-section-accordion > section[id] {
+  padding:clamp(16px,2.5vw,24px);
+}
+html[data-zl-view="community"] .zl-view-switcher button {
+  min-height:96px;
+  border-radius:8px;
+  padding:18px 20px;
+}
+html[data-zl-view="community"] .zl-view-switcher button[aria-pressed="true"] {
+  background:#47766F;
+  border-color:#315D57;
+  color:#FFFFFF;
+  box-shadow:inset 0 -4px 0 #D59A48;
+}
+
+/* RESEARCH & ACADEMIC VIEW — cooler editorial canvas, evidence-first hierarchy,
+   denser tables, restrained panels and amber research markers. */
+html[data-zl-view="research"] body {
+  background:#E9EEF0;
+  color:#172D40;
+}
+html[data-zl-view="research"] .hero {
+  background:#172D40 !important;
+  color:#F3EFE5;
+  border-bottom:5px solid #D59A48;
+}
+html[data-zl-view="research"] .hero h1,
+html[data-zl-view="research"] .hero .lede {
+  color:#F3EFE5 !important;
+}
+html[data-zl-view="research"] .hero .eyebrow,
+html[data-zl-view="research"] .hero .zl-kicker {
+  color:#F0C16F !important;
+}
+html[data-zl-view="research"] main.wrap {
+  max-width:1320px;
+  gap:clamp(28px,3vw,44px);
+}
+html[data-zl-view="research"] .zl-destination {
+  padding:clamp(18px,2.5vw,30px);
+  background:#F8FAFA;
+  border:1px solid #AEBCC1;
+  border-top:5px solid #D59A48;
+  border-radius:2px;
+  box-shadow:none;
+  gap:clamp(22px,3vw,34px);
+}
+html[data-zl-view="research"] .zl-destination > section > .head {
+  padding:0 0 14px;
+  border-bottom:2px solid #AEBCC1;
+}
+html[data-zl-view="research"] .zl-destination > section > .head h2 {
+  font-size:clamp(1.65rem,3vw,2.25rem);
+  letter-spacing:-.015em;
+}
+html[data-zl-view="research"] .zl-destination > section > .head p {
+  max-width:88ch;
+  font-size:.98rem;
+  line-height:1.65;
+}
+html[data-zl-view="research"] .zl-destination .panel,
+html[data-zl-view="research"] #readout .stat {
+  border-radius:2px;
+  box-shadow:none;
+}
+html[data-zl-view="research"] .zl-destination .zl-section-accordion {
+  border-radius:2px;
+  border-left:5px solid #D59A48;
+  box-shadow:none;
+}
+html[data-zl-view="research"] .zl-destination .zl-section-accordion > summary {
+  min-height:64px;
+  padding-inline:20px;
+  font-size:1rem;
+  background:#EEF2F3;
+}
+html[data-zl-view="research"] .zl-destination .zl-section-accordion > section[id] {
+  padding:22px;
+  background:#FFFFFF;
+}
+html[data-zl-view="research"] .zl-destination table {
+  font-size:.9rem;
+  line-height:1.45;
+}
+html[data-zl-view="research"] .zl-destination th {
+  font-size:.82rem;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+html[data-zl-view="research"] .zl-view-switcher {
+  padding:18px 0 22px;
+  border-top:2px solid #AEBCC1;
+  border-bottom:2px solid #AEBCC1;
+}
+html[data-zl-view="research"] .zl-view-switcher button {
+  min-height:96px;
+  border-radius:2px;
+}
+html[data-zl-view="research"] .zl-view-switcher button[aria-pressed="true"] {
+  background:#172D40;
+  border-color:#D59A48;
+  color:#FFFFFF;
+  box-shadow:inset 5px 0 0 #D59A48;
+}
+html[data-zl-view="research"] .zl-view-switcher button[aria-pressed="true"] .zl-view-description {
+  color:#F3EFE5;
+}
+html[data-zl-view="research"] .zl-view-prompt {
+  color:#425563;
+}
+@media(max-width:640px) {
+  html[data-zl-view="community"] .zl-destination,
+  html[data-zl-view="research"] .zl-destination {
+    padding:16px;
+  }
+}
