@@ -62,7 +62,7 @@ test('light theme follows explicit and system preferences with accessible accent
   const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
   assert.match(css, /:root\[data-theme="light"\]/);
   assert.match(css, /@media \(prefers-color-scheme: light\)/);
-  assert.match(css, /--violet: #456F68/);
+  assert.match(css, /--violet: #47766F/);
   assert.doesNotMatch(css, /:root:not\(\[data-theme="dark"\]\):not\(\[data-theme="contrast"\]\),\s*:root\[data-theme="light"\]/);
 });
 
@@ -116,7 +116,7 @@ test('the refreshed audience selector explains who each view is for and keeps th
   assert.match(source, /title:\{en:'Data & Methodology',es:'Datos y metodología'\}/);
   assert.match(source, /anchor=hero\.querySelector\('\.zl-view-switcher'\)/);
   assert.match(css, /\.zl-view-options\s*\{/);
-  assert.match(css, /--violet:\s*#456F68/i);
+  assert.match(css, /--violet:\s*#47766F/i);
   assert.match(css, /\.hero\s*\{/);
 });
 
