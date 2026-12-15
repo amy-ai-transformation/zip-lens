@@ -88,7 +88,6 @@ test('ACS estimate reliability details remain available alongside the two-view e
   assert.match(page, /coefficient of variation/);
   assert.match(css, /\.zl-estimate-reliability/);
 });
-
 test('ZIP profile hashes keep the everyday audience destination active', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   assert.match(source, /#zip-\\\\d\{5\}.*?everyday-view/);
