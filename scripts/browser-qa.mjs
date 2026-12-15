@@ -28,7 +28,7 @@ async function auditAccessibility(page, viewName) {
     id: item.id,
     impact: item.impact,
     help: item.help,
-    nodes: item.nodes.length
+    nodes: item.nodes.map(node => ({ target: node.target, html: node.html, failureSummary: node.failureSummary }))
   }));
   console.log(`Accessibility scan — ${viewName}:`, JSON.stringify({
     passes: results.passes.length,
@@ -85,7 +85,7 @@ try {
     `Mobile page overflows horizontally: ${dimensions.document}px document vs ${dimensions.viewport}px viewport`
   );
 
-  await page.locator('body').click({ position: { x: 2, y: 2 } });
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.keyboard.press('Tab');
   const firstFocus = await page.evaluate(() => ({
     href: document.activeElement?.getAttribute('href'),
