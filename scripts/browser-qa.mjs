@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { setTimeout as delay } from 'node:timers/promises';
+import { chromium } from 'playwright';
+
+const require = createRequire(import.meta.url);
+const axePath = require.resolve('axe-core/axe.min.js');
+const baseUrl = process.env.ZIP_LENS_TEST_URL || 'http://127.0.0.1:4173/';
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    try {
+      const response = await fetch(baseUrl);
+      if (response.ok) return;
+    } catch {}
+    await delay(500);
+  }
+  throw new Error('The built Zip Lens site did not become available for browser QA.');
+}
+
+async function auditAccessibility(page, viewName) {
+  await page.addScriptTag({ path: axePath });
+  const results = await page.evaluate(async () => window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
+  }));
+  const report = results.violations.map(item => ({
+    id: item.id,
+    impact: item.impact,
+    help: item.help,
+    nodes: item.nodes.length
+  }));
+  console.log(`Accessibility scan — ${viewName}:`, JSON.stringify({
+    passes: results.passes.length,
+    violations: report
+  }));
+  const critical = results.violations.filter(item => item.impact === 'critical');
+  assert.equal(critical.length, 0, `${viewName} has critical accessibility violations: ${critical.map(item => item.id).join(', ')}`);
+}
+
+await waitForServer();
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const pageErrors = [];
+page.on('pageerror', error => pageErrors.push(error.message));
+
+try {
+  await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  assert.match(await page.title(), /Zip Lens/);
+  await page.getByRole('button', { name: 'Community View' }).waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
+  assert.equal(await page.getByRole('link', { name: 'Help & About' }).isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).count(), 0);
+
+  await auditAccessibility(page, 'Community View');
+
+  await page.getByRole('button', { name: 'Research & Academic View' }).click();
+  assert.equal(await page.locator('[data-zl-view-choice="research"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), false);
+  assert.equal(await page.getByRole('link', { name: 'Research & Policy' }).isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).isVisible(), true);
+  await page.locator('#zl-accordion-dashboards > summary').click();
+  assert.equal(await page.locator('#dashboards').isVisible(), true);
+  await auditAccessibility(page, 'Research & Academic View');
+
+  await page.getByRole('button', { name: 'Community View' }).click();
+  assert.equal(await page.locator('[data-zl-view-choice="community"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
+  await page.getByRole('link', { name: 'Help & About' }).click();
+  assert.equal(await page.locator('#faq').isVisible(), true);
+
+  await page.locator('#zipin').fill('32301');
+  await page.locator('#finder button[type="submit"]').click();
+  await page.locator('#readout').waitFor({ state: 'visible' });
+  assert.ok((await page.locator('#readout').innerText()).trim().length > 0, 'ZIP lookup should render a community profile');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  assert.ok(
+    dimensions.document <= dimensions.viewport + 1,
+    `Mobile page overflows horizontally: ${dimensions.document}px document vs ${dimensions.viewport}px viewport`
+  );
+
+  await page.locator('body').click({ position: { x: 2, y: 2 } });
+  await page.keyboard.press('Tab');
+  const firstFocus = await page.evaluate(() => ({
+    href: document.activeElement?.getAttribute('href'),
+    className: document.activeElement?.className
+  }));
+  assert.equal(firstFocus.href, '#lookup', 'Keyboard navigation should reach the skip-to-lookup link first');
+  assert.deepEqual(pageErrors, [], `Browser JavaScript errors: ${pageErrors.join('; ')}`);
+  console.log('Browser QA passed: view switching, navigation, sample ZIP lookup, mobile width and critical accessibility checks.');
+} finally {
+  await browser.close();
+}
