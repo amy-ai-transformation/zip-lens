@@ -49,3 +49,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser interaction and accessibility checks
         run: npm run test:browser
+      - name: Upload visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-lens-redesign-preview
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
