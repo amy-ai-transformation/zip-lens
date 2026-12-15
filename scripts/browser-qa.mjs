@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { mkdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
@@ -45,6 +46,7 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const pageErrors = [];
+  mkdirSync('artifacts', { recursive: true });
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   assert.match(await page.title(), /Zip Lens/);
@@ -52,6 +54,7 @@ try {
   assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
   assert.equal(await page.getByRole('link', { name: 'Help & About' }).isVisible(), true);
   assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).count(), 0);
+  await page.screenshot({ path: 'artifacts/community-view-top.png' });
 
   await page.locator('#zl-settings-summary').click();
   await page.locator('#size').selectOption('22');
@@ -69,6 +72,7 @@ try {
   assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).isVisible(), true);
   await page.locator('#zl-accordion-dashboards > summary').click();
   assert.equal(await page.locator('#dashboards').isVisible(), true);
+  await page.screenshot({ path: 'artifacts/research-academic-view.png' });
   await auditAccessibility(page, 'Research & Academic View');
 
   await page.getByRole('button', { name: 'Community View' }).click();
@@ -81,12 +85,14 @@ try {
   await page.locator('#finder button[type="submit"]').click();
   await page.locator('#readout').waitFor({ state: 'visible' });
   assert.ok((await page.locator('#readout').innerText()).trim().length > 0, 'ZIP lookup should render a community profile');
+  await page.screenshot({ path: 'artifacts/community-profile-desktop.png', fullPage: true });
 
   await page.setViewportSize({ width: 390, height: 844 });
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth
   }));
+  await page.screenshot({ path: 'artifacts/community-profile-mobile.png', fullPage: false });
   assert.ok(
     dimensions.document <= dimensions.viewport + 1,
     `Mobile page overflows horizontally: ${dimensions.document}px document vs ${dimensions.viewport}px viewport`
