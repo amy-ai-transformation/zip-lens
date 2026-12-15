@@ -151,5 +151,12 @@ test('homepage branding, tagline and ZIP search labels are distinct and consiste
   assert.match(source, /zipFieldLabel:'Enter a U\.S\. ZIP code'/);
   assert.match(source, /if\(title\)title\.textContent=t\.heroTitle/);
   assert.match(source, /zipInputLabel\.textContent=t\.zipFieldLabel/);
-  assert.doesNotMatch(source, /Understanding America, one ZIP code at a time/);
+  const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
+  assert.match(source, /es:\\{/);
+  assert.match(source, /heroTitle:'Bienestar económico en su comunidad'/);
+  assert.match(source, /heroLede:'Comprenda su comunidad\\. Vea qué está cambiando\\. Encuentre un camino a seguir\\.'/);
+  assert.match(source, /zipLabel:'Encuentre su comunidad'/);
+  assert.match(source, /zipFieldLabel:'Ingrese un código postal de EE\\. UU\\.'/);
+  assert.doesNotMatch(css, /UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME/i);
+  assert.doesNotMatch(css, /\\.topnav strong::after\\s*\\{/);
 });
