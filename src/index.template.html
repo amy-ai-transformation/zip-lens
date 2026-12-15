@@ -941,8 +941,6 @@ const fx = (v, n) => v == null ? 'not read' : v.toFixed(n == null ? 1 : n);
 /* order: mh,lo,hi, dep,lo,hi, binge,lo,hi, uninsured, disability, smoking */
 const P = {
  '32304':[26.3,23.8,29.1,22.7,19.8,26.1,18.1,15.3,21.4,16.9,36.0,13.8],
- '32305':[19.5,17.6,21.7,17.5,15.1,20.2,13.1,10.9,15.4,15.3,36.5,18.3],
- '32312':[13.5,12.1,15.0,16.4,14.1,18.9,16.2,13.7,19.1,7.1,22.8,8.4],
  '10451':[18.1,16.4,19.8,16.8,14.8,18.8,13.7,11.9,15.5,18.0,39.1,15.3],
  '60624':[21.6,19.7,23.6,19.9,17.6,22.1,13.3,11.7,14.9,17.1,41.5,22.6],
  '90011':[22.0,20.3,23.8,21.6,19.6,23.7,14.9,13.2,16.6,30.1,46.0,18.5],
@@ -961,7 +959,7 @@ const P = {
 };
 /* 95% ranges for the three measures the CDC gives in every record */
 const PCI = {
- '32304':{uni:[14.9,19.1],dis:[32.2,40.1]}, '32312':{uni:[6.1,8.2],dis:[20.1,25.7],smk:[7.3,9.7]},
+ '32304':{uni:[14.9,19.1],dis:[32.2,40.1]},
  '10451':{uni:[15.9,20.0],dis:[36.2,42.0],smk:[13.7,17.0]}, '39203':{uni:[13.3,18.7],dis:[40.1,49.5],smk:[19.1,25.3]},
  '94027':{uni:[2.4,3.7],dis:[18.9,25.4],smk:[4.1,6.3]}, '38614':{uni:[11.9,16.8],dis:[40.1,49.9],smk:[18.2,24.1]},
  '93706':{uni:[21.5,26.8],dis:[44.1,52.1],smk:[17.7,22.4]}, '30032':{uni:[12.7,16.3],dis:[26.1,32.1],smk:[13.0,16.8]}
@@ -985,12 +983,13 @@ const COLORBIN = p => p < 10 ? 1 : p < 20 ? 2 : p < 30 ? 3 : p < 40 ? 4 : 5;
 const BINLAB = ['', 'under 10%', '10% to 19%', '20% to 29%', '30% to 39%', '40% or more'];
 
 let sel = '32304', role = 'self', lens = 'live', lang = 'en';
+const BLOCKED_ZIPS = new Set(['32305', '32312']);
 let sortKey = 'pov', sortDir = -1, ymeas = 'mh', tview = 'chart';
 let hsel = 'h6', era = 'all', lensSel = 'mental', dfilter = 'all', dq = '';
 
 /* ---------- counties: for pointing to county-level public data ---------- */
 const COUNTY = {
- '32304':'Leon County, FL','32305':'Leon County, FL','32312':'Leon County, FL','48205':'Wayne County, MI','41701':'Perry County, KY','87420':'San Juan County, NM','78520':'Cameron County, TX',
+ '32304':'Leon County, FL','48205':'Wayne County, MI','41701':'Perry County, KY','87420':'San Juan County, NM','78520':'Cameron County, TX',
  '10451':'Bronx County (the Bronx), NY','60624':'Cook County, IL','90011':'Los Angeles County, CA','39203':'Hinds County, MS','94027':'San Mateo County, CA','57770':'Oglala Lakota County, SD',
  '36701':'Dallas County, AL','38614':'Coahoma County, MS','93706':'Fresno County, CA','63106':'St. Louis (independent city), MO','19134':'Philadelphia County, PA','85040':'Maricopa County, AZ','30032':'DeKalb County, GA'
 };
@@ -1247,7 +1246,7 @@ const ROLES = [
     'PLACES figures are model-based and crude, not age-adjusted. Do not treat them as survey counts.',
     'Read the method notes and send corrections.']},
   {id:'press', label:'Journalist', lens:'work', tips:[
-    'Read the “read with care” notes before quoting a ZIP. 32304’s rate may be inflated by students; other Tallahassee ZIPs can be looked up separately.',
+    'Read the “read with care” notes before quoting a ZIP. 32304’s rate may be inflated by students; do not treat it as a citywide figure.',
     'Quote ranges, and say ZIP Code Tabulation Area, not ZIP code.',
     'Every panel links to its source. Check against data.census.gov first.']}
 ];
@@ -1927,7 +1926,7 @@ function renderForYou() {
 function baseMap() {
   return '<path d="' + MAP.nation + '" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><path d="' + MAP.inner + '" fill="none" stroke="var(--line)" stroke-width="0.8"/>';
 }
-const OFFS = {'32304':[-12, 7], '32305':[12, 9], '32312':[0, -11]};
+const OFFS = {'32304':[-12, 7]};
 /* A ZIP outside the sample is drawn as a ring at its spot, when the map can show it (Puerto Rico is off this map). */
 function extraDot() {
   const d = BYZ[sel], p = MAP.pts[sel];
@@ -3065,6 +3064,7 @@ function addExtra(z, f, row) {
 function lookup(v, fromHashLink) {
   const m = document.getElementById('msg');
   if (!/^\d{5}$/.test(v)) { m.textContent = 'Enter five digits.'; return; }
+  if (BLOCKED_ZIPS.has(v)) { m.textContent = 'This ZIP code is not included in Zip Lens.'; return; }
   if (BYZ[v]) { addMine(v); pick(v, fromHashLink); return; }
   m.textContent = 'Looking up ' + v + '...';
   loadZfile(v.slice(0, 3)).then(file => {
