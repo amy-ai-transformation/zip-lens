@@ -142,3 +142,14 @@ test('community visitors can reach the FAQ, accessibility guidance, feedback and
   assert.match(page, /href="#faq"/);
   assert.match(page, /href="#accessibility"/);
 });
+
+test('homepage branding, tagline and ZIP search labels are distinct and consistent', () => {
+  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  assert.match(source, /heroTitle:'Economic well-being in your community'/);
+  assert.match(source, /heroLede:'Understand your community\. See what’s changing\. Find a way forward\.'/);
+  assert.match(source, /zipLabel:'Find your community'/);
+  assert.match(source, /zipFieldLabel:'Enter a U\.S\. ZIP code'/);
+  assert.match(source, /if\(title\)title\.textContent=t\.heroTitle/);
+  assert.match(source, /zipInputLabel\.textContent=t\.zipFieldLabel/);
+  assert.doesNotMatch(source, /Understanding America, one ZIP code at a time/);
+});
