@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { moeProportion, moeSum, parseRows, compare, applyChanges, apiUrl, applyTrend, trendPeriod, fileYear, latestYear } from '../scripts/refresh-census.mjs';
-import { buildPage, safeJson, acsYear, fillYears, censusRefreshed } from '../scripts/build-site.mjs';
+import { buildPage, safeJson, acsYear, fillYears, censusRefreshed, dataRefreshed } from '../scripts/build-site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'data', 'zips.json'), 'utf8'));
@@ -156,16 +156,25 @@ test('year: the page text follows the data year', () => {
   assert.throws(() => fillYears(tpl, {}), /vintage/);
 });
 
-test('date: the page says when the Census figures were last pulled, and no longer credits Census Reporter', () => {
+test('date: the page clearly distinguishes the full data refresh date from source release years', () => {
+  assert.equal(dataRefreshed({ refreshed: '2026-12-10' }), 'December 10, 2026');
+  assert.equal(dataRefreshed({ refreshed: '2027-01-02' }), 'January 2, 2027');
+  assert.equal(dataRefreshed({ refreshed: 'not-a-date' }), null);
+  assert.equal(fillYears('Data last refreshed __DATA_REFRESHED__', {}, { refreshed: '2026-12-10' }), 'Data last refreshed December 10, 2026');
+  assert.throws(() => fillYears('Data last refreshed __DATA_REFRESHED__', {}, {}), /refreshed/);
   assert.equal(censusRefreshed({ source: 'Values from the Census Bureau API (ACS 2024 5-year), refreshed 2026-12-10.' }), '2026-12-10');
   assert.equal(censusRefreshed({}), null);
   assert.equal(fillYears('updated __CENSUS_REFRESHED__', { source: 'refreshed 2027-01-01.' }), 'updated 2027-01-01');
   assert.throws(() => fillYears('updated __CENSUS_REFRESHED__', {}), /refreshed/);
   const tpl = readFileSync(join(root, 'src', 'index.template.html'), 'utf8');
   assert.ok(tpl.includes('__CENSUS_REFRESHED__'));
+  assert.ok(tpl.includes('__DATA_REFRESHED__'));
+  assert.match(tpl, /CDC PLACES · 2025 data release/);
+  assert.match(tpl, /release year identifies when a source dataset was published/);
   assert.doesNotMatch(tpl, /read from Census Reporter|via Census Reporter|as shown on <a[^>]*>Census Reporter|5-yr, Census Reporter/);
   const built = buildPage(tpl, { ...data, source: 'Values from the Census Bureau API (ACS 2024 5-year), refreshed 2027-02-01.' }, {}, {});
   assert.ok(!built.includes('__CENSUS_REFRESHED__') && built.includes('2027-02-01'));
+  assert.ok(!built.includes('__DATA_REFRESHED__') && built.includes('December 10, 2026'));
 });
 
 test('year: the template has no hard-coded Census survey year', () => {
