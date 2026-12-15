@@ -47,7 +47,7 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 - [x] HTTPS enabled — the GitHub Pages live address uses HTTPS.
 - [ ] Mobile performance checked — collect real performance measurements; do not infer speed from a successful build.
 - [~] SEO metadata and page descriptions — title, description, canonical URL, indexing and social metadata were added on the redesign branch; verify the generated page and published result.
-- [ ] Security and dependency review — two high-severity advisories were reported for the current dependency tree. PR #28 proposes `image-size-next@1.2.2`, a community fork based on upstream `image-size@1.2.1`; its provenance and compatibility require independent review. Newer upstream advisories published on December 14, 2026 affect `image-size` before 2.1.0, so the proposed 1.2.2 fork must also be checked against those issues before it can be considered a complete fix.
+- [x] Dependency security audit — the redesign pins the transitive `image-size` dependency to upstream `2.1.0`, avoiding PR #28's community fork. Latest `npm audit` reports 0 info, 0 low, 0 moderate, 0 high and 0 critical advisories; CI fails on high-severity findings. A separate repository/history secret review remains outstanding.
 - [x] Automated tests and GitHub Actions — latest validation passed 87 tests, completed the production build, verified the dependency override, and passed Chromium interaction and axe scans.
 - [ ] No exposed credentials or sensitive information — complete repository, history, workflow and generated-output secret review.
 
@@ -72,9 +72,11 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 ## Review record
 
 - Latest reviewed redesign branch: `redesign/two-experience-review`.
-- Latest metadata commit reviewed before this checklist file: `484dcc976cd942f87fca011076e6a315d9451281`.
-- CI at that commit: 83 tests passed, zero failed; production build completed.
-- Live site: unchanged during this review.
-- Next priority: assess the upstream image-size 2.1.0+ security fixes and whether the 1.x dependency can safely move to them; do not accept PR #28's 1.2.2 fork without checking the newer advisories. Then complete browser and accessibility QA.
+- Latest validated design/security commit: `7047046a969b898326a719e2623a21cd49b32187`.
+- Validation run: [GitHub Actions run 49429915128](https://github.com/amy-ai-transformation/zip-lens/actions/runs/49429915128) — 87 tests passed, zero failed; production build completed; dependency audit reported zero advisories; Chromium interaction and axe checks passed.
+- Browser evidence: Community View passed axe with light, dark and high-contrast themes at 22px text; Research & Academic View passed axe; view switching, navigation, ZIP lookup, skip link and 390px responsive width passed.
+- Security: `image-size@2.1.0` is the upstream override. PR #28's `image-size-next` fork was not adopted.
+- Live site: unchanged. No merge, main-branch change or deployment occurred.
+- Next priority: manual cross-browser, real-device, keyboard-only, screen-reader and magnification review; complete a repository/history secret scan before release.
 
 Update this file whenever a checklist item is tested. Record the date, browser/device or assistive technology, result, and any follow-up issue. Only change an item to [x] when the stated requirement has actually been verified.
