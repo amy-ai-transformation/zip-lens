@@ -7,10 +7,11 @@
     {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
     {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
     {id:'action-center',title:{en:'Find Support & Take Action',es:'Encontrar apoyo y actuar'},sections:['act','assist','officials']},
+    {id:'visitor-help',title:{en:'Help & About',es:'Ayuda e información'},sections:['faq','accessibility','feedback','about']},
     {id:'research-accountability',title:{en:'Research & Policy',es:'Investigación y políticas'},sections:['lenses','hope','works','history','accountability','money','policy']},
-    {id:'data-sources',title:{en:'Data & Methods',es:'Datos y métodos'},sections:['data','layers','feedback','method','about','glossary']}
+    {id:'data-sources',title:{en:'Data & Methods',es:'Datos y métodos'},sections:['data','layers','method','glossary']}
   ];
-  const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
+  const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
   function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
   function isResearchOnly(id){return researchOnlySections.includes(id);}
   function destinationIsVisible(item){return item.sections.some(id=>!isResearchOnly(id)||currentView()==='research');}
