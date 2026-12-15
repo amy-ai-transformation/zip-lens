@@ -1476,3 +1476,80 @@ html[data-zl-view="research"] .panel {
 /* Keep both audience choices readable in light and dark display modes. */
 .zl-view-description { color:#D6E4DE; }
 .zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
+
+
+/* Focused visual balance: navy frames the experience; warm paper carries the reading.
+   Community and Research keep one shared identity without a full-page dark hero. */
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero,
+:root[data-theme="light"] .hero {
+  background:#F3EFE5 !important;
+  color:#172D40 !important;
+  border-bottom:0;
+  padding-bottom:clamp(24px,3.5vw,38px);
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav,
+:root[data-theme="light"] .topnav {
+  margin:0 0 24px;
+  padding:14px clamp(16px,3vw,28px) 12px;
+  background:#172D40;
+  border-bottom:0;
+  border-radius:0 0 8px 8px;
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav strong,
+:root[data-theme="light"] .topnav strong { color:#FFFFFF; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav strong::after,
+:root[data-theme="light"] .topnav strong::after { color:#D6E4DE; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav nav.zl-nav,
+:root[data-theme="light"] .topnav nav.zl-nav {
+  border-top:1px solid rgba(243,239,229,.22);
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav nav.zl-nav a,
+:root[data-theme="light"] .topnav nav.zl-nav a { color:#F3EFE5; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav nav.zl-nav a:hover,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav nav.zl-nav a[aria-current="location"],
+:root[data-theme="light"] .topnav nav.zl-nav a:hover,
+:root[data-theme="light"] .topnav nav.zl-nav a[aria-current="location"] {
+  color:#FFFFFF;
+  background:rgba(255,255,255,.10);
+  border-color:rgba(243,239,229,.35);
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav .navtog,
+:root[data-theme="light"] .topnav .navtog {
+  color:#FFFFFF;
+  border-color:#D6E4DE;
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero h1,
+:root[data-theme="light"] .hero h1 { color:#172D40 !important; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .eyebrow,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .zl-kicker,
+:root[data-theme="light"] .hero .eyebrow,
+:root[data-theme="light"] .hero .zl-kicker { color:#8A5A19 !important; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .lede,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .small,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .muted,
+:root[data-theme="light"] .hero .lede,
+:root[data-theme="light"] .hero .small,
+:root[data-theme="light"] .hero .muted { color:#354B56 !important; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-switcher,
+:root[data-theme="light"] .zl-view-switcher {
+  border-bottom:1px solid #D7D0C3;
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-prompt,
+:root[data-theme="light"] .zl-view-prompt { color:#765018; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-switcher button,
+:root[data-theme="light"] .zl-view-switcher button {
+  background:#FFFFFF;
+  color:#172D40;
+  border:1px solid #9AA9A4;
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-switcher button[aria-pressed="true"],
+:root[data-theme="light"] .zl-view-switcher button[aria-pressed="true"] {
+  background:#47766F;
+  color:#FFFFFF;
+  border:2px solid #315D57;
+  box-shadow:inset 0 -3px 0 #D59A48;
+}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-description,
+:root[data-theme="light"] .zl-view-description { color:#435565; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-view-switcher button[aria-pressed="true"] .zl-view-description,
+:root[data-theme="light"] .zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
