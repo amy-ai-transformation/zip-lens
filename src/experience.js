@@ -37,7 +37,14 @@
     if(academic){academic.setAttribute('aria-pressed',String(research));academic.textContent=isSpanish()?'Vista de investigación y académica':'Research & Academic View';}
   }
   function setView(view){
-    document.documentElement.dataset.zlView=view==='research'?'research':'community';
+    const nextView=view==='research'?'research':'community';
+    const currentHash=decodeURIComponent((window.location.hash||'').slice(1));
+    const hashDestination=destinations.find(item=>item.id===currentHash);
+    const destinationWillBeHidden=hashDestination&&!hashDestination.sections.some(id=>!isResearchOnly(id));
+    if(nextView==='community'&&(isResearchOnly(currentHash)||destinationWillBeHidden)){
+      window.history.replaceState(null,'','#community-overview');
+    }
+    document.documentElement.dataset.zlView=nextView;
     applyView();
     renderNavigation();
     updateActiveDestination();
