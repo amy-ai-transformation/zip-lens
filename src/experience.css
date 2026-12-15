@@ -1472,3 +1472,7 @@ html[data-zl-view="research"] .panel {
   #readout .zl-profile-core { grid-template-columns:minmax(0,1fr); }
   #readout .zl-profile-core .stat { min-height:108px; }
 }
+
+/* Keep both audience choices readable in light and dark display modes. */
+.zl-view-description { color:var(--muted); }
+.zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
