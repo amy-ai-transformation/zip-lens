@@ -1698,7 +1698,6 @@ function localStats(d) {
 function differs(a, b) { return Math.abs(a.pov - b.pov) > Math.sqrt(a.povM * a.povM + b.povM * b.povM); }
 function stat(k, v, m) { return '<div class="stat"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="m">' + (m || '&nbsp;') + '</span><span class="s">' + ACS + ', Census Bureau</span></div>'; }
 /* ACS estimate reliability disclosure. CV = MOE / (1.645 × |estimate|). */
-/* ACS estimate reliability disclosure. CV = MOE / (1.645 × |estimate|). */
 function estimateReliability(d) {
   const es = (document.documentElement.lang || 'en').toLowerCase().startsWith('es');
   const measures = [
@@ -1804,7 +1803,6 @@ function renderReadout() {
       stat('Bachelor’s degree or higher', pct(d.ba), d.baM ? '&plusmn; ' + d.baM.toFixed(1) + ' points &middot; adults 25+' : 'adults 25+') +
       stat('Median age', d.age == null ? 'not read' : d.age.toFixed(1), d.ageM ? '&plusmn; ' + d.ageM.toFixed(1) + ' years' : '') +
     '</div>' + localStats(d) +
-    estimateReliability(d) +
     estimateReliability(d) +
     '<ul class="facts">' + facts.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
     (note ? '<div class="note"><b>Read with care.</b> ' + note + '</div>' : '') +
