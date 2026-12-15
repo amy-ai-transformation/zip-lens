@@ -1805,6 +1805,7 @@ function renderReadout() {
       stat('Median age', d.age == null ? 'not read' : d.age.toFixed(1), d.ageM ? '&plusmn; ' + d.ageM.toFixed(1) + ' years' : '') +
     '</div>' + localStats(d) +
     estimateReliability(d) +
+    estimateReliability(d) +
     '<ul class="facts">' + facts.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
     (note ? '<div class="note"><b>Read with care.</b> ' + note + '</div>' : '') +
     (d.extra
