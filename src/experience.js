@@ -6,9 +6,9 @@
   const destinations = [
     {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
     {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
-    {id:'action-center',title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},sections:['act','assist','officials']},
-    {id:'research-accountability',title:{en:'Research & Accountability',es:'Investigación y rendición de cuentas'},sections:['lenses','hope','works','history','accountability','money','policy']},
-    {id:'data-sources',title:{en:'Data & Sources',es:'Datos y fuentes'},sections:['data','layers','feedback','method','about','glossary']}
+    {id:'action-center',title:{en:'Find Support & Take Action',es:'Encontrar apoyo y actuar'},sections:['act','assist','officials']},
+    {id:'research-accountability',title:{en:'Research & Policy',es:'Investigación y políticas'},sections:['lenses','hope','works','history','accountability','money','policy']},
+    {id:'data-sources',title:{en:'Data & Methods',es:'Datos y métodos'},sections:['data','layers','feedback','method','about','glossary']}
   ];
   const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
   function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
@@ -33,8 +33,8 @@
     const research=currentView()==='research';
     const community=document.querySelector('[data-zl-view-choice="community"]');
     const academic=document.querySelector('[data-zl-view-choice="research"]');
-    if(community){community.setAttribute('aria-pressed',String(!research));community.textContent=isSpanish()?'Vista comunitaria':'Community View';}
-    if(academic){academic.setAttribute('aria-pressed',String(research));academic.textContent=isSpanish()?'Vista de investigación y académica':'Research & Academic View';}
+    if(community){community.setAttribute('aria-pressed',String(!research));const label=community.querySelector('.zl-view-label'),description=community.querySelector('.zl-view-description');if(label)label.textContent=isSpanish()?'Vista comunitaria':'Community View';if(description)description.textContent=isSpanish()?'Para residentes, familias, estudiantes y grupos comunitarios.':'For residents, families, students and community groups.';}
+    if(academic){academic.setAttribute('aria-pressed',String(research));const label=academic.querySelector('.zl-view-label'),description=academic.querySelector('.zl-view-description');if(label)label.textContent=isSpanish()?'Vista de investigación y académica':'Research & Academic View';if(description)description.textContent=isSpanish()?'Para investigadores, educadores, analistas y equipos de políticas públicas.':'For researchers, educators, analysts and policy teams.';}
   }
   function setView(view){
     const nextView=view==='research'?'research':'community';
@@ -56,13 +56,13 @@
     selector.className='zl-view-switcher';
     selector.setAttribute('role','group');
     selector.setAttribute('aria-label',isSpanish()?'Elija una vista de Zip Lens':'Choose a Zip Lens view');
-    selector.innerHTML='<button type="button" data-zl-view-choice="community" aria-pressed="true">Community View</button><button type="button" data-zl-view-choice="research" aria-pressed="false">Research &amp; Academic View</button>';
+    selector.innerHTML='<p class="zl-view-prompt">'+(isSpanish()?'Elija cómo desea explorar los datos':'Choose how you want to explore the data')+'</p><div class="zl-view-options"><button type="button" data-zl-view-choice="community" aria-pressed="true" aria-describedby="zl-community-view-help"><span class="zl-view-label">Community View</span><span class="zl-view-description" id="zl-community-view-help">For residents, families, students and community groups.</span></button><button type="button" data-zl-view-choice="research" aria-pressed="false" aria-describedby="zl-research-view-help"><span class="zl-view-label">Research &amp; Academic View</span><span class="zl-view-description" id="zl-research-view-help">For researchers, educators, analysts and policy teams.</span></button></div><span class="zl-view-status" role="status" aria-live="polite" aria-atomic="true"></span>';
     selector.addEventListener('click',event=>{
       const button=event.target.closest('[data-zl-view-choice]');
-      if(button)setView(button.dataset.zlViewChoice);
+      if(button){setView(button.dataset.zlViewChoice);const status=selector.querySelector('.zl-view-status');if(status)status.textContent=isSpanish()?(button.dataset.zlViewChoice==='research'?'Se activó la vista de investigación y académica.':'Se activó la vista comunitaria.'):(button.dataset.zlViewChoice==='research'?'Research & Academic View is now active.':'Community View is now active.');}
     });
-    const nav=hero.querySelector('.topnav');
-    if(nav)nav.insertAdjacentElement('afterend',selector);else hero.prepend(selector);
+    const lede=hero.querySelector('.lede');
+    if(lede)lede.insertAdjacentElement('afterend',selector);else hero.appendChild(selector);
     updateViewButtons();
   }
   const main=document.querySelector('main.wrap');
@@ -88,10 +88,10 @@
   }
   const copy = {
     en:{
-      heroEyebrow:'PUBLIC DATA · COMMUNITY CONDITIONS · PRACTICAL ACTION',
-      heroLede:'Understand your community. See what is changing. Find a way forward. Start with a ZIP code, explore the story behind the numbers, and go deeper when you need the evidence.',
-      zipLabel:'Look up a 5-digit ZIP code',
-      exampleLabel:'Try an example ZIP code',
+      heroEyebrow:'PUBLIC DATA FOR COMMUNITY WELL-BEING',
+      heroLede:'Understand your community. See what is changing. Find a way forward. Explore poverty, income, housing and health data for U.S. ZIP code areas. Every figure has a source and clear limits.',
+      zipLabel:'Enter a U.S. ZIP code',
+      exampleLabel:'Or try a sample ZIP code',
       settingsLabel:'Display and accessibility settings',
       communityTitle:'Your community at a glance',
       communityIntro:'A plain-language snapshot of key measures, what they mean, and where the numbers come from.',
@@ -106,10 +106,10 @@
       dataMethodLink:'Read methodology and limitations'
     },
     es:{
-      heroEyebrow:'DATOS PÚBLICOS · CONDICIONES COMUNITARIAS · ACCIÓN PRÁCTICA',
-      heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir. Comience con un código postal y profundice cuando necesite la evidencia.',
-      zipLabel:'Busque un código postal de 5 dígitos',
-      exampleLabel:'Pruebe un código postal de ejemplo',
+      heroEyebrow:'DATOS PÚBLICOS PARA EL BIENESTAR COMUNITARIO',
+      heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir. Explore datos sobre pobreza, ingresos, vivienda y salud en áreas de códigos postales de EE. UU. Cada cifra incluye su fuente y sus límites.',
+      zipLabel:'Ingrese un código postal de EE. UU.',
+      exampleLabel:'O pruebe un código postal de ejemplo',
       settingsLabel:'Ajustes de pantalla y accesibilidad',
       communityTitle:'Su comunidad de un vistazo',
       communityIntro:'Un resumen claro de las medidas principales, su significado y el origen de las cifras.',
@@ -130,8 +130,8 @@
     if(!finder)return;
     const search=document.createElement('div');search.id='zl-home-search';
     search.innerHTML='<div class="zl-search-heading"><p class="zl-kicker" id="zl-zip-label"></p></div><div id="zl-finder-slot"></div><details class="zl-examples"><summary id="zl-example-label"></summary><div id="zl-example-slot"></div></details>';
-    const lede=hero.querySelector('.lede');
-    if(lede)lede.insertAdjacentElement('afterend',search);else hero.appendChild(search);
+    const anchor=hero.querySelector('.zl-view-switcher')||hero.querySelector('.lede');
+    if(anchor)anchor.insertAdjacentElement('afterend',search);else hero.appendChild(search);
     search.querySelector('#zl-finder-slot').appendChild(finder);
     const message=document.getElementById('msg');
     if(message){message.setAttribute('role','status');message.setAttribute('aria-live','polite');message.setAttribute('aria-atomic','true');finder.insertAdjacentElement('afterend',message);}
