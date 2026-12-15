@@ -39,13 +39,13 @@ async function auditAccessibility(page, viewName) {
 }
 
 const server = spawn('python3', ['-m', 'http.server', '4173', '--directory', 'dist'], { stdio: 'ignore' });
-await waitForServer();
-const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-const pageErrors = [];
-page.on('pageerror', error => pageErrors.push(error.message));
-
+let browser;
 try {
+  await waitForServer();
+  browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   assert.match(await page.title(), /Zip Lens/);
   await page.getByRole('button', { name: 'Community View' }).waitFor({ state: 'visible' });
@@ -95,6 +95,6 @@ try {
   assert.deepEqual(pageErrors, [], `Browser JavaScript errors: ${pageErrors.join('; ')}`);
   console.log('Browser QA passed: view switching, navigation, sample ZIP lookup, mobile width and critical accessibility checks.');
 } finally {
-  await browser.close();
+  if (browser) await browser.close();
   server.kill('SIGTERM');
 }
