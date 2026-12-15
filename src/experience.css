@@ -712,7 +712,7 @@ input[type=text],input[type=number],input[type=search],select,textarea {
   letter-spacing:-.045em;
 }
 .topnav strong::after {
-  content:"PUBLIC DATA · PRACTICAL INSIGHT";
+  content:"ECONOMIC WELL-BEING & ANTI-POVERTY ACTION";
   color:#D3E2DC;
   font:700 .58rem/1.35 var(--font-body);
   letter-spacing:.13em;
