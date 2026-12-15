@@ -104,3 +104,28 @@ test('the page includes standard search-engine and social-sharing metadata', () 
   assert.match(page, /<meta property="og:description"/);
   assert.match(page, /<meta name="twitter:card" content="summary">/);
 });
+
+
+test('the refreshed audience selector explains who each view is for and keeps the ZIP search immediately after it', () => {
+  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
+  assert.match(source, /Choose how you want to explore the data/);
+  assert.match(source, /For residents, families, students and community groups/);
+  assert.match(source, /For researchers, educators, analysts and policy teams/);
+  assert.match(source, /Research & Policy/);
+  assert.match(source, /Data & Methods/);
+  assert.match(source, /anchor=hero\.querySelector\('\.zl-view-switcher'\)/);
+  assert.match(css, /\.zl-view-options\s*\{/);
+  assert.match(css, /--violet:#08766D/);
+  assert.match(css, /\.hero\s*\{/);
+});
+
+test('the fixed upstream image-size override is locked and enforced by CI', () => {
+  const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
+  const workflow = readFileSync(new URL('../.github/workflows/validate.yml', import.meta.url), 'utf8');
+  assert.equal(packageJson.overrides['image-size'], '2.1.0');
+  assert.equal(lock.packages['node_modules/image-size'].version, '2.1.0');
+  assert.match(workflow, /npm audit --audit-level=high/);
+  assert.match(workflow, /npm ls image-size/);
+});
