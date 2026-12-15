@@ -1,14 +1,11 @@
-/* Zip Lens: five clear destinations through one shared public-data research publication.
-   This layer organizes navigation and presentation. It does not alter ZIP values,
-   calculations, data files, exports, or source attribution. */
+/* Zip Lens: two audience experiences using the same source-backed ZIP data.
+   Everyday users get a clear start; research users retain the complete evidence trail.
+   This layer changes organization and explanation only, not data or calculations. */
 (() => {
   'use strict';
   const destinations = [
-    {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
-    {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
-    {id:'action-center',title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},sections:['act','assist','officials']},
-    {id:'research-accountability',title:{en:'Research & Accountability',es:'Investigación y rendición de cuentas'},sections:['lenses','hope','works','history','accountability','money','policy']},
-    {id:'data-sources',title:{en:'Data & Sources',es:'Datos y fuentes'},sections:['data','layers','feedback','method','about','glossary']}
+    {id:'everyday-view',title:{en:'Everyday users',es:'Uso cotidiano'},sections:['lookup','placestory','act','assist','officials']},
+    {id:'research-view',title:{en:'Research & Academia',es:'Investigación y academia'},sections:['compare','dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary']}
   ];
   const main=document.querySelector('main.wrap');
   const nav=document.getElementById('secnav');
@@ -33,40 +30,40 @@
   }
   const copy = {
     en:{
-      heroEyebrow:'PUBLIC DATA · COMMUNITY CONDITIONS · PRACTICAL ACTION',
-      heroLede:'Explore economic conditions in any U.S. ZIP code. Understand the numbers, compare change over time and find evidence and resources.',
-      zipLabel:'Start with a 5-digit ZIP code',
-      exampleLabel:'Or explore an example community',
+      heroEyebrow:'PUBLIC DATA · COMMUNITY CONDITIONS · OPEN METHODS',
+      heroLede:'Explore what public data can tell you about a place. Start with a ZIP code, get a clear community snapshot, and go deeper when you need to.',
+      zipLabel:'Look up a 5-digit ZIP code',
+      exampleLabel:'Try an example ZIP code',
       settingsLabel:'Display and accessibility settings',
-      communityTitle:'Community Profile',
-      communityIntro:'A clear starting point: key economic measures, local context and the sources behind the numbers.',
-      compareTitle:'Compare & Measure Change',
-      compareIntro:'Compare communities and explore change across non-overlapping five-year periods.',
-      actionsTitle:'Economic & Anti-Poverty Actions',
-      researchTitle:'Research & Accountability',
-      researchIntro:'Explore topics, evaluated solutions, program funding, audits and accountability. Follow the evidence to its source.',
-      whatWorksTitle:'What Works',
-      dataTitle:'Data & Sources',
-      trendsLink:'Explore five-year change',
-      dataMethodLink:'Read sources, methods and limitations'
+      communityTitle:'Your community at a glance',
+      communityIntro:'A plain-language snapshot of key measures, what they mean, and where the numbers come from.',
+      compareTitle:'Compare communities',
+      compareIntro:'Explore differences and change with clear explanations of what the data can and cannot show.',
+      actionsTitle:'Explore practical actions',
+      researchTitle:'Research & evidence',
+      researchIntro:'Detailed measures, source definitions, uncertainty, methods and limitations for research, teaching and policy analysis.',
+      whatWorksTitle:'Evidence and programs',
+      dataTitle:'Data, methods & sources',
+      trendsLink:'Explore change over time',
+      dataMethodLink:'Read methodology and limitations'
     },
     es:{
-      heroEyebrow:'DATOS PÚBLICOS · CONDICIONES COMUNITARIAS · ACCIÓN PRÁCTICA',
-      heroLede:'Explore las condiciones económicas en cualquier código postal de EE. UU. Comprenda las cifras, compare los cambios y encuentre evidencia y recursos.',
-      zipLabel:'Comience con un código postal de 5 dígitos',
-      exampleLabel:'O explore una comunidad de ejemplo',
+      heroEyebrow:'DATOS PÚBLICOS · CONDICIONES COMUNITARIAS · MÉTODOS ABIERTOS',
+      heroLede:'Explore lo que los datos públicos pueden mostrar sobre un lugar. Comience con un código postal, consulte un resumen claro y profundice cuando lo necesite.',
+      zipLabel:'Busque un código postal de 5 dígitos',
+      exampleLabel:'Pruebe un código postal de ejemplo',
       settingsLabel:'Ajustes de pantalla y accesibilidad',
-      communityTitle:'Perfil de la comunidad',
-      communityIntro:'Un punto de partida claro: medidas económicas clave, contexto local y fuentes de las cifras.',
-      compareTitle:'Comparar y medir cambios',
-      compareIntro:'Compare comunidades y explore cambios entre períodos de cinco años que no se superponen.',
-      actionsTitle:'Acciones económicas y contra la pobreza',
-      researchTitle:'Investigación y rendición de cuentas',
-      researchIntro:'Explore temas, soluciones evaluadas, financiación de programas, auditorías y rendición de cuentas. Siga la evidencia hasta su fuente.',
-      whatWorksTitle:'Qué funciona',
-      dataTitle:'Datos y fuentes',
-      trendsLink:'Explorar cambios de cinco años',
-      dataMethodLink:'Leer fuentes, métodos y limitaciones'
+      communityTitle:'Su comunidad de un vistazo',
+      communityIntro:'Un resumen claro de las medidas principales, su significado y el origen de las cifras.',
+      compareTitle:'Comparar comunidades',
+      compareIntro:'Explore diferencias y cambios con explicaciones claras de lo que los datos pueden y no pueden mostrar.',
+      actionsTitle:'Explore acciones prácticas',
+      researchTitle:'Investigación y evidencia',
+      researchIntro:'Medidas detalladas, definiciones de fuentes, incertidumbre, métodos y limitaciones para investigación, enseñanza y análisis de políticas.',
+      whatWorksTitle:'Evidencia y programas',
+      dataTitle:'Datos, métodos y fuentes',
+      trendsLink:'Explorar cambios a través del tiempo',
+      dataMethodLink:'Leer metodología y limitaciones'
     }
   };
   function createHomeSearch(){
@@ -206,12 +203,39 @@
       method.append(' ');method.appendChild(link);
     } else if(document.getElementById('zl-method-link')) document.getElementById('zl-method-link').textContent=t.dataMethodLink;
   }
+  function organizeSecondarySections(){
+    destinations.forEach(item=>{
+      item.sections.slice(1).forEach(id=>{
+        const section=document.getElementById(id);
+        if(!section||section.dataset.zlAccordion==='true')return;
+        const heading=section.querySelector('.head h2');
+        if(!heading)return;
+        const details=document.createElement('details');
+        details.className='zl-section-accordion';
+        details.id='zl-accordion-'+id;
+        const summary=document.createElement('summary');
+        summary.appendChild(heading);
+        details.appendChild(summary);
+        section.parentNode.insertBefore(details,section);
+        details.appendChild(section);
+        section.dataset.zlAccordion='true';
+      });
+    });
+  }
+  function openHashDetails(){
+    const id=decodeURIComponent((window.location.hash||'').slice(1));
+    if(!id)return;
+    const target=document.getElementById(id);
+    const details=target?.closest('details.zl-section-accordion');
+    if(details)details.open=true;
+  }
   function initialize(){
     createHomeSearch();
     createSettingsDisclosure();
     organizeCommunityDetails();
     organizeReadout();
     organizeDestinations();
+    organizeSecondarySections();
     renderHome();
     renderNavigation();
   }
@@ -224,7 +248,7 @@
       else link.removeAttribute('aria-current');
     });
   }
-  window.addEventListener('hashchange',()=>{renderNavigation();updateActiveDestination();});
+  window.addEventListener('hashchange',()=>{openHashDetails();renderNavigation();updateActiveDestination();});
   initialize();
   const originalPick=window.pick;
   if(typeof originalPick==='function'&&!window.__zlPickWrapped){
@@ -254,5 +278,6 @@
   }
   const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();updateActiveDestination();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  openHashDetails();
   updateActiveDestination();
 })();
