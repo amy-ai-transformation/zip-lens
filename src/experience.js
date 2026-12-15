@@ -48,7 +48,7 @@
     selector.id='zl-view-switcher';
     selector.className='zl-view-switcher';
     selector.setAttribute('role','group');
-    selector.setAttribute('aria-label','Choose a Zip Lens view');
+    selector.setAttribute('aria-label',isSpanish()?'Elija una vista de Zip Lens':'Choose a Zip Lens view');
     selector.innerHTML='<button type="button" data-zl-view-choice="community" aria-pressed="true">Community View</button><button type="button" data-zl-view-choice="research" aria-pressed="false">Research &amp; Academic View</button>';
     selector.addEventListener('click',event=>{
       const button=event.target.closest('[data-zl-view-choice]');
@@ -277,7 +277,8 @@
   function openHashDetails(){
     const id=decodeURIComponent((window.location.hash||'').slice(1));
     if(!id)return;
-    if(isResearchOnly(id)&&currentView()==='community')setView('research');
+    const deepLinkDestination=destinations.find(item=>item.id===id);
+    if((isResearchOnly(id)||(deepLinkDestination&&!destinationIsVisible(deepLinkDestination)))&&currentView()==='community')setView('research');
     const target=document.getElementById(id);
     const details=target?.closest('details.zl-section-accordion');
     if(details)details.open=true;
@@ -297,7 +298,7 @@
   function updateActiveDestination(){
     const hash=window.location.hash;
     const target=hash?document.getElementById(hash.slice(1)):null;
-    const active=/^#zip-\d{5}$/.test(hash)?'everyday-view':target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.includes(hash.slice(1)))?.id:null);
+    const active=/^#zip-\d{5}$/.test(hash)?'community-overview':target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.includes(hash.slice(1)))?.id:null);
     nav.querySelectorAll('a[data-zl-destination]').forEach(link=>{
       if(link.dataset.zlDestination===active)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
