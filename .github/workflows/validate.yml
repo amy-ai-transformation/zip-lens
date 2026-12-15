@@ -37,6 +37,10 @@ jobs:
             }));
           }
           NODE
+      - name: Enforce dependency security gate
+        run: npm audit --audit-level=high
+      - name: Verify resolved image-size version
+        run: npm ls image-size
       - name: Run tests
         run: npm test
       - name: Build the GitHub Pages site
