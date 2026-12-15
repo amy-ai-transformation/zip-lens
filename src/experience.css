@@ -1086,12 +1086,7 @@ body { font-family:var(--font-body); background:var(--bg); color:var(--ink); }
 h1,h2,h3,.stat .v,.hbtn b { font-family:var(--font-display); }
 .hero { background:#172D40 !important; }
 .topnav strong { font-family:var(--font-display); }
-.topnav strong::after {
-  content:"UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME.";
-  color:#F3EFE5;
-  font:700 .58rem/1.4 var(--font-body);
-  letter-spacing:.1em;
-}
+
 .hero .eyebrow,.hero .zl-kicker { color:#D59A48 !important; }
 .hero .lede { color:#F3EFE5 !important; }
 #zl-home-search { border-left-color:#D59A48; }
@@ -1497,8 +1492,6 @@ html[data-zl-view="research"] .panel {
 }
 :root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav strong,
 :root[data-theme="light"] .topnav strong { color:#FFFFFF; }
-:root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav strong::after,
-:root[data-theme="light"] .topnav strong::after { color:#D6E4DE; }
 :root:not([data-theme="dark"]):not([data-theme="contrast"]) .topnav nav.zl-nav,
 :root[data-theme="light"] .topnav nav.zl-nav {
   border-top:1px solid rgba(243,239,229,.22);
