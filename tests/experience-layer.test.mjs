@@ -112,8 +112,8 @@ test('the refreshed audience selector explains who each view is for and keeps th
   assert.match(source, /Choose how you want to explore the data/);
   assert.match(source, /For residents, families, students and community groups/);
   assert.match(source, /For researchers, educators, analysts and policy teams/);
-  assert.match(source, /Research &amp; evidence/i);
-  assert.match(source, /Data, methods &amp; sources/i);
+  assert.match(source, /title:\{en:'Research & Evidence',es:'Investigación y evidencia'\}/);
+  assert.match(source, /title:\{en:'Data & Methodology',es:'Datos y metodología'\}/);
   assert.match(source, /anchor=hero\.querySelector\('\.zl-view-switcher'\)/);
   assert.match(css, /\.zl-view-options\s*\{/);
   assert.match(css, /--violet:\s*#456F68/i);
