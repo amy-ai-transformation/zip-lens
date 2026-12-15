@@ -37,7 +37,7 @@ export function censusRefreshed(zipsFile) {
 // Formats the all-ZIP data refresh date from data/zcta/meta.json.
 export function dataRefreshed(meta) {
   const value = meta && meta.refreshed;
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value || '')) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
   const date = new Date(value + 'T00:00:00Z');
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date);
