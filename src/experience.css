@@ -1016,3 +1016,8 @@ td,th { border-color:var(--line); }
 #accessibility .panel h3 { margin-top:0; }
 #accessibility .panel li { margin-bottom:9px; }
 .sitefoot a { font-weight:750; }
+
+
+/* Keep the ZIP prompt legible on its white search surface, not the dark hero palette. */
+#zl-home-search .zl-search-heading .zl-kicker { color:#142C3B !important; }
+.hero .small a,.hero .muted a { color:#F5FAF7 !important; text-decoration:underline; text-underline-offset:3px; }
