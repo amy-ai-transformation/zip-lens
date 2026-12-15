@@ -56,6 +56,18 @@ try {
   assert.equal(await page.getByRole('link', { name: 'Data & Methods' }).count(), 0);
   await page.screenshot({ path: 'artifacts/community-view-top.png' });
 
+  await page.setViewportSize({ width: 390, height: 844 });
+  const communityMobileDimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  await page.screenshot({ path: 'artifacts/community-view-mobile.png', fullPage: false });
+  assert.ok(
+    communityMobileDimensions.document <= communityMobileDimensions.viewport + 1,
+    `Mobile Community View overflows horizontally: ${communityMobileDimensions.document}px document vs ${communityMobileDimensions.viewport}px viewport`
+  );
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
   await page.locator('#zl-settings-summary').click();
   await page.locator('#size').selectOption('22');
   assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--fs')), '22px');
@@ -66,7 +78,10 @@ try {
   }
 
   await page.locator('#theme').selectOption('light');
+  await page.locator('#zl-settings-summary').click();
   await page.getByRole('button', { name: 'Research & Academic View' }).click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: 'artifacts/research-academic-view-top.png', fullPage: false });
   assert.equal(await page.locator('[data-zl-view-choice="research"]').getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), false);
   assert.equal(await page.getByRole('link', { name: 'Research & Policy' }).isVisible(), true);
