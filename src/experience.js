@@ -89,8 +89,8 @@
   }
   const copy = {
     en:{
-      heroEyebrow:'PUBLIC DATA FOR COMMUNITY WELL-BEING',
-      heroLede:'Understand your community. See what is changing. Find a way forward. Explore poverty, income, housing and health data for U.S. ZIP code areas. Every figure has a source and clear limits.',
+      heroEyebrow:'THE COMMUNITY ATLAS',
+      heroLede:'Understanding America, one ZIP code at a time. Explore the economic and social conditions shaping communities across the United States, with public data, clear explanations and visible sources.',
       zipLabel:'Enter a U.S. ZIP code',
       exampleLabel:'Or try a sample ZIP code',
       settingsLabel:'Display and accessibility settings',
@@ -107,7 +107,7 @@
       dataMethodLink:'Read methodology and limitations'
     },
     es:{
-      heroEyebrow:'DATOS PÚBLICOS PARA EL BIENESTAR COMUNITARIO',
+      heroEyebrow:'EL ATLAS COMUNITARIO',
       heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir. Explore datos sobre pobreza, ingresos, vivienda y salud en áreas de códigos postales de EE. UU. Cada cifra incluye su fuente y sus límites.',
       zipLabel:'Ingrese un código postal de EE. UU.',
       exampleLabel:'O pruebe un código postal de ejemplo',
