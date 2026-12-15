@@ -1,20 +1,20 @@
 # Zip Lens
 
 **Economic Well-Being & Anti-Poverty Action**  
-*Helping communities understand economic conditions, measure disparities, explore solutions, and find opportunities for change.*
+*Understand your community. See what’s changing. Find a way forward.*
 
 [View the live site](https://amy-ai-transformation.github.io/zip-lens/)
 
-Zip Lens is a public-data tool for understanding economic well-being and anti-poverty action. It brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Every figure shows its source, its date and its margin of error, so readers can check it for themselves.
+Zip Lens is a public-data tool for understanding economic well-being and anti-poverty action. It brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Each figure identifies its source and release or survey year. Census survey estimates include their margins of error; other measures show the uncertainty information supplied by their publisher.
 
 ## Two ways to use Zip Lens
 
 Zip Lens offers two viewing experiences over the same public data and ZIP-code lookup:
 
-- **Understanding Your Community** (At a Glance) is the resident-friendly route: a community snapshot, plain-language topic explanations, assistance links, elected-official contacts, and practical next steps.
-- **Economic Conditions & Trends** (Data Explorer) is the deeper research route: comparisons, interactive dashboards, trends, maps, public datasets, program evidence, history, accountability, and policy tools.
+- **Community View** is the welcoming starting point for residents, families, students and community groups: a plain-language community snapshot, comparisons, support resources and practical next steps.
+- **Research & Academic View** is for researchers, educators, analysts and policy teams: detailed measures, dashboards, trends, source definitions, uncertainty, methodology, accountability, policy tools and exports.
 
-The ZIP lookup, display settings, glossary, feedback, sources and privacy information remain available across both experiences. Switching views does not remove or duplicate the underlying data; it changes which sections and navigation paths are emphasized. The selected view can be shared in the page URL. The original source template and all existing datasets remain the content authority.
+Both experiences use the same ZIP lookup, source data, definitions, calculations and uncertainty treatment. Switching views changes the organization and depth of presentation, not the underlying statistics. Help, FAQ, accessibility guidance, feedback and About information remain available in either view. The original source template and datasets remain the content authority.
 
 ## Who it is for
 
@@ -41,7 +41,7 @@ The overall concept is **Economic Well-Being & Anti-Poverty Action**. Zip Lens r
 - **History.** A sourced timeline of how poverty took shape in the United States, including the Great Migration, Native nations, farmworkers, rural communities, disaster recovery and the safety net.
 - **Accountability.** Government audit findings, improper-payment data, a follow-the-money map, and plain-language guides to predatory lending and scams.
 - **A public data index** linking to every underlying dataset, plus downloads in CSV, JSON, PDF and PowerPoint.
-- **A Spanish version** of every section.
+- **Display and language options.** Light/dark display, high contrast, larger text, and a Spanish translation that is still a draft awaiting fluent-speaker review.
 
 ## Data and method
 
@@ -63,7 +63,7 @@ Zip Lens is an independent project. It is not affiliated with or endorsed by any
 
 ## Project status
 
-Zip Lens is in active development and is shared for preview and evaluation. The Spanish version is a machine-assisted draft awaiting review by a fluent speaker, and accessibility has not yet been tested with people who use assistive technology. Expert reviewers and community partners are welcome.
+Zip Lens is in active development and is shared for preview and evaluation. The redesign is being reviewed in draft PR #29 and has not been merged or deployed. Automated tests, dependency auditing, a production build, Chromium interaction checks and axe accessibility scans are being added to CI. Manual keyboard, screen-reader, magnification and real-device testing with people who use assistive technology is still outstanding. The Spanish translation is a machine-assisted draft awaiting review by a fluent speaker. Expert reviewers and community partners are welcome.
 
 ## Built with
 
