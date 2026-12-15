@@ -1749,3 +1749,19 @@ a { text-decoration-thickness:1px; text-underline-offset:4px; }
 
 /* Final brand hierarchy: one product wordmark, one page title, one approved tagline. */
 .topnav strong::after { content:none !important; display:none !important; }
+
+
+/* Dark-theme accessibility correction: keep search labels and section kickers readable
+   against the dark Atlas surfaces in both audience views. */
+:root[data-theme="dark"] #zl-zip-label,
+:root[data-theme="dark"] #zl-example-label,
+:root[data-theme="dark"] #zl-coverage-label,
+:root[data-theme="dark"] #zl-home-search .zl-search-heading .zl-kicker {
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] label[for="zipin"] {
+  color: var(--muted) !important;
+}
+:root[data-theme="dark"] .zl-five-year-head > div > .zl-kicker {
+  color: #B8D8CC !important;
+}
