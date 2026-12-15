@@ -1751,7 +1751,6 @@ function estimateReliability(d) {
     '<p>' + cvCopy + '</p><p class="zl-estimate-reliability-note">' + foot + '</p>' +
     '<p class="zl-estimate-reliability-formula">' + (es ? 'Fórmula del CV: MOE ÷ (1.645 × |estimación|).' : 'CV formula: MOE ÷ (1.645 × |estimate|).') + '</p></div></details>';
 }
-    estimateReliability(d)
 
 function pearson(xs, ys) {
   const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
