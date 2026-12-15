@@ -81,8 +81,8 @@
   }
   const copy = {
     en:{
-      heroEyebrow:'PUBLIC DATA · COMMUNITY CONDITIONS · OPEN METHODS',
-      heroLede:'Explore what public data can tell you about a place. Start with a ZIP code, get a clear community snapshot, and go deeper when you need to.',
+      heroEyebrow:'ECONOMIC WELL-BEING & ANTI-POVERTY ACTION',
+      heroLede:'Understand your community. See what is changing. Find a way forward. Start with a ZIP code, explore the story behind the numbers, and go deeper when you need the evidence.',
       zipLabel:'Look up a 5-digit ZIP code',
       exampleLabel:'Try an example ZIP code',
       settingsLabel:'Display and accessibility settings',
@@ -99,8 +99,8 @@
       dataMethodLink:'Read methodology and limitations'
     },
     es:{
-      heroEyebrow:'DATOS PÚBLICOS · CONDICIONES COMUNITARIAS · MÉTODOS ABIERTOS',
-      heroLede:'Explore lo que los datos públicos pueden mostrar sobre un lugar. Comience con un código postal, consulte un resumen claro y profundice cuando lo necesite.',
+      heroEyebrow:'BIENESTAR ECONÓMICO Y ACCIÓN CONTRA LA POBREZA',
+      heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir. Comience con un código postal y profundice cuando necesite la evidencia.',
       zipLabel:'Busque un código postal de 5 dígitos',
       exampleLabel:'Pruebe un código postal de ejemplo',
       settingsLabel:'Ajustes de pantalla y accesibilidad',
