@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [redesign/two-view-experience]
+    branches: [redesign/two-experience-review]
 permissions:
   contents: read
 jobs:
