@@ -1926,3 +1926,38 @@ html[data-zl-view="research"] .zl-view-prompt {
     padding:16px;
   }
 }
+
+
+/* Make expandable information unmistakable with visible action text and icons. */
+details > summary { position:relative; list-style:none; cursor:pointer; }
+details > summary::-webkit-details-marker { display:none; }
+details > summary::after {
+  content:"+";
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 30px; width:30px; height:30px; margin-left:12px;
+  border:2px solid currentColor; border-radius:50%;
+  font:800 1.15rem/1 var(--font-body);
+}
+details[open] > summary::after { content:"−"; }
+.zl-disclosure-hint {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:34px; margin-left:auto; padding:5px 10px;
+  border:1px solid var(--line-strong); border-radius:4px;
+  color:var(--ink); background:var(--surface-2);
+  font:800 .78rem/1.2 var(--font-body); white-space:nowrap;
+}
+details[open] > summary .zl-disclosure-hint {
+  color:#FFFFFF; background:var(--atlas-green); border-color:var(--atlas-green);
+}
+.zl-section-accordion > summary h2 { flex:1 1 auto; }
+#zl-home-search details > summary, #lookup details > summary,
+#settings details > summary, .zl-profile-more > summary {
+  min-height:56px; gap:8px;
+}
+:root[data-theme="contrast"] .zl-disclosure-hint {
+  color:#FFFFFF; background:#000000; border:2px solid #FFEB3B;
+}
+@media(max-width:640px) {
+  .zl-disclosure-hint { font-size:.74rem; padding:5px 7px; }
+  details > summary::after { flex-basis:28px; width:28px; height:28px; margin-left:6px; }
+}
