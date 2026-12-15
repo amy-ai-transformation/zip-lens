@@ -14,16 +14,16 @@ test('the build inserts the experience stylesheet after the original style block
   assert.ok(newStyle < output.indexOf('<main'));
   assert.ok(mainEnd < script);
   assert.match(output, /Look up a 5-digit ZIP code/);
-  assert.match(output, /Everyday users/);
-  assert.match(output, /Research & Academia/);
+  assert.match(output, /Community View/);
+  assert.match(output, /Research &amp; Academic View/);
   assert.match(output, /zip-lens-comparison-script/);
 });
 
 test('the redesign separates everyday and research audiences while preserving every existing section', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /id:'everyday-view'/);
-  assert.match(source, /id:'research-view'/);
-  const expectedSections = ['lookup','placestory','act','assist','officials','compare','dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
+  const expectedDestinations = ['community-overview','compare-change','action-center','research-accountability','data-sources'];
+  for (const destination of expectedDestinations) assert.match(source, new RegExp("id:'" + destination + "'"));
+  const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
   for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   const mainSections = [...page.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]).filter(id => id !== 'settings');
@@ -32,8 +32,10 @@ test('the redesign separates everyday and research audiences while preserving ev
   assert.match(source, /function organizeDestinations\(\)/);
   assert.match(source, /function organizeReadout\(\)/);
   assert.match(source, /createSettingsDisclosure\(\)/);
-  assert.doesNotMatch(source, /function setView\(/);
-  assert.doesNotMatch(source, /zl-view-grid/);
+  assert.match(source, /function setView\(view\)/);
+  assert.match(source, /function applyView\(\)/);
+  assert.match(source, /data-zl-view-choice/);
+  assert.match(source, /document\.documentElement\.dataset\.zlView/);
 });
 
 test('the original content remains the authority for attribution, methods and privacy', () => {
@@ -66,10 +68,10 @@ test('light theme follows explicit and system preferences with accessible accent
 
 test('redesign exposes separate everyday and research entry points', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /id:'everyday-view'/);
-  assert.match(source, /id:'research-view'/);
-  assert.match(source, /Everyday users/);
-  assert.match(source, /Research & Academia/);
+  assert.match(source, /Community View/);
+  assert.match(source, /Research &amp; Academic View/);
+  assert.match(source, /function createViewSelector\(\)/);
+  assert.match(source, /function setView\(view\)/);
   assert.match(source, /plain-language snapshot/);
   assert.match(source, /source definitions, uncertainty, methods and limitations/);
 });
@@ -83,6 +85,6 @@ test('ACS estimate reliability details remain available alongside the two-view e
 });
 test('ZIP profile hashes keep the everyday audience destination active', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /#zip-\\d\{5\}.*?everyday-view/);
+  assert.match(source, /#zip-\\d\{5\}.*?community-overview/);
   assert.match(source, /sections\.includes\(hash\.slice\(1\)\)/);
 });
