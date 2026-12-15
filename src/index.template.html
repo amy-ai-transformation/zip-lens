@@ -1,10 +1,22 @@
 <meta charset="utf-8">
-<title>Zip Lens</title>
+<title>Zip Lens | Economic Well-Being &amp; Anti-Poverty Action</title>
+<meta name="description" content="Explore U.S. community data on poverty, income, housing and health. Compare places, understand Census estimates and margins of error, and find resources.">
+<link rel="canonical" href="https://amy-ai-transformation.github.io/zip-lens/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#172D40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zip Lens">
+<meta property="og:title" content="Zip Lens | Economic Well-Being &amp; Anti-Poverty Action">
+<meta property="og:description" content="Explore U.S. community data on poverty, income, housing and health. Compare places, understand Census estimates and margins of error, and find resources.">
+<meta property="og:url" content="https://amy-ai-transformation.github.io/zip-lens/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zip Lens | Economic Well-Being &amp; Anti-Poverty Action">
+<meta name="twitter:description" content="Explore U.S. community data on poverty, income, housing and health. Compare places, understand Census estimates and margins of error, and find resources.">
 <meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Type any US ZIP code, or pick one of 18 samples, to see Census poverty and income with margins of error, CDC health estimates, a US map and sortable table. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@500;600;700&display=swap">
 <style>
 /* Layout concept: a night-mode instrument. A violet and blue glow opens the page, then one working area per question: look up a place, compare places, read the history, find the data. Blue is a data mark, violet is selection and emphasis, orange marks the selected place. Dark is the default; light and high contrast are one switch away. */
 :root {
@@ -740,6 +752,61 @@ button.drow { cursor: pointer; }
   </div>
 </section>
 
+
+<section id="faq">
+  <div class="head">
+    <h2>Frequently asked questions</h2>
+    <p>Short answers about the numbers, the geography and what Zip Lens can—and cannot—tell you.</p>
+  </div>
+  <div class="panel">
+    <details><summary>What does a ZIP code represent in Zip Lens?</summary>
+      <p>A postal ZIP code is a mail-delivery area. Census data is published for ZIP Code Tabulation Areas (ZCTAs), which approximate ZIP codes but do not have identical boundaries. A ZCTA is not necessarily a neighborhood or census tract.</p>
+    </details>
+    <details><summary>Are the figures real-time?</summary>
+      <p>No. Census American Community Survey figures are five-year survey estimates, not live counts. Health figures from CDC PLACES are model-based estimates for the release year shown. Check the source year and update date displayed with the data.</p>
+    </details>
+    <details><summary>Why does a number have a margin of error?</summary>
+      <p>The Census figures come from a survey, so they are estimates. The margin of error describes uncertainty around an estimate at the stated confidence level. Smaller areas often have wider margins of error.</p>
+    </details>
+    <details><summary>Can these figures tell me whether a person qualifies for a benefit?</summary>
+      <p>No. Zip Lens describes community conditions, not an individual or household. Eligibility rules and benefit amounts depend on the program and the household. Use the official program links and check the program’s own rules.</p>
+    </details>
+    <details><summary>Is Zip Lens a government or university service?</summary>
+      <p>No. Zip Lens is an independent project. It is not run by or endorsed by a government agency, nonprofit organization, university or other institution. Agency names identify the sources of data or services.</p>
+    </details>
+    <details><summary>Does Zip Lens ask for my personal information?</summary>
+      <p>No account is required, and the lookup does not ask for your name, home address or household details. ZIP codes you add to your comparison list and display preferences are stored in your browser.</p>
+    </details>
+  </div>
+</section>
+
+<section id="accessibility">
+  <div class="head">
+    <h2>Accessibility</h2>
+    <p>Zip Lens includes display options to make public information easier to read and explore. Accessibility improvements are ongoing.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>Adjust the display</h3>
+      <ul class="plain">
+        <li>Open “Display and accessibility settings” near the top of the page.</li>
+        <li>Choose High contrast for a stronger black-and-white display.</li>
+        <li>Choose Large or Extra large text to increase the page text size.</li>
+        <li>Choose light or dark display and select English or Spanish.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Keyboard and data alternatives</h3>
+      <ul class="plain">
+        <li>Use Tab and Shift+Tab to move between controls. Interactive controls can be activated with Enter or Space where supported.</li>
+        <li>Visible focus outlines help show which control is selected.</li>
+        <li>Where a chart provides a data-table control, use it to read the same figures in rows and columns.</li>
+        <li>Full screen-reader and assistive-technology testing is still in progress. If something is difficult to use, please report the barrier through the feedback section.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="feedback">
   <div class="head">
     <h2 data-i18n="sec_feedback">Report a problem</h2>
@@ -834,6 +901,7 @@ button.drow { cursor: pointer; }
 
 </main>
 <footer class="sitefoot">
+  <p><a href="#faq">FAQ</a> · <a href="#accessibility">Accessibility</a> · <a href="#feedback">Feedback</a> · <a href="#about">About and privacy</a></p>
   <p><b>Zip Lens</b> is an independent project conceived, designed and developed by Amy Smith with AI assistance, using public data. © 2026 Amy Smith. All rights reserved in the original project materials, subject to applicable law. Third-party components and public data remain subject to their respective licenses and terms. No general license is granted to reuse the original project materials. This project does not offer medical, legal, financial or benefits advice and is not affiliated with any government agency, nonprofit organization, university or other institution. See <a href="#about">About, privacy and disclaimer</a>.</p>
 </footer>
 <div id="tour" class="tourcard" role="dialog" aria-labelledby="tourtitle" aria-describedby="tourtext" hidden>
@@ -1697,6 +1765,61 @@ function localStats(d) {
 }
 function differs(a, b) { return Math.abs(a.pov - b.pov) > Math.sqrt(a.povM * a.povM + b.povM * b.povM); }
 function stat(k, v, m) { return '<div class="stat"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="m">' + (m || '&nbsp;') + '</span><span class="s">' + ACS + ', Census Bureau</span></div>'; }
+/* ACS estimate reliability disclosure. CV = MOE / (1.645 × |estimate|). */
+function estimateReliability(d) {
+  const es = (document.documentElement.lang || 'en').toLowerCase().startsWith('es');
+  const measures = [
+    {k:'pov',m:'povM',label:['Poverty rate','Tasa de pobreza'],unit:'percent'},
+    {k:'inc',m:'incM',label:['Median household income','Ingreso familiar mediano'],unit:'currency'},
+    {k:'pci',m:'pciM',label:['Income per person','Ingreso por persona'],unit:'currency'},
+    {k:'ba',m:'baM',label:['Bachelor’s degree or higher','Licenciatura o título superior'],unit:'percent'},
+    {k:'age',m:'ageM',label:['Median age','Edad mediana'],unit:'years'},
+    {k:'rent',m:'rentM',label:['Median gross rent','Alquiler bruto mediano'],unit:'currency'},
+    {k:'rb',m:'rbM',label:['Renters paying 30%+ of income on rent','Inquilinos que pagan 30% o más de sus ingresos en alquiler'],unit:'percent'},
+    {k:'com',m:'comM',label:['Average commute time','Tiempo promedio de viaje al trabajo'],unit:'minutes'},
+    {k:'nov',m:'novM',label:['Households without a vehicle','Hogares sin vehículo'],unit:'percent'},
+    {k:'earn',m:'earnM',label:['Median earnings per worker','Ingresos medianos por trabajador'],unit:'currency'}
+  ];
+  const available = measures.filter(x => typeof d[x.k] === 'number' && Number.isFinite(d[x.k]));
+  if (!available.length) return '';
+  const fmt = (v, unit) => unit === 'currency' ? usd(v) : unit === 'percent' ? v.toFixed(1) + '%' : v.toFixed(1) + (unit === 'minutes' ? ' min' : ' years');
+  const moeFmt = (v, unit) => unit === 'percent' ? v.toFixed(1) + ' percentage points' : fmt(v, unit);
+  const rows = available.map(x => {
+    const value = d[x.k], rawMoe = d[x.m];
+    const topCoded = (x.k === 'inc' || x.k === 'earn') && value >= 250001 || x.k === 'rent' && value >= 3501;
+    const moe = !topCoded && typeof rawMoe === 'number' && Number.isFinite(rawMoe) && rawMoe >= 0 ? rawMoe : null;
+    const low = moe == null ? null : value - moe, high = moe == null ? null : value + moe;
+    const lower = low == null ? null : x.unit === 'percent' ? Math.max(0, low) : low;
+    const upper = high == null ? null : x.unit === 'percent' ? Math.min(100, high) : high;
+    const cv = moe == null || value === 0 ? null : moe / (1.645 * Math.abs(value));
+    const unavailable = es ? 'No disponible' : 'Not available';
+    const shownValue = topCoded ? (x.k === 'rent' ? '$3,501+' : '$250,001+') : fmt(value, x.unit);
+    const estimate = shownValue + (moe == null ? '' : ' ± ' + moeFmt(moe, x.unit));
+    const interval = lower == null ? unavailable : fmt(lower, x.unit) + ' – ' + fmt(upper, x.unit);
+    const cvText = cv == null || !Number.isFinite(cv) ? unavailable : (cv * 100).toFixed(1) + '%';
+    return '<tr><th scope="row">' + x.label[es ? 1 : 0] + '</th><td>' + estimate + '</td><td>' + interval + '</td><td>' + cvText + '</td></tr>';
+  }).join('');
+  const title = es ? '¿Qué tan precisa es esta estimación?' : 'How reliable is this estimate?';
+  const intro = es
+    ? 'El margen de error (MOE) del ACS corresponde a un nivel de confianza del 90%. El intervalo se calcula como estimación ± MOE. Un intervalo más amplio indica mayor incertidumbre de muestreo.'
+    : 'The ACS margin of error (MOE) uses a 90% confidence level. The interval is the estimate ± MOE. A wider interval means greater sampling uncertainty.';
+  const cvCopy = es
+    ? 'El coeficiente de variación (CV) compara el error estándar con el tamaño de la estimación. Un CV más alto indica más incertidumbre relativa; no es una calificación automática de aprobado o reprobado.'
+    : 'The coefficient of variation (CV) compares the standard error with the size of the estimate. A higher CV means more uncertainty relative to the estimate; it is not an automatic pass/fail grade.';
+  const foot = es
+    ? 'Para porcentajes, los límites mostrados se mantienen entre 0% y 100%. Los intervalos reflejan incertidumbre de muestreo, no todos los posibles errores de los datos. Las estimaciones y los MOE no disponibles se muestran como no disponibles.'
+    : 'For percentages, displayed interval limits stay between 0% and 100%. Intervals describe sampling uncertainty, not every possible source of data error. Missing estimates or MOEs remain unavailable.';
+  const region = es ? 'Tabla de precisión de estimaciones ACS' : 'ACS estimate reliability table';
+  return '<details class="zl-estimate-reliability"><summary>' + title + '</summary>' +
+    '<div class="zl-estimate-reliability-body"><p>' + intro + '</p>' +
+    '<div class="zl-estimate-table-wrap" role="region" tabindex="0" aria-label="' + region + '">' +
+    '<table><caption>' + (es ? 'Estimaciones ACS y medidas de incertidumbre' : 'ACS estimates and uncertainty measures') + '</caption>' +
+    '<thead><tr><th scope="col">' + (es ? 'Medida' : 'Measure') + '</th><th scope="col">' + (es ? 'Estimación ± MOE' : 'Estimate ± MOE') + '</th>' +
+    '<th scope="col">' + (es ? 'Intervalo de confianza del 90%' : '90% confidence interval') + '</th><th scope="col">CV</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p>' + cvCopy + '</p><p class="zl-estimate-reliability-note">' + foot + '</p>' +
+    '<p class="zl-estimate-reliability-formula">' + (es ? 'Fórmula del CV: MOE ÷ (1.645 × |estimación|).' : 'CV formula: MOE ÷ (1.645 × |estimate|).') + '</p></div></details>';
+}
+
 function pearson(xs, ys) {
   const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
   let sxy = 0, sxx = 0, syy = 0;
@@ -1747,6 +1870,7 @@ function renderReadout() {
       stat('Bachelor’s degree or higher', pct(d.ba), d.baM ? '&plusmn; ' + d.baM.toFixed(1) + ' points &middot; adults 25+' : 'adults 25+') +
       stat('Median age', d.age == null ? 'not read' : d.age.toFixed(1), d.ageM ? '&plusmn; ' + d.ageM.toFixed(1) + ' years' : '') +
     '</div>' + localStats(d) +
+    estimateReliability(d) +
     '<ul class="facts">' + facts.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
     (note ? '<div class="note"><b>Read with care.</b> ' + note + '</div>' : '') +
     (d.extra

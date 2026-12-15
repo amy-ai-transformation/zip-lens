@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [redesign/two-view-experience]
+    branches: [redesign/two-experience-review]
 permissions:
   contents: read
 jobs:
@@ -37,7 +37,23 @@ jobs:
             }));
           }
           NODE
+      - name: Enforce dependency security gate
+        run: npm audit --audit-level=high
+      - name: Verify resolved image-size version
+        run: npm ls image-size
       - name: Run tests
         run: npm test
       - name: Build the GitHub Pages site
         run: npm run build
+      - name: Install Chromium for browser QA
+        run: npx playwright install --with-deps chromium
+      - name: Run browser interaction and accessibility checks
+        run: npm run test:browser
+      - name: Upload visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-lens-redesign-preview
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7

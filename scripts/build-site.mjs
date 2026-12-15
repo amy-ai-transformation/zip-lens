@@ -14,17 +14,8 @@ export function safeJson(value) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-const FONT_FACES = `<style>
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/dm-sans-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/dm-sans-latin-500-normal.woff2) format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/dm-sans-latin-700-normal.woff2) format('woff2'); }
-</style>`;
-
-// Swaps the Google Fonts links for fonts that ship with the page.
-export function localFonts(html) {
-  return html.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\n?<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>\n?<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, FONT_FACES);
-}
+// The template keeps the Google Fonts stylesheet link so the selected Source Serif 4
+// and Inter typefaces remain consistent in production and preview builds.
 
 // Reads the survey year from data/zips.json, for example "ACS 2024 5-year estimates" gives 2024.
 // The refresh script updates that line when a newer Census release comes out, so the page follows it.
@@ -74,7 +65,7 @@ export function buildPage(template, zipsFile, map, site = {}, states = JSON.pars
     .replace('__ES__', () => safeJson(es))
     .replace('__SITE__', () => safeJson(site))
     .replace('__ZCTA_META__', () => safeJson(zmeta)) + analyticsTag(site);
-  return site.fonts === 'local' ? localFonts(html) : html;
+  return html;
 }
 
 // Add the two-experience interface after building the original page.
@@ -107,11 +98,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const map = JSON.parse(readFileSync(join(root, 'data', 'map.json'), 'utf8'));
   const site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8'));
   // Three builds from one template:
-  //   npm run build             dist/        for GitHub Pages: fonts and the PowerPoint library ship with the page.
+  //   npm run build             dist/        for GitHub Pages: Google Fonts and the PowerPoint library are loaded as needed.
   //   node scripts/build-site.mjs --standalone   standalone/   a copy to open from your own computer (loads Google Fonts).
   //   node scripts/build-site.mjs --preview      preview/      for a viewer that blocks downloads: export buttons become a note.
   const mode = process.argv.includes('--preview') ? 'preview' : process.argv.includes('--standalone') ? 'standalone' : 'dist';
-  const settings = mode === 'preview' ? { ...site, exports: false } : mode === 'standalone' ? site : { ...site, fonts: 'local' };
+  const settings = mode === 'preview' ? { ...site, exports: false } : site;
   const html = injectExperienceLayer(buildPage(template, zipsFile, map, settings));
   const outDir = join(root, mode);
   mkdirSync(outDir, { recursive: true });
@@ -124,9 +115,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (existsSync(join(nm, 'pptxgenjs', 'LICENSE'))) copy(join(nm, 'pptxgenjs', 'LICENSE'), 'vendor/PPTXGENJS-LICENSE.txt');
   }
   if (mode === 'dist') {
-    const fonts = [['@fontsource-variable/bricolage-grotesque', 'bricolage-grotesque-latin-wght-normal.woff2'], ['@fontsource/dm-sans', 'dm-sans-latin-400-normal.woff2'], ['@fontsource/dm-sans', 'dm-sans-latin-500-normal.woff2'], ['@fontsource/dm-sans', 'dm-sans-latin-700-normal.woff2']];
-    for (const [pkg, file] of fonts) if (existsSync(join(nm, pkg, 'files', file))) copy(join(nm, pkg, 'files', file), 'fonts/' + file);
-    for (const pkg of ['@fontsource-variable/bricolage-grotesque', '@fontsource/dm-sans']) if (existsSync(join(nm, pkg, 'LICENSE'))) copy(join(nm, pkg, 'LICENSE'), 'fonts/LICENSE-' + pkg.split('/')[1] + '.txt');
     // The "any ZIP code" files. The page downloads one of them when someone types a ZIP outside the 20 samples.
     const zdir = join(root, 'data', 'zcta');
     if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);

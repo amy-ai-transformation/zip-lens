@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildPage, analyticsTag } from '../scripts/build-site.mjs';
+import { buildPage, injectExperienceLayer, analyticsTag } from '../scripts/build-site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -36,10 +36,12 @@ test('analytics are off by default and only accept a plain site code', () => {
   assert.ok(!full.includes('goatcounter.com'));
 });
 
-test('the published build hosts its own fonts', () => {
-  const local = buildPage(template, zips, map, { ...site, fonts: 'local' });
-  assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(local));
-  assert.match(local, /url\(fonts\/dm-sans-latin-400-normal\.woff2\)/);
+test('the published build retains the selected Source Serif 4 and Inter web fonts', () => {
+  const page = injectExperienceLayer(buildPage(template, zips, map, site));
+  assert.ok(page.includes('fonts.googleapis.com/css2?family=Inter'));
+  assert.ok(page.includes('&family=Source+Serif+4'));
+  assert.ok(page.includes("--font-display:'Source Serif 4'"));
+  assert.ok(page.includes("--font-body:'Inter'"));
 });
 
 test('every outside link in the new sections is on the verified list', () => {
