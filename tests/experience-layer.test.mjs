@@ -93,3 +93,14 @@ test('switching back to Community View replaces a research-only deep link with a
   assert.match(source, /const destinationWillBeHidden=hashDestination&&!hashDestination\.sections\.some\(id=>!isResearchOnly\(id\)\)/);
   assert.match(source, /if\(nextView==='community'&&\(isResearchOnly\(currentHash\)\|\|destinationWillBeHidden\)\)\{\s*window\.history\.replaceState\(null,'','#community-overview'\);/);
 });
+
+test('the page includes standard search-engine and social-sharing metadata', () => {
+  const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
+  assert.match(page, /<title>Zip Lens \| Community Data &amp; Research<\/title>/);
+  assert.match(page, /<meta name="description" content="Explore U\.S\. community data on poverty, income, housing and health\./);
+  assert.match(page, /<link rel="canonical" href="https:\/\/amy-ai-transformation\.github\.io\/zip-lens\/">/);
+  assert.match(page, /<meta name="robots" content="index,follow">/);
+  assert.match(page, /<meta property="og:title"/);
+  assert.match(page, /<meta property="og:description"/);
+  assert.match(page, /<meta name="twitter:card" content="summary">/);
+});
