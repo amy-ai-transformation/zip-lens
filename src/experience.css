@@ -1107,3 +1107,227 @@ h1,h2,h3,.stat .v,.hbtn b { font-family:var(--font-display); }
   --font-display:'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+
+
+/* Community results: an editorial data brief, not a grid of interchangeable dashboard tiles. */
+#readout.zl-editorial-readout {
+  gap:18px;
+  padding:clamp(18px,3vw,30px);
+  border:1px solid var(--line-strong);
+  border-top:5px solid #47766F;
+  border-radius:5px;
+  box-shadow:0 8px 26px rgba(23,45,64,.055);
+}
+.zl-readout-masthead {
+  display:grid;
+  gap:5px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.zl-readout-masthead h3 {
+  font-family:var(--font-display);
+  font-size:clamp(1.65rem,3.2vw,2.25rem) !important;
+  line-height:1.1;
+  letter-spacing:-.025em;
+}
+.zl-readout-masthead .chip {
+  justify-self:start;
+  border-radius:3px;
+  font-size:.76rem;
+  font-weight:750;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+}
+#readout .zl-profile-core {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 24px;
+  border-bottom:1px solid var(--line);
+}
+#readout .zl-profile-core .stat {
+  min-height:132px;
+  padding:17px 4px 19px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+}
+#readout .zl-profile-core .stat:first-child {
+  border-top:3px solid #B95F50;
+}
+#readout .zl-profile-core .stat:nth-child(2) {
+  border-top:3px solid #47766F;
+}
+#readout .zl-profile-core .stat .k {
+  color:var(--muted);
+  font-size:.78rem;
+  letter-spacing:.085em;
+}
+#readout .zl-profile-core .stat .v {
+  margin-top:4px;
+  color:var(--ink);
+  font-family:var(--font-display);
+  font-size:clamp(2rem,4.4vw,3.15rem);
+  line-height:1.05;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+#readout .zl-profile-core .stat .m {
+  margin-top:5px;
+  color:var(--muted);
+  font-size:.88rem;
+}
+#readout .zl-profile-more {
+  margin-top:0;
+  padding:0;
+  border:0;
+}
+#readout .zl-profile-more>summary {
+  min-height:48px;
+  color:var(--ink);
+  font-weight:800;
+  text-decoration:underline;
+  text-decoration-color:var(--line-strong);
+  text-underline-offset:4px;
+}
+#readout .zl-supporting-metrics {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px 18px;
+  padding:12px 0 4px;
+}
+#readout .zl-supporting-metrics .stat {
+  min-height:90px;
+  padding:10px 0;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+}
+#readout .facts {
+  margin:0;
+  padding:15px 18px;
+  border-left:3px solid #D59A48;
+  background:var(--surface-2);
+  line-height:1.6;
+}
+#readout .srcline {
+  max-width:90ch;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  line-height:1.6;
+}
+#readout .note {
+  border-radius:3px;
+  border-left:4px solid #B95F50;
+}
+#zl-map-details {
+  border-top:4px solid #47766F;
+}
+#zl-map-details>.zl-community-map {
+  margin:0 0 18px;
+  padding:clamp(12px,2vw,22px);
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--surface);
+}
+#zl-map-details .zl-community-map h3 {
+  font-family:var(--font-display);
+  font-size:clamp(1.35rem,2.5vw,1.8rem);
+}
+#zl-map-details .zl-community-map svg {
+  max-height:540px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+#zl-map-details .zl-community-map .legend { padding-top:8px; }
+#compare #scatter { grid-column:1/-1; }
+#compare .two:has(#scatter) { grid-template-columns:minmax(0,1fr); }
+
+/* Research & Academic View: publication-like reading rhythm and visible evidence hierarchy. */
+html[data-zl-view="research"] main.wrap {
+  max-width:1180px;
+  gap:clamp(36px,4vw,56px);
+}
+html[data-zl-view="research"] .zl-destination > section[id] {
+  scroll-margin-top:24px;
+}
+html[data-zl-view="research"] #research-accountability,
+html[data-zl-view="research"] #data-sources {
+  gap:clamp(24px,3vw,38px);
+}
+html[data-zl-view="research"] #research-accountability>.zl-section-accordion,
+html[data-zl-view="research"] #data-sources>.zl-section-accordion {
+  border-radius:3px;
+  border-left:4px solid #D59A48;
+}
+html[data-zl-view="research"] .zl-section-accordion>summary {
+  min-height:62px;
+  padding-inline:20px;
+}
+html[data-zl-view="research"] .zl-section-accordion>summary h2 {
+  font-family:var(--font-display);
+  font-size:1.22rem;
+  font-weight:650;
+}
+html[data-zl-view="research"] .zl-section-accordion[open]>summary {
+  background:var(--surface-2);
+}
+html[data-zl-view="research"] #data .head,
+html[data-zl-view="research"] #method .head,
+html[data-zl-view="research"] #glossary .head {
+  padding-bottom:16px;
+  border-bottom:2px solid var(--ink);
+}
+html[data-zl-view="research"] #data .head h2,
+html[data-zl-view="research"] #method .head h2,
+html[data-zl-view="research"] #glossary .head h2 {
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+html[data-zl-view="research"] #data .panel,
+html[data-zl-view="research"] #method .panel,
+html[data-zl-view="research"] #glossary>.panel {
+  border-radius:3px;
+  box-shadow:none;
+}
+html[data-zl-view="research"] .tablewrap {
+  border-radius:3px;
+  border-color:var(--line-strong);
+}
+html[data-zl-view="research"] table {
+  font-size:.94rem;
+  line-height:1.5;
+}
+html[data-zl-view="research"] thead th {
+  position:sticky;
+  top:0;
+  color:var(--ink);
+  background:var(--surface-2);
+}
+html[data-zl-view="research"] .srcline {
+  max-width:100ch;
+  line-height:1.65;
+}
+html[data-zl-view="research"] .zl-estimate-reliability,
+html[data-zl-view="research"] .zl-five-year-caveat {
+  border-radius:3px;
+}
+html[data-zl-view="research"] #method .plain li {
+  padding-left:2px;
+  margin-bottom:4px;
+}
+:root[data-theme="contrast"] #readout.zl-editorial-readout,
+:root[data-theme="contrast"] #zl-map-details>.zl-community-map {
+  border-width:3px;
+}
+:root[data-theme="contrast"] #readout .zl-profile-core .stat {
+  border-bottom:2px solid #FFFFFF;
+}
+@media(max-width:640px) {
+  #readout .zl-profile-core { grid-template-columns:1fr; }
+  #readout .zl-profile-core .stat { min-height:112px; }
+  #zl-map-details>.zl-community-map { padding:10px; }
+}
