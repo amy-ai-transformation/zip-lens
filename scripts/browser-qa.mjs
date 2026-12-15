@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
@@ -37,6 +38,7 @@ async function auditAccessibility(page, viewName) {
   assert.equal(critical.length, 0, `${viewName} has critical accessibility violations: ${critical.map(item => item.id).join(', ')}`);
 }
 
+const server = spawn('python3', ['-m', 'http.server', '4173', '--directory', 'dist'], { stdio: 'ignore' });
 await waitForServer();
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -94,4 +96,5 @@ try {
   console.log('Browser QA passed: view switching, navigation, sample ZIP lookup, mobile width and critical accessibility checks.');
 } finally {
   await browser.close();
+  server.kill('SIGTERM');
 }
