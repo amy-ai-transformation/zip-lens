@@ -88,3 +88,8 @@ test('ZIP profile hashes keep the everyday audience destination active', () => {
   assert.match(source, /#zip-\\d\{5\}.*?community-overview/);
   assert.match(source, /sections\.includes\(hash\.slice\(1\)\)/);
 });
+test('switching back to Community View replaces a research-only deep link with a visible destination', () => {
+  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  assert.match(source, /const destinationWillBeHidden=hashDestination&&!hashDestination\.sections\.some\(id=>!isResearchOnly\(id\)\)/);
+  assert.match(source, /if\(nextView==='community'&&\(isResearchOnly\(currentHash\)\|\|destinationWillBeHidden\)\)\{\s*window\.history\.replaceState\(null,'','#community-overview'\);/);
+});
