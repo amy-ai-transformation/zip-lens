@@ -49,7 +49,10 @@
     const currentHash=decodeURIComponent((window.location.hash||'').slice(1));
     const hashDestination=destinations.find(item=>item.id===currentHash);
     const destinationWillBeHidden=hashDestination&&!hashDestination.sections.some(id=>!isResearchOnly(id));
-    if((nextView==='community'&&(isResearchOnly(currentHash)||destinationWillBeHidden))||(nextView==='research'&&isCommunityOnly(currentHash))){
+    if(nextView==='community'&&(isResearchOnly(currentHash)||destinationWillBeHidden)){
+      window.history.replaceState(null,'','#community-overview');
+    }
+    if(nextView==='research'&&isCommunityOnly(currentHash)){
       window.history.replaceState(null,'','#community-overview');
     }
     document.documentElement.dataset.zlView=nextView;
