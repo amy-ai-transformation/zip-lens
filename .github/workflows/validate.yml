@@ -47,7 +47,5 @@ jobs:
         run: npm run build
       - name: Install Chromium for browser QA
         run: npx playwright install --with-deps chromium
-      - name: Start the built site for browser QA
-        run: python3 -m http.server 4173 --directory dist > /tmp/zip-lens-http.log 2>&1 &
       - name: Run browser interaction and accessibility checks
         run: npm run test:browser
