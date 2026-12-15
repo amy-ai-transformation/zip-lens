@@ -114,7 +114,7 @@ test('all ZIPs: the workflow refreshes every ZIP, skips without a key, and only 
   const step = yml.split('- name: ').find(s => s.startsWith('Refresh every ZIP code'));
   assert.match(step, /if \[ -z "\$CENSUS_API_KEY" \]; then[\s\S]*exit 0[\s\S]*fi[\s\S]*node scripts\/refresh-all-zips\.mjs/);
   assert.match(yml, /git add data\/\n\s+if ! git diff --cached --quiet/);
-  assert.match(yml, /deploy:\n\s+needs: build\n(\s+#.*\n)?\s+if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(yml, /deploy:\n\s+needs: build\n(?:\s+#.*\n)*\s+if: \\$\{\{ always\(\) && github\.ref == 'refs\/heads\/main' && needs\.build\.result == 'success' \\$\}\}/);
 });
 
 // Runs the page script with a tiny stand-in for the browser, then looks up a ZIP outside the sample.
