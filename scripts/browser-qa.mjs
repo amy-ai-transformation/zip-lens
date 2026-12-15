@@ -34,8 +34,8 @@ async function auditAccessibility(page, viewName) {
     passes: results.passes.length,
     violations: report
   }));
-  const critical = results.violations.filter(item => item.impact === 'critical');
-  assert.equal(critical.length, 0, `${viewName} has critical accessibility violations: ${critical.map(item => item.id).join(', ')}`);
+  const serious = results.violations.filter(item => item.impact === 'critical' || item.impact === 'serious');
+  assert.equal(serious.length, 0, `${viewName} has serious or critical accessibility violations: ${serious.map(item => item.id).join(', ')}`);
 }
 
 const server = spawn('python3', ['-m', 'http.server', '4173', '--directory', 'dist'], { stdio: 'ignore' });
