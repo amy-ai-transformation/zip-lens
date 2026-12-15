@@ -13,28 +13,21 @@ test('the build inserts the experience stylesheet after the original style block
   assert.ok(originalStyleEnd < newStyle);
   assert.ok(newStyle < output.indexOf('<main'));
   assert.ok(mainEnd < script);
-  assert.match(output, /Start with a 5-digit ZIP code/);
-  assert.match(output, /Community Overview/);
+  assert.match(output, /Look up a 5-digit ZIP code/);
+  assert.match(output, /Everyday users/);
+  assert.match(output, /Research & Academia/);
   assert.match(output, /zip-lens-comparison-script/);
 });
 
-test('the first experience is organized around five destinations, not competing view modes', () => {
+test('the redesign separates everyday and research audiences while preserving every existing section', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  const expected = [
-    ['community-overview', 'lookup', 'placestory'],
-    ['compare-change', 'compare', 'dashboards', 'trends'],
-    ['action-center', 'act', 'assist', 'officials'],
-    ['research-accountability', 'lenses', 'hope', 'works', 'history', 'accountability', 'money', 'policy'],
-    ['data-sources', 'data', 'layers', 'feedback', 'method', 'about', 'glossary']
-  ];
-  for (const group of expected) {
-    assert.match(source, new RegExp("id:'" + group[0] + "'"));
-    for (const section of group.slice(1)) assert.match(source, new RegExp("'" + section + "'"));
-  }
+  assert.match(source, /id:'everyday-view'/);
+  assert.match(source, /id:'research-view'/);
+  const expectedSections = ['lookup','placestory','act','assist','officials','compare','dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
+  for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   const mainSections = [...page.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]).filter(id => id !== 'settings');
-  const groupedSections = expected.flatMap(group => group.slice(1));
-  for (const section of mainSections) assert.ok(groupedSections.includes(section), `Existing section ${section} is not assigned to a destination.`);
+  for (const section of mainSections) assert.ok(expectedSections.includes(section), `Existing section ${section} is not assigned to an audience.`);
   assert.match(source, /function createHomeSearch\(\)/);
   assert.match(source, /function organizeDestinations\(\)/);
   assert.match(source, /function organizeReadout\(\)/);
@@ -90,6 +83,6 @@ test('ACS estimate reliability details remain available alongside the two-view e
 });
 test('ZIP profile hashes keep the everyday audience destination active', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /#zip-\\\\d\{5\}.*?everyday-view/);
+  assert.match(source, /#zip-\\d\{5\}.*?everyday-view/);
   assert.match(source, /sections\.includes\(hash\.slice\(1\)\)/);
 });
