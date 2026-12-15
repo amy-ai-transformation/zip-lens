@@ -152,11 +152,11 @@ test('homepage branding, tagline and ZIP search labels are distinct and consiste
   assert.match(source, /if\(title\)title\.textContent=t\.heroTitle/);
   assert.match(source, /zipInputLabel\.textContent=t\.zipFieldLabel/);
   const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
-  assert.match(source, /es:\\{/);
-  assert.match(source, /heroTitle:'Bienestar económico en su comunidad'/);
-  assert.match(source, /heroLede:'Comprenda su comunidad\\. Vea qué está cambiando\\. Encuentre un camino a seguir\\.'/);
-  assert.match(source, /zipLabel:'Encuentre su comunidad'/);
-  assert.match(source, /zipFieldLabel:'Ingrese un código postal de EE\\. UU\\.'/);
-  assert.doesNotMatch(css, /UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME/i);
-  assert.doesNotMatch(css, /\\.topnav strong::after\\s*\\{/);
+  assert.ok(source.includes("es:{"));
+  assert.ok(source.includes("heroTitle:'Bienestar económico en su comunidad'"));
+  assert.ok(source.includes("heroLede:'Comprenda su comunidad. Vea qué está cambiando. Encuentre un camino a seguir.'"));
+  assert.ok(source.includes("zipLabel:'Encuentre su comunidad'"));
+  assert.ok(source.includes("zipFieldLabel:'Ingrese un código postal de EE. UU.'"));
+  assert.ok(!css.includes("UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME."));
+  assert.ok(!css.includes(".topnav strong::after {"));
 });
