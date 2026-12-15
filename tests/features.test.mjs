@@ -36,10 +36,12 @@ test('analytics are off by default and only accept a plain site code', () => {
   assert.ok(!full.includes('goatcounter.com'));
 });
 
-test('the published build hosts its own fonts', () => {
-  const local = buildPage(template, zips, map, { ...site, fonts: 'local' });
-  assert.ok(!/fonts\.googleapis|fonts\.gstatic/.test(local));
-  assert.match(local, /url\(fonts\/dm-sans-latin-400-normal\.woff2\)/);
+test('the published build retains the selected Source Serif 4 and Inter web fonts', () => {
+  const page = buildPage(template, zips, map, site);
+  assert.match(page, /fonts\\.googleapis\\.com\\/css2\\?family=Inter/);
+  assert.match(page, /family=Inter:[^&]*&family=Source\\+Serif\\+4/);
+  assert.match(page, /--font-display:'Source Serif 4'/);
+  assert.match(page, /--font-body:'Inter'/);
 });
 
 test('every outside link in the new sections is on the verified list', () => {
