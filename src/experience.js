@@ -11,8 +11,10 @@
     {id:'data-methods',title:{en:'Data & Methodology',es:'Datos y metodología'},sections:['data','layers','method','glossary','faq','accessibility','feedback','about']}
   ];
   const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
+  const communityOnlySections=['assist'];
   function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
   function isResearchOnly(id){return researchOnlySections.includes(id);}
+  function isCommunityOnly(id){return communityOnlySections.includes(id);}
   function destinationIsVisible(item){return item.sections.some(id=>!isResearchOnly(id)||currentView()==='research');}
   function applyView(){
     const research=currentView()==='research';
@@ -22,6 +24,12 @@
       if(!section)return;
       const container=section.closest('details.zl-section-accordion')||section;
       container.hidden=!research;
+    });
+    communityOnlySections.forEach(id=>{
+      const section=document.getElementById(id);
+      if(!section)return;
+      const container=section.closest('details.zl-section-accordion')||section;
+      container.hidden=research;
     });
     destinations.forEach(item=>{
       const wrapper=document.getElementById(item.id);
@@ -41,7 +49,7 @@
     const currentHash=decodeURIComponent((window.location.hash||'').slice(1));
     const hashDestination=destinations.find(item=>item.id===currentHash);
     const destinationWillBeHidden=hashDestination&&!hashDestination.sections.some(id=>!isResearchOnly(id));
-    if(nextView==='community'&&(isResearchOnly(currentHash)||destinationWillBeHidden)){
+    if((nextView==='community'&&(isResearchOnly(currentHash)||destinationWillBeHidden))||(nextView==='research'&&isCommunityOnly(currentHash))){
       window.history.replaceState(null,'','#community-overview');
     }
     document.documentElement.dataset.zlView=nextView;
@@ -321,6 +329,7 @@
     if(!id)return;
     const deepLinkDestination=destinations.find(item=>item.id===id);
     if((isResearchOnly(id)||(deepLinkDestination&&!destinationIsVisible(deepLinkDestination)))&&currentView()==='community')setView('research');
+    if(isCommunityOnly(id)&&currentView()==='research')setView('community');
     const target=document.getElementById(id);
     const details=target?.closest('details.zl-section-accordion');
     if(details)details.open=true;
