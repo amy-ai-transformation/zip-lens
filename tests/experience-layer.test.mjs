@@ -23,7 +23,7 @@ test('the redesign separates everyday and research audiences while preserving ev
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   const expectedDestinations = ['community-overview','compare-change','action-center','research-accountability','data-sources'];
   for (const destination of expectedDestinations) assert.match(source, new RegExp("id:'" + destination + "'"));
-  const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','lenses','hope','works','history','accountability','money','policy','data','layers','feedback','method','about','glossary'];
+  const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','faq','accessibility','feedback','about','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
   for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   const mainSections = [...page.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]).filter(id => id !== 'settings');
@@ -128,4 +128,17 @@ test('the fixed upstream image-size override is locked and enforced by CI', () =
   assert.equal(lock.packages['node_modules/image-size'].version, '2.1.0');
   assert.match(workflow, /npm audit --audit-level=high/);
   assert.match(workflow, /npm ls image-size/);
+});
+
+
+test('community visitors can reach the FAQ, accessibility guidance, feedback and About without entering Research View', () => {
+  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
+  assert.match(source, /id:'visitor-help'.*?sections:\['faq','accessibility','feedback','about'\]/s);
+  assert.doesNotMatch(source, /const researchOnlySections=\[[^\]]*'faq'[^\]]*\]/);
+  assert.doesNotMatch(source, /const researchOnlySections=\[[^\]]*'accessibility'[^\]]*\]/);
+  for (const id of ['faq','accessibility']) assert.match(page, new RegExp('<section id="' + id + '"'));
+  assert.match(page, /Full screen-reader and assistive-technology testing is still in progress/);
+  assert.match(page, /href="#faq"/);
+  assert.match(page, /href="#accessibility"/);
 });
