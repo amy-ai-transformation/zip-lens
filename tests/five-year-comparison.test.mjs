@@ -231,3 +231,14 @@ test('ACS MOE aggregation and independent-ratio helpers validate their inputs', 
   assert.equal(moeIndependentRatio(10, 1, 0, 2), null);
   assert.equal(moeIndependentRatio(10, null, 5, 2), null);
 });
+
+
+test('five-year comparison states that the dataset is unpublished without inventing estimates', () => {
+  const source = readFileSync(new URL('../src/comparison.js', import.meta.url), 'utf8');
+  assert.match(source, /Comparison dataset is not published yet/);
+  assert.match(source, /No estimates have been invented/);
+  assert.match(source, /separate Census download and review/);
+  assert.match(source, /2015–2019 with 2020–2024/);
+  assert.match(source, /R-CPI-U-RS inflation research series/);
+  assert.match(source, /https:\/\/www\.bls\.gov\/cpi\/research-series\/r-cpi-u-rs-home\.htm/);
+});
