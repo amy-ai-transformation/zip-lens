@@ -222,8 +222,8 @@
         if(firstControl)firstControl.focus({preventScroll:true});
       });
       details.addEventListener('toggle',()=>shortcut.setAttribute('aria-expanded',String(details.open)));
-      const anchor=document.getElementById('zl-view-switcher')||hero.querySelector('.lede');
-      if(anchor)anchor.insertAdjacentElement('afterend',shortcut);
+      const topNavigation=hero.querySelector('.topnav');
+      if(topNavigation)topNavigation.insertAdjacentElement('afterend',shortcut);
       else hero.insertBefore(shortcut,hero.firstChild);
     }
   }
