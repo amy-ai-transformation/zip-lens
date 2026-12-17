@@ -139,3 +139,10 @@ test('national lookup does not exclude valid Tallahassee ZCTAs from the national
   assert.equal(tallahasseeSamples.length, 1, 'Tallahassee should appear once in the sample collection.');
   assert.equal(tallahasseeSamples[0].z, '32304');
 });
+
+test('unmatched postal ZIPs are explained without suggesting a substituted Census geography', () => {
+  const template = read('src/index.template.html');
+  assert.match(template, /does not have a matching Census ZIP Code Tabulation Area \(ZCTA\)/);
+  assert.match(template, /Postal ZIP codes and Census ZCTAs are different geographies/);
+  assert.match(template, /No nearby ZIP code has been substituted/);
+});
