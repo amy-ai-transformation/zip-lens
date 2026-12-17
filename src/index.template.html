@@ -351,6 +351,7 @@ button.drow { cursor: pointer; }
 .community-guide-method h3{margin-top:0}
 @media(max-width:900px){.community-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.community-guide-grid{grid-template-columns:1fr}}
+:root[data-reduce-motion="true"] *,:root[data-reduce-motion="true"] *::before,:root[data-reduce-motion="true"] *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 </style>
 </style>
 
@@ -428,6 +429,8 @@ button.drow { cursor: pointer; }
       <select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select></div>
     <div class="ctl"><label class="lab" for="size" data-i18n="size_label">Text size</label>
       <select id="size"><option value="16">Standard</option><option value="19">Large</option><option value="22">Extra large</option></select></div>
+    <div class="ctl"><label class="lab" for="reduceMotion">Motion</label>
+      <label><input id="reduceMotion" type="checkbox"> Reduce motion</label></div>
     <div class="ctl"><label class="lab" for="lang" data-i18n="lang_label">Language</label>
       <select id="lang"><option value="en">English</option><option value="es">Español (borrador)</option></select></div>
     <div class="ctl"><span class="lab">New here?</span>
@@ -3277,10 +3280,16 @@ new MutationObserver(queueTables).observe(document.body, {childList: true, subtr
 window.addEventListener('resize', queueTables);
 
 try {
-  const th = localStorage.getItem('zl-theme'), sz = localStorage.getItem('zl-size');
+  const th = localStorage.getItem('zl-theme'), sz = localStorage.getItem('zl-size'), rm = localStorage.getItem('zl-reduce-motion');
   if (th) { document.documentElement.setAttribute('data-theme', th); document.getElementById('theme').value = th; }
   if (sz) { document.documentElement.style.setProperty('--fs', sz + 'px'); document.getElementById('size').value = sz; }
+  if (rm === 'true') { document.documentElement.setAttribute('data-reduce-motion','true'); document.getElementById('reduceMotion').checked = true; }
 } catch (e) {}
+document.getElementById('reduceMotion').addEventListener('change', e => {
+  if (e.target.checked) document.documentElement.setAttribute('data-reduce-motion','true');
+  else document.documentElement.removeAttribute('data-reduce-motion');
+  try { localStorage.setItem('zl-reduce-motion', String(e.target.checked)); } catch (err) {}
+});
 if (!document.documentElement.getAttribute('data-theme')) document.getElementById('theme').value = (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 
 document.getElementById('srcs').innerHTML = SRCS.map(s => '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>').join('');
