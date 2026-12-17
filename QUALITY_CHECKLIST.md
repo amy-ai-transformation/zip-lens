@@ -29,7 +29,8 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 ## Functionality (5)
 
 - [~] Every button and link works — Chromium smoke tests cover the two-view selector, key navigation, Help & About and ZIP search; full link/button inventory remains.
-- [~] Search and input validation — successful sample ZIP lookup is browser-tested. PR #32 removes two hard-coded exclusions for ZCTAs present in the national shard and adds regression coverage; the new tests have not yet been run in CI. Invalid syntax, unmatched postal ZIPs, missing shards, network failures and national boundary cases still need manual review.
+- [~] Search and input validation — successful sample ZIP lookup is browser-tested. PR #32 removes two hard-coded exclusions for ZCTAs present in the national shard, adds regression coverage, and clarifies unmatched postal ZIPs. The first CI run exposed two outdated assertions; those assertions have been corrected, and the latest revision is awaiting validation. Invalid syntax, unmatched postal ZIPs, missing shards, network failures and national boundary cases still need manual review.
+- [~] Sample comparison integrity — one Tallahassee example remains; the 18 curated ZIP areas are explicitly described as examples, not a statistically representative national sample. Review the selection and source completeness before treating the comparisons as research findings.
 - [~] No broken pages or images — main routes load in Chromium; a complete link, route and asset check remains.
 - [~] Helpful error messages — live search status is present; all failure states need review.
 - [x] Automated feature baseline — 87 automated tests passed, and browser checks cover view switching, navigation, a sample ZIP lookup, keyboard skip link and mobile-width overflow. Not all features have end-to-end coverage.
