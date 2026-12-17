@@ -1942,7 +1942,7 @@ function renderMap() {
   }).join('') + extraDot();
   const key = [1, 2, 3, 4, 5].map(i => '<span><i class="sq" style="background:var(--seq' + i + ')"></i>' + BINLAB[i] + '</span>').join('');
   document.getElementById('mapbox').innerHTML =
-    '<h3>Where the 18 selected example ZIP areas are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The sample includes one Tallahassee ZIP. Other ZIP codes can be looked up separately.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
+    '<h3>Where the 18 selected example ZIP areas are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">These 18 ZIP areas are selected examples for exploration, not a statistically representative sample of the United States. Dot color shows the poverty-rate band. Select a dot to open its profile. The examples include one Tallahassee ZIP. Look up other ZIP codes separately.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
     '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of 18 selected example ZIP areas, colored by poverty rate">' + baseMap() + dots + '</svg>' +
     '<div class="legend">' + key + '<span><i style="background:var(--viz-orange)"></i>Selected</span></div>';
 }
@@ -1964,7 +1964,7 @@ function renderScatter() {
   }).join('');
   const btns = MEAS.map(x => '<button class="btn" type="button" data-ym="' + x.k + '" aria-pressed="' + (x.k === ymeas) + '">' + x.name + '</button>').join('');
   document.getElementById('scatter').innerHTML =
-    '<h3>Poverty and ' + m.name.toLowerCase() + '</h3><p class="sub">Each dot is one of the 18 sample ZIPs with CDC data' + (MINE.length ? ', or a ZIP you added (dark outline)' : '') + '. Vertical axis: ' + m.def.toLowerCase() + '.</p>' +
+    '<h3>Poverty and ' + m.name.toLowerCase() + '</h3><p class="sub">Each dot is one of the 18 selected example ZIP areas with CDC data' + (MINE.length ? ', or a ZIP you added (dark outline)' : '') + '. Vertical axis: ' + m.def.toLowerCase() + '.</p>' +
     '<div class="toggle" role="group" aria-label="Measure">' + btns + '</div>' +
     '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Scatter plot of poverty rate against ' + m.name.toLowerCase() + '">' + g + dots + '</svg>' +
     '<p class="small"><b>r = ' + r.toFixed(2) + '</b> across ' + pts.length + ' ZIPs: ' + strength + ' in this sample.</p>' +
@@ -2545,7 +2545,7 @@ function dashModel() {
       return {d, x, ex, tip, i};
     });
     return {
-      title: m.name + ', ranked across the sample ZIP codes' + (MINE.length ? ' and yours' : ''),
+      title: m.name + ', ranked across the selected example ZIP areas' + (MINE.length ? ' and yours' : ''),
       lead: m.def + ' Pick another measure below. The thin line shows the ' + term('margin of error') + ' where the source gives one. Bars start at zero. Longer means higher, not better or worse.',
       controls: '<div class="chipbtns" role="group" aria-label="Measure">' + DM.map(k => '<button class="btn" type="button" data-dm="' + k.k + '" aria-pressed="' + (k.k === dm) + '">' + k.name + '</button>').join('') + '</div>',
       legend: '<span><i style="background:var(--viz-bar)"></i>Estimate</span><span><i style="background:var(--viz-orange)"></i>Selected ZIP</span><span><i class="w"></i>Margin of error</span>',
