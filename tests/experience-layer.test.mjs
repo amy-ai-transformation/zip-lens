@@ -23,7 +23,7 @@ test('the redesign separates everyday and research audiences while preserving ev
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   const expectedDestinations = ['community-overview','compare-change','action-center','research-evidence','data-methods'];
   for (const destination of expectedDestinations) assert.match(source, new RegExp("id:'" + destination + "'"));
-  const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','faq','accessibility','feedback','about','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
+  const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','faq','accessibility','feedback','about','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary','community-guide'];
   for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   const mainSections = [...page.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]).filter(id => id !== 'settings');
