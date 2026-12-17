@@ -29,7 +29,7 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 ## Functionality (5)
 
 - [~] Every button and link works — Chromium smoke tests cover the two-view selector, key navigation, Help & About and ZIP search; full link/button inventory remains.
-- [~] Search and input validation — successful sample ZIP lookup is browser-tested; invalid, unavailable and boundary cases still need manual review.
+- [~] Search and input validation — successful sample ZIP lookup is browser-tested. PR #32 removes two hard-coded exclusions for ZCTAs present in the national shard and adds regression coverage; the new tests have not yet been run in CI. Invalid syntax, unmatched postal ZIPs, missing shards, network failures and national boundary cases still need manual review.
 - [~] No broken pages or images — main routes load in Chromium; a complete link, route and asset check remains.
 - [~] Helpful error messages — live search status is present; all failure states need review.
 - [x] Automated feature baseline — 87 automated tests passed, and browser checks cover view switching, navigation, a sample ZIP lookup, keyboard skip link and mobile-width overflow. Not all features have end-to-end coverage.
@@ -71,12 +71,13 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 
 ## Review record
 
-- Latest reviewed redesign branch: `redesign/two-experience-review`.
-- Latest validated design/security commit: `7047046a969b898326a719e2623a21cd49b32187`.
-- Validation run: [GitHub Actions run 49429915128](https://github.com/amy-ai-transformation/zip-lens/actions/runs/49429915128) — 87 tests passed, zero failed; production build completed; dependency audit reported zero advisories; Chromium interaction and axe checks passed.
-- Browser evidence: Community View passed axe with light, dark and high-contrast themes at 22px text; Research & Academic View passed axe; view switching, navigation, ZIP lookup, skip link and 390px responsive width passed.
+- Current product review branch: `product/structured-civic-atlas`; draft [PR #32](https://github.com/amy-ai-transformation/zip-lens/pull/32).
+- Current branch changes: removes the hard-coded lookup exclusions for 32305 and 32312; adds regression tests for those national ZCTA records, the single Tallahassee sample, and transparent unmatched-ZIP messaging; adds `PRODUCT_BLUEPRINT.md`.
+- Validation status for PR #32: not yet confirmed. Do not describe the new tests, build, browser checks or accessibility scans as passing until a workflow run for this branch has completed and its results have been inspected.
+- Historical validation: redesign commit `7047046a969b898326a719e2623a21cd49b32187` was previously reported with 87 passing tests, a successful production build, dependency audit, Chromium interaction checks and axe scans. This is historical evidence for that commit, not validation of PR #32.
+- Historical browser evidence: Community View axe scans with light, dark and high-contrast themes at 22px text; Research & Academic View axe scan; view switching, navigation, ZIP lookup, skip link and 390px responsive width.
 - Security: `image-size@2.1.0` is the upstream override. PR #28's `image-size-next` fork was not adopted.
-- Live site: unchanged. No merge, main-branch change or deployment occurred.
-- Next priority: manual cross-browser, real-device, keyboard-only, screen-reader and magnification review; complete a repository/history secret scan before release.
+- Live site: no merge to `main` or deployment has been made for PR #32.
+- Next priority: run and inspect CI for PR #32; audit the national ZCTA shards and geography resolver; manual cross-browser, real-device, keyboard-only, screen-reader and magnification review; complete a repository/history secret scan before release.
 
 Update this file whenever a checklist item is tested. Record the date, browser/device or assistive technology, result, and any follow-up issue. Only change an item to [x] when the stated requirement has actually been verified.
