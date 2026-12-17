@@ -1979,3 +1979,15 @@ details[open] > summary .zl-disclosure-hint {
   .zl-disclosure-hint { font-size:.74rem; padding:5px 7px; }
   details > summary::after { flex-basis:28px; width:28px; height:28px; margin-left:6px; }
 }
+
+
+/* High-contrast mode: keep search labels and research kickers bright on black. */
+:root[data-theme="contrast"] #zl-zip-label,
+:root[data-theme="contrast"] #zl-example-label,
+:root[data-theme="contrast"] #zl-coverage-label,
+:root[data-theme="contrast"] label[for="zipin"] {
+  color:#FFFFFF !important;
+}
+:root[data-theme="contrast"] .zl-five-year-head > div > .zl-kicker {
+  color:#FFEB3B !important;
+}
