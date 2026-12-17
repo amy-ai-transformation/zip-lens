@@ -8,7 +8,7 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 - [~] Partially implemented or only partly verified.
 - [ ] Not yet verified or not yet complete.
 
-**Current assessment:** source review, automated tests, production build, Chromium interaction checks, responsive-width checks, and automated axe scans have run successfully on the redesign branch. These automated checks do not replace manual browser, real-device, screen-reader, magnification, or usability testing. Do not treat this checklist as a launch approval.
+**Current assessment (December 17, 2026):** GitHub Actions validation passed for the merged progressive-discovery and Community View evidence updates, including unit tests, production build, dependency security gate, Chromium interaction checks, and automated accessibility checks. The publication workflow also passed. These automated checks do not replace manual browser, real-device, screen-reader, magnification, or usability testing. Do not treat this checklist as a launch approval.
 
 ## Design and presentation (5)
 
@@ -29,11 +29,11 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 ## Functionality (5)
 
 - [~] Every button and link works — Chromium smoke tests cover the two-view selector, key navigation, Help & About and ZIP search; full link/button inventory remains.
-- [~] Search and input validation — successful sample ZIP lookup is browser-tested. PR #32 removes two hard-coded exclusions for ZCTAs present in the national shard, adds regression coverage, and clarifies unmatched postal ZIPs. The first CI run exposed two outdated assertions; those assertions have been corrected, and the latest revision is awaiting validation. Invalid syntax, unmatched postal ZIPs, missing shards, network failures and national boundary cases still need manual review.
+- [~] Search and input validation — PR #32 is merged. It removes hard-coded exclusions for ZCTAs present in the national shard and clarifies unmatched postal ZIPs without substituting a nearby geography. Automated regression coverage is in place. Invalid syntax, unmatched postal ZIPs, missing shards, network failures and national boundary cases still need manual review.
 - [~] Sample comparison integrity — one Tallahassee example remains; the 18 curated ZIP areas are explicitly described as examples, not a statistically representative national sample. Review the selection and source completeness before treating the comparisons as research findings.
 - [~] No broken pages or images — main routes load in Chromium; a complete link, route and asset check remains.
 - [~] Helpful error messages — live search status is present; all failure states need review.
-- [x] Automated feature baseline — 87 automated tests passed, and browser checks cover view switching, navigation, a sample ZIP lookup, keyboard skip link and mobile-width overflow. Not all features have end-to-end coverage.
+- [x] Automated feature baseline — the latest merged product update passed the repository validation workflow, including unit tests, production build, dependency security gate, Chromium interactions and automated accessibility checks. Not all features have end-to-end coverage.
 
 ## Trust and transparency (5)
 
@@ -47,7 +47,7 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 
 - [x] HTTPS enabled — the GitHub Pages live address uses HTTPS.
 - [ ] Mobile performance checked — collect real performance measurements; do not infer speed from a successful build.
-- [~] SEO metadata and page descriptions — title, description, canonical URL, indexing and social metadata were added on the redesign branch; verify the generated page and published result.
+- [~] SEO metadata and page descriptions — title, description, canonical URL, indexing and social metadata are present in the site source; verify the generated page and published result.
 - [x] Dependency security audit — the redesign pins the transitive `image-size` dependency to upstream `2.1.0`, avoiding PR #28's community fork. Latest `npm audit` reports 0 info, 0 low, 0 moderate, 0 high and 0 critical advisories; CI fails on high-severity findings. A separate repository/history secret review remains outstanding.
 - [x] Automated tests and GitHub Actions — latest validation passed 87 tests, completed the production build, verified the dependency override, and passed Chromium interaction and axe scans.
 - [ ] No exposed credentials or sensitive information — complete repository, history, workflow and generated-output secret review.
@@ -72,13 +72,11 @@ This is the release gate for Zip Lens. A feature is not complete merely because 
 
 ## Review record
 
-- Current product review branch: `product/structured-civic-atlas`; draft [PR #32](https://github.com/amy-ai-transformation/zip-lens/pull/32).
-- Current branch changes: removes the hard-coded lookup exclusions for 32305 and 32312; adds regression tests for those national ZCTA records, the single Tallahassee sample, and transparent unmatched-ZIP messaging; adds `PRODUCT_BLUEPRINT.md`.
-- Validation status for PR #32: the first CI run passed dependency installation, the dependency security gate and the upstream `image-size` version check, then failed two tests that still asserted the old blocked-ZIP behavior and old unmatched-ZIP wording. Those stale assertions have since been updated in later commits. A fresh CI result for the latest head is still pending; do not describe tests, build, browser checks or accessibility scans as passing until the latest revision has been validated.
-- Historical validation: redesign commit `7047046a969b898326a719e2623a21cd49b32187` was previously reported with 87 passing tests, a successful production build, dependency audit, Chromium interaction checks and axe scans. This is historical evidence for that commit, not validation of PR #32.
-- Historical browser evidence: Community View axe scans with light, dark and high-contrast themes at 22px text; Research & Academic View axe scan; view switching, navigation, ZIP lookup, skip link and 390px responsive width.
-- Security: `image-size@2.1.0` is the upstream override. PR #28's `image-size-next` fork was not adopted.
-- Live site: no merge to `main` or deployment has been made for PR #32.
-- Next priority: run and inspect CI for PR #32; audit the national ZCTA shards and geography resolver; manual cross-browser, real-device, keyboard-only, screen-reader and magnification review; complete a repository/history secret scan before release.
+- Product foundation: Civic Data Atlas redesign and national ZCTA coverage correction are merged to `main` (PRs #31 and #32).
+- December 17, 2026 updates: [PR #37](https://github.com/amy-ai-transformation/zip-lens/pull/37) merged the three-level discovery pathway; [PR #38](https://github.com/amy-ai-transformation/zip-lens/pull/38) made plain-language trends and evidence available in Community View.
+- Validation: GitHub Actions validation and refresh/publication workflows passed for PR #37 and PR #38. The validation workflow includes unit tests, production build, dependency security checks, Chromium browser interactions and automated accessibility checks.
+- ACS reliability: the community profile includes an expandable estimate-reliability explanation with MOE, 90% interval and CV where data permit. Missing estimates or MOEs remain unavailable; top-coded measures are not presented as precise values.
+- Outstanding manual checks: keyboard-only review, screen-reader testing with NVDA/JAWS/VoiceOver/TalkBack, magnification, cross-browser and real-device testing, performance measurement, and complete secret/history review.
+- No internal product blueprint or private planning documents are published in this public repository.
 
 Update this file whenever a checklist item is tested. Record the date, browser/device or assistive technology, result, and any follow-up issue. Only change an item to [x] when the stated requirement has actually been verified.
