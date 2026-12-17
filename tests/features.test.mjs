@@ -125,3 +125,32 @@ test('new place entries name their sources and say what they do not cover', () =
     assert.ok(!/wikipedia/i.test(block), id + ' cites Wikipedia');
   }
 });
+
+
+test('national lookup does not exclude valid Tallahassee ZCTAs from the national shard', () => {
+  const template = read('src/index.template.html');
+  const shard = JSON.parse(read('data/zcta/323.json'));
+  const samples = JSON.parse(read('data/zips.json')).zips;
+  assert.doesNotMatch(template, /BLOCKED_ZIPS/);
+  for (const zip of ['32305', '32312']) {
+    assert.ok(shard.z[zip], zip + ' should remain available through the national ZCTA lookup data.');
+  }
+  const tallahasseeSamples = samples.filter(row => row.place === 'Tallahassee, FL');
+  assert.equal(tallahasseeSamples.length, 1, 'Tallahassee should appear once in the sample collection.');
+  assert.equal(tallahasseeSamples[0].z, '32304');
+});
+
+test('unmatched postal ZIPs are explained without suggesting a substituted Census geography', () => {
+  const template = read('src/index.template.html');
+  assert.match(template, /does not have a matching Census ZIP Code Tabulation Area \(ZCTA\)/);
+  assert.match(template, /Postal ZIP codes and Census ZCTAs are different geographies/);
+  assert.match(template, /No nearby ZIP code has been substituted/);
+});
+
+test('sample ZIP comparisons are clearly labeled as curated examples, not a national sample', () => {
+  const template = read('src/index.template.html');
+  const experience = read('src/experience.js');
+  assert.match(template, /selected examples for exploration, not a statistically representative sample of the United States/);
+  assert.match(template, /18 selected example ZIP areas/);
+  assert.match(experience, /not a statistically representative sample of the country/);
+});

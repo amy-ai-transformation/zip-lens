@@ -169,5 +169,6 @@ test('all ZIPs: the page looks up a ZIP outside the sample and shows it', async 
   assert.doesNotMatch(el('tbl').innerHTML, /data-z="62702"/);
   vm.runInContext("lookup('62799')", ctx);
   await new Promise(r => setTimeout(r, 20));
-  assert.match(el('msg').textContent, /62799 has no Census ZIP area/);
+  assert.match(el('msg').textContent, /62799 does not have a matching Census ZIP Code Tabulation Area \(ZCTA\)/);
+  assert.match(el('msg').textContent, /No nearby ZIP code has been substituted/);
 });

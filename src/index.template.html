@@ -322,6 +322,21 @@ button.drow { cursor: pointer; }
   #hmap svg g[data-h] { transform-box: fill-box; transform-origin: center; transform: scale(1.5); }
   #scatter svg .gtxt { font-size: 22px; }
 }
+/* Plain-language start-here navigation and project mission */
+.start-here { display:grid; gap:18px; }
+.start-here .head { display:grid; gap:8px; max-width:70ch; }
+.start-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.start-card { display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-height:190px; padding:18px; border:1px solid var(--line-strong); border-radius:14px; background:var(--surface); text-decoration:none; transition:transform .16s ease,border-color .16s ease,background .16s ease; }
+.start-card:hover { transform:translateY(-2px); border-color:var(--focus); background:var(--surface-2); color:var(--ink); }
+.start-card strong { font-size:1.05rem; color:var(--ink); }
+.start-card > span:not(.start-icon):not(.start-link) { color:var(--muted); font-size:.9rem; }
+.start-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:var(--surface-2); color:var(--violet); font-size:1.45rem; }
+.start-link { margin-top:auto; color:var(--focus); font-weight:700; font-size:.9rem; }
+.mission-intro { display:grid; gap:12px; max-width:82ch; }
+.mission-intro p { max-width:76ch; }
+.mission-intro a { font-weight:700; }
+@media(max-width:850px) { .start-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .start-grid { grid-template-columns:1fr; } .start-card { min-height:0; } }
 </style>
 
 <a class="skip" href="#lookup">Skip to the lookup</a>
@@ -368,6 +383,20 @@ button.drow { cursor: pointer; }
       <span class="chip">No account, no personal data</span>
     </div>
     <p class="small muted" style="margin-top:12px">The release year identifies when a source dataset was published; it is not the date this page was last refreshed. Built by Amy Smith. <a href="https://www.linkedin.com/in/amy-smithfl2026" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/amy-ai-transformation" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
+<section class="start-here" aria-labelledby="start-title">
+  <div class="head">
+    <p class="eyebrow">A good place to begin</p>
+    <h2 id="start-title">What would you like to do?</h2>
+    <p>Start with a simple question. You can explore the details whenever you’re ready.</p>
+  </div>
+  <div class="start-grid">
+    <a class="start-card" href="#lookup"><span class="start-icon" aria-hidden="true">⌕</span><strong>Explore my community</strong><span>Enter a ZIP code to see local economic and health indicators.</span><span class="start-link">Find a community →</span></a>
+    <a class="start-card" href="#compare"><span class="start-icon" aria-hidden="true">⇄</span><strong>Compare places</strong><span>Look at differences between communities and understand the limits of comparisons.</span><span class="start-link">Compare communities →</span></a>
+    <a class="start-card" href="#assist"><span class="start-icon" aria-hidden="true">♡</span><strong>Find help and resources</strong><span>Explore assistance, education, career and community resources.</span><span class="start-link">See resources →</span></a>
+    <a class="start-card" href="#data"><span class="start-icon" aria-hidden="true">▤</span><strong>Understand the evidence</strong><span>Explore public sources, research, definitions and how the numbers are measured.</span><span class="start-link">Explore the evidence →</span></a>
   </div>
 </section>
 
@@ -868,6 +897,16 @@ button.drow { cursor: pointer; }
 
 <section id="about">
   <div class="head">
+    <p class="eyebrow">The purpose behind the project</p>
+    <h2>Why we built Zip Lens</h2>
+    <p>Community information should be understandable and useful—not locked behind technical language or complicated dashboards.</p>
+  </div>
+  <div class="panel mission-intro">
+    <p>Zip Lens brings public data, research and practical resources together to help people understand the conditions shaping their communities, see what is changing and explore possible next steps. It is built around a simple belief: people deserve clear information, honest explanations of what the numbers can and cannot tell us, and easier ways to find knowledge and opportunity.</p>
+    <p>This is an independent project inspired by a commitment to accessible learning and public-interest information. It is not affiliated with or endorsed by PBS or any government agency, nonprofit, university or other institution.</p>
+    <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/#about" target="_blank" rel="noopener">Learn about the founder and the wider project vision →</a></p>
+  </div>
+  <div class="head">
     <h2 data-i18n="sec_about">About, privacy and disclaimer</h2>
     <p>Plain words about what this is, what it does with your information, and what it cannot do for you.</p>
   </div>
@@ -983,7 +1022,6 @@ const COLORBIN = p => p < 10 ? 1 : p < 20 ? 2 : p < 30 ? 3 : p < 40 ? 4 : 5;
 const BINLAB = ['', 'under 10%', '10% to 19%', '20% to 29%', '30% to 39%', '40% or more'];
 
 let sel = '32304', role = 'self', lens = 'live', lang = 'en';
-const BLOCKED_ZIPS = new Set(['32305', '32312']);
 let sortKey = 'pov', sortDir = -1, ymeas = 'mh', tview = 'chart';
 let hsel = 'h6', era = 'all', lensSel = 'mental', dfilter = 'all', dq = '';
 
@@ -1943,8 +1981,8 @@ function renderMap() {
   }).join('') + extraDot();
   const key = [1, 2, 3, 4, 5].map(i => '<span><i class="sq" style="background:var(--seq' + i + ')"></i>' + BINLAB[i] + '</span>').join('');
   document.getElementById('mapbox').innerHTML =
-    '<h3>Where the 18 sample ZIPs are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The sample includes one Tallahassee ZIP. Other ZIP codes can be looked up separately.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
-    '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of the 18 sample ZIP codes, colored by poverty rate">' + baseMap() + dots + '</svg>' +
+    '<h3>Where the 18 selected example ZIP areas are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">These 18 ZIP areas are selected examples for exploration, not a statistically representative sample of the United States. Dot color shows the poverty-rate band. Select a dot to open its profile. The examples include one Tallahassee ZIP. Look up other ZIP codes separately.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
+    '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of 18 selected example ZIP areas, colored by poverty rate">' + baseMap() + dots + '</svg>' +
     '<div class="legend">' + key + '<span><i style="background:var(--viz-orange)"></i>Selected</span></div>';
 }
 function renderScatter() {
@@ -1965,7 +2003,7 @@ function renderScatter() {
   }).join('');
   const btns = MEAS.map(x => '<button class="btn" type="button" data-ym="' + x.k + '" aria-pressed="' + (x.k === ymeas) + '">' + x.name + '</button>').join('');
   document.getElementById('scatter').innerHTML =
-    '<h3>Poverty and ' + m.name.toLowerCase() + '</h3><p class="sub">Each dot is one of the 18 sample ZIPs with CDC data' + (MINE.length ? ', or a ZIP you added (dark outline)' : '') + '. Vertical axis: ' + m.def.toLowerCase() + '.</p>' +
+    '<h3>Poverty and ' + m.name.toLowerCase() + '</h3><p class="sub">Each dot is one of the 18 selected example ZIP areas with CDC data' + (MINE.length ? ', or a ZIP you added (dark outline)' : '') + '. Vertical axis: ' + m.def.toLowerCase() + '.</p>' +
     '<div class="toggle" role="group" aria-label="Measure">' + btns + '</div>' +
     '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Scatter plot of poverty rate against ' + m.name.toLowerCase() + '">' + g + dots + '</svg>' +
     '<p class="small"><b>r = ' + r.toFixed(2) + '</b> across ' + pts.length + ' ZIPs: ' + strength + ' in this sample.</p>' +
@@ -2546,7 +2584,7 @@ function dashModel() {
       return {d, x, ex, tip, i};
     });
     return {
-      title: m.name + ', ranked across the sample ZIP codes' + (MINE.length ? ' and yours' : ''),
+      title: m.name + ', ranked across the selected example ZIP areas' + (MINE.length ? ' and yours' : ''),
       lead: m.def + ' Pick another measure below. The thin line shows the ' + term('margin of error') + ' where the source gives one. Bars start at zero. Longer means higher, not better or worse.',
       controls: '<div class="chipbtns" role="group" aria-label="Measure">' + DM.map(k => '<button class="btn" type="button" data-dm="' + k.k + '" aria-pressed="' + (k.k === dm) + '">' + k.name + '</button>').join('') + '</div>',
       legend: '<span><i style="background:var(--viz-bar)"></i>Estimate</span><span><i style="background:var(--viz-orange)"></i>Selected ZIP</span><span><i class="w"></i>Margin of error</span>',
@@ -3064,12 +3102,11 @@ function addExtra(z, f, row) {
 function lookup(v, fromHashLink) {
   const m = document.getElementById('msg');
   if (!/^\d{5}$/.test(v)) { m.textContent = 'Enter five digits.'; return; }
-  if (BLOCKED_ZIPS.has(v)) { m.textContent = 'This ZIP code is not included in Zip Lens.'; return; }
   if (BYZ[v]) { addMine(v); pick(v, fromHashLink); return; }
   m.textContent = 'Looking up ' + v + '...';
   loadZfile(v.slice(0, 3)).then(file => {
     const row = file.z && file.z[v];
-    if (!row) { m.textContent = v + ' has no Census ZIP area. Some ZIP codes cover only post office boxes or a single large building, so the Census does not publish figures for them. Try a nearby ZIP code.'; return; }
+    if (!row) { m.textContent = v + ' does not have a matching Census ZIP Code Tabulation Area (ZCTA) in the current dataset. Postal ZIP codes and Census ZCTAs are different geographies; some postal ZIPs, including PO-box or unique ZIPs, may not have a matching Census area. No nearby ZIP code has been substituted. You may try a nearby ZIP only if you want to explore that separate area.'; return; }
     addExtra(v, file.f, row);
     addMine(v);
     pick(v, fromHashLink);

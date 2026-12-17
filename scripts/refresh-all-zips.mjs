@@ -13,7 +13,7 @@
 // Output: data/zcta/meta.json, plus one file per first three digits of the ZIP code (data/zcta/323.json holds
 // 32301 to 32399). The page downloads only the one small file it needs. The key never leaves the GitHub job.
 //
-// The 20 sample ZIP codes keep their own, hand-checked entries in data/zips.json. These files add the rest.
+// The 18 curated example ZIP codes keep their own, hand-checked entries in data/zips.json. These files add the rest.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';

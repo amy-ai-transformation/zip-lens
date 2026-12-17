@@ -1707,7 +1707,7 @@ input[type=text],input[type=number],input[type=search],select,textarea {
   background:var(--atlas-navy); color:#FFF; border-color:var(--atlas-navy);
   box-shadow:inset 5px 0 0 var(--atlas-amber);
 }
-.zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#F3EFE5; }
+.zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
 .zl-section-accordion {
   border:1px solid var(--line); border-radius:2px; background:var(--surface);
 }
@@ -1751,6 +1751,24 @@ a { text-decoration-thickness:1px; text-underline-offset:4px; }
 .topnav strong::after { content:none !important; display:none !important; }
 
 
+/* Dark-theme start cards use opaque surfaces so their supporting copy keeps
+   readable contrast even when the surrounding section background changes. */
+:root[data-theme="dark"] .start-card {
+  background:#172D40 !important;
+  color:#FFFFFF !important;
+}
+:root[data-theme="dark"] .start-card strong,
+:root[data-theme="dark"] .start-card > span:not(.start-icon):not(.start-link) {
+  color:#FFFFFF !important;
+}
+:root[data-theme="dark"] .start-card .start-link {
+  color:#F0C16F !important;
+}
+:root[data-theme="dark"] .start-card .start-icon {
+  background:#243D4A;
+  color:#FFFFFF;
+}
+
 /* Dark-theme accessibility correction: keep search labels and section kickers readable
    against the dark Atlas surfaces in both audience views. */
 :root[data-theme="dark"] #zl-zip-label,
@@ -1773,8 +1791,8 @@ a { text-decoration-thickness:1px; text-underline-offset:4px; }
 
 /* COMMUNITY VIEW — warm, welcoming, larger reading surfaces and fewer competing details. */
 html[data-zl-view="community"] body {
-  background:#F3EFE5;
-  color:#172D40;
+  background:var(--bg);
+  color:var(--ink);
 }
 html[data-zl-view="community"] main.wrap {
   max-width:1120px;
@@ -1782,9 +1800,9 @@ html[data-zl-view="community"] main.wrap {
 }
 html[data-zl-view="community"] .zl-destination {
   padding:clamp(22px,3.5vw,38px);
-  background:#FFFFFF;
-  border:1px solid #D5CEC1;
-  border-top:6px solid #47766F;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:6px solid var(--atlas-green);
   border-radius:10px;
   box-shadow:0 8px 26px rgba(23,45,64,.07);
   gap:clamp(26px,4vw,42px);
@@ -1960,4 +1978,16 @@ details[open] > summary .zl-disclosure-hint {
 @media(max-width:640px) {
   .zl-disclosure-hint { font-size:.74rem; padding:5px 7px; }
   details > summary::after { flex-basis:28px; width:28px; height:28px; margin-left:6px; }
+}
+
+
+/* High-contrast mode: keep search labels and research kickers bright on black. */
+:root[data-theme="contrast"] #zl-zip-label,
+:root[data-theme="contrast"] #zl-example-label,
+:root[data-theme="contrast"] #zl-coverage-label,
+:root[data-theme="contrast"] label[for="zipin"] {
+  color:#FFFFFF !important;
+}
+:root[data-theme="contrast"] .zl-five-year-head > div > .zl-kicker {
+  color:#FFEB3B !important;
 }
