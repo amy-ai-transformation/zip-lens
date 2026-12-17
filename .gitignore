@@ -5,3 +5,23 @@ standalone/
 .DS_Store
 *.log
 .env
+
+# Local secrets and credentials
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Private working material — keep out of public repositories
+private/
+internal/
+research-notes/
+roadmap-private*
+PRODUCT_BLUEPRINT.md
+PRODUCT_CONTENT_MAP.md
+.claude/
+.vscode/
