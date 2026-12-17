@@ -3011,7 +3011,7 @@ function renderStory() {
   document.getElementById('storybody').innerHTML = '<h3 style="font-size:1.35rem">The story of ' + d.place + ' <small class="muted">' + d.z + '</small></h3>' +
     '<p class="small muted">' + (COUNTY[d.z] ? COUNTY[d.z] + '. ' : '') + 'These are the entries in this page’s history that the sources connect to this place. Each says what its sources do not cover.</p>' +
     (hs.length ? '<div class="shelf">' + hs.map(h => '<div class="panel tight"><div class="sublab">' + h.year + '</div><h3>' + h.title + '</h3><p class="small">' + h.zipNote + '</p><div class="row"><button class="btn" type="button" data-hgo="' + h.id + '">Read the entry in History</button></div></div>').join('') + '</div>'
-      : '<div class="note"><b>No entry is tied to this ZIP code yet.</b> The national entries in the History section still describe forces that reach every place, such as housing policy, labor law and the poor laws.</div>') +
+      : '<div class="note"><b>No local historical entries have been verified for this ZIP code yet.</b> The national History collection provides broader context about policies and events that have shaped communities across the country, including housing policy, labor laws and the history of public assistance. These entries offer historical context; they are not evidence that a particular event occurred in this ZIP code.</div>') +
     (d.note ? '<div class="note"><b>About this ZIP code’s numbers.</b> ' + d.note + '</div>' : '');
 }
 
