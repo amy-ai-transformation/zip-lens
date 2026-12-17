@@ -40,7 +40,7 @@ Designed for researchers, educators, analysts, journalists, and policy teams.
 - Methods, data dictionaries, release vintages, update dates, and known gaps.
 - Downloadable data with citations and machine-readable metadata.
 - No unsupported causal claims or false precision.
-- Research disability employment, accessible technology, inclusive hiring, accommodations, skills development, and program outcomes as connected but distinct topics.
+- Research disability employment, accessible technology, inclusive hiring, accommodations, skills development, and program outcomes as connected but distinct topics. Also examine how AI can become a bridge to economic participation for women, mid-career and older workers, workers of color, people facing intersecting barriers, and workers displaced or at risk of displacement. Treat these groups as diverse populations with skills and agency, not as deficit categories.
 
 ### 4. Shared product services
 Both views must use the same trusted underlying services:
@@ -107,6 +107,44 @@ Organize it into these connected tracks:
 
 Design the experience around user choice and accessibility: no disability disclosure required to browse; plain-language summaries; keyboard and screen-reader support; captions and transcripts; accessible document formats; adjustable text; clear contrast; and multiple ways to contact or use a service. Where a resource's accessibility has not been verified, say so rather than assuming it.
 
+### Cross-cutting research area: AI as a bridge to opportunity
+
+Zip Lens should investigate both sides of AI-driven economic change: displacement and task disruption, as well as augmentation, new work, entrepreneurship, productivity, accessibility, and pathways into better jobs. The product should ask not only who is exposed to AI, but who has access to tools, training, capital, mentorship, decision-making roles, and the new opportunities created around AI.
+
+Research and design this area around:
+
+1. **Women and mid-career transitions**
+   - Examine occupational segregation, the concentration of women in administrative and other highly exposed tasks, access to employer-provided AI tools and training, career breaks, caregiving constraints, age bias, and routes into AI-enabled work.
+   - Include mid-career and experienced women, career changers, returners, and women 50+, without treating age as a proxy for digital ability or willingness to learn.
+   - Show how professional judgment, domain expertise, communication, implementation, customer operations, process improvement, and ethical oversight can complement AI skills.
+
+2. **Workers of color and economic inclusion**
+   - Examine differences in occupational exposure, broadband/device access, AI awareness and use, training access, hiring outcomes, promotion, entrepreneurship, and representation in AI development and leadership.
+   - Where sample sizes and sources permit, examine Black, Hispanic/Latino, Asian, Native American, Pacific Islander, multiracial, and other populations with definitions stated by the source. Avoid treating people of color as one homogeneous group.
+   - Investigate barriers to capital, networks, procurement, and access to emerging technology markets without assuming that race alone explains outcomes.
+
+3. **Displaced workers and career changers**
+   - Map transferable skills from affected occupations to AI-complemented and growing occupations.
+   - Identify low-cost or no-cost AI literacy, practical project-based training, community college pathways, apprenticeships, workforce funding, and employer partnerships.
+   - Include realistic transition time, prerequisites, wages, local demand, and evidence of placement outcomes where available.
+
+4. **AI-enabled entrepreneurship and small business**
+   - Explore how AI tools can lower barriers to starting and operating small businesses, independent consulting, creative work, and community enterprises.
+   - Connect users to Small Business Development Centers, Women's Business Centers, Minority Business Development Agency resources, procurement readiness, mentoring, and responsible AI training.
+   - Distinguish access to a tool from access to customers, capital, contracts, and sustainable revenue.
+
+5. **Human expertise and AI complementarity**
+   - Highlight practical ways workers can use AI to extend—not erase—their existing expertise: research, analysis, writing, workflow improvement, service delivery, quality assurance, accessibility, and decision support.
+   - Teach critical evaluation, privacy, security, bias awareness, verification, and human accountability.
+   - Never imply that a short AI course alone guarantees a job, wage increase, promotion, or successful business.
+
+6. **Fair access and accountable adoption**
+   - Examine who receives employer training, access to paid learning time, AI tools, accommodations, and opportunities to shape workplace deployment.
+   - Track risks of discriminatory automated hiring, performance monitoring, and algorithmic decision-making.
+   - Separate measured outcomes from projections and vendor claims.
+
+The central design principle is **build a bridge, not a promise**: connect people's existing knowledge and experience to accessible tools, credible learning, real employers and customers, and measurable pathways. Do not imply AI automatically removes structural barriers or that every worker should become a programmer.
+
 ### Resource catalogue standard
 
 Every listed resource should record:
@@ -134,6 +172,8 @@ Do not scrape or publish personal information about service users. Do not rank p
 - Keep calculations, universes, confidence levels, and source definitions explicit.
 - Respect each dataset's native geography. Disability and employment measures may be available at different geographies and periods; do not force them into a ZIP-level profile when the source does not support it.
 - Keep person-level benefit, disability, accommodation, and service-use data out of the public product.
+- Disaggregate workforce and AI indicators only where source definitions and sample sizes support it; explain intersectional limitations and avoid ecological inference.
+- Distinguish AI exposure, automation potential, actual adoption, observed job loss, projected job growth, and measured wage or productivity outcomes.
 
 ## Quality and trust requirements
 
@@ -181,6 +221,9 @@ Every release should check:
 - Verify language and accessibility settings work consistently throughout the application.
 - Ensure responsive behavior across common phone, tablet, and desktop sizes.
 - Build the Disability, Accessibility & Inclusive Careers research collection and resource catalogue before attempting automated local-provider matching.
+- Add an AI, Work & Economic Mobility collection linking occupational exposure, skills, training access, inclusive hiring, entrepreneurship, and AI-complemented work.
+- Design pathways for women and experienced workers, workers of color, disabled workers, displaced workers, and people facing overlapping barriers, while preserving each group's distinct context.
+- Include human-centered AI literacy, transferable skills, and practical application—not only technical coding courses.
 - Prototype a resource finder that supports accessible filters and multiple service modes without requiring sensitive disclosure.
 
 ### Phase 4 — Validate and release
