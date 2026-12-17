@@ -1,38 +1,55 @@
 name: Build five-year comparison dataset
 
 on:
+  # Run once when this workflow is configured on main. Future runs can be started
+  # manually from Actions; no PR or non-main code can access the Census secret.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-comparison.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: five-year-comparison-review
+  cancel-in-progress: false
+
 jobs:
   build-comparison:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
+    # Use the same protected environment as the monthly Census refresh job.
+    # The secret value is provided to the process only and is never printed.
+    environment:
+      name: census-refresh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # actions/checkout v4, pinned
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node v4, pinned
         with:
           node-version: 20
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Run comparison methodology tests
+        run: node --test tests/five-year-comparison.test.mjs
       - name: Download and validate both ACS periods
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: |
           if [ -z "$CENSUS_API_KEY" ]; then
-            echo "::error title=Census API key missing::Add the CENSUS_API_KEY repository secret before running this workflow."
+            echo "::error title=Census API key missing::The census-refresh environment did not provide CENSUS_API_KEY."
             exit 1
           fi
           node scripts/build-five-year-comparison.mjs
       - name: Upload comparison dataset for review (does not publish or commit it)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@56b3c2f8a96a4f60b7fca1f36f8b2f4e1f5e0b3a # actions/upload-artifact v4, pinned
         with:
           name: zip-lens-five-year-comparison-review
           path: data/comparison/
