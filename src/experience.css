@@ -2049,3 +2049,17 @@ details[open] > summary .zl-disclosure-hint {
 :root[data-theme="contrast"] #zl-settings-details{background:#000;border:2px solid #fff}
 :root[data-theme="contrast"] #zl-settings-details>summary{color:#ffeb3b}
 @media(max-width:600px){#zl-settings-details{padding:12px}}
+
+
+/* Progressive discovery: one shared evidence base, three levels of depth. */
+.zl-discovery-pathways{margin:1.35rem auto 0;max-width:var(--content-width,1100px);padding:clamp(1rem,2.4vw,1.5rem);background:var(--paper,#f3efe5);color:var(--atlas-navy,#172d40);border:1px solid rgba(23,45,64,.16);border-radius:1rem}
+.zl-discovery-heading{margin:0 0 1rem;font-family:var(--font-heading,'Source Serif 4',Georgia,serif);font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.2}
+.zl-discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.zl-discovery-card{min-width:0;padding:1rem;background:#fff;border:1px solid rgba(23,45,64,.14);border-radius:.75rem;display:flex;flex-direction:column;align-items:flex-start}
+.zl-discovery-step{display:inline-block;margin-bottom:.5rem;color:var(--field-green,#47766f);font:700 .78rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em}
+.zl-discovery-card h3{margin:0 0 .45rem;font:700 1.08rem/1.25 Inter,system-ui,sans-serif;color:var(--atlas-navy,#172d40)}
+.zl-discovery-card p{margin:0 0 .85rem;line-height:1.5;flex:1}
+.zl-discovery-card a{font-weight:700;text-underline-offset:.18em;color:#244f4b}
+.zl-discovery-card a:focus-visible{outline:3px solid var(--research-amber,#d59a48);outline-offset:3px;border-radius:2px}
+@media(max-width:700px){.zl-discovery-grid{grid-template-columns:1fr}.zl-discovery-card{padding:.9rem}}
+@media(prefers-reduced-motion:reduce){.zl-discovery-card a{scroll-behavior:auto}}

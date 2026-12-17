@@ -196,6 +196,41 @@
     destinations.forEach(item=>{const wrapper=document.getElementById(item.id);if(wrapper)wrapper.setAttribute('aria-label',item.title[isSpanish()?'es':'en']);});
     updatePrimarySectionCopy();
   }
+  function createDiscoveryPathways(){
+    if(document.getElementById('zl-discovery-pathways'))return;
+    const panel=document.createElement('nav');
+    panel.id='zl-discovery-pathways';
+    panel.className='zl-discovery-pathways';
+    panel.setAttribute('aria-label',isSpanish()?'Formas de explorar Zip Lens':'Ways to explore Zip Lens');
+    const items=isSpanish()?[
+      {step:'01',title:'Comience con un resumen',body:'Vea los indicadores principales de su comunidad y lo que significan.',href:'#lookup',link:'Ver el resumen'},
+      {step:'02',title:'Explore la evidencia',body:'Compare comunidades, examine tendencias y conozca la evidencia detrás de las cifras.',href:'#compare',link:'Explorar la evidencia'},
+      {step:'03',title:'Investigue los detalles',body:'Consulte fuentes, definiciones, incertidumbre, métodos y limitaciones.',href:'#method',link:'Consultar métodos y fuentes'}
+    ]:[
+      {step:'01',title:'Start with a snapshot',body:'See key measures for a community and understand what they mean.',href:'#lookup',link:'View the snapshot'},
+      {step:'02',title:'Explore the evidence',body:'Compare communities, examine trends and learn what supports the numbers.',href:'#compare',link:'Explore the evidence'},
+      {step:'03',title:'Investigate the details',body:'Review sources, definitions, uncertainty, methods and limitations.',href:'#method',link:'Review methods and sources'}
+    ];
+    const heading=document.createElement('h2');
+    heading.className='zl-discovery-heading';
+    heading.textContent=isSpanish()?'Elija qué tan profundo desea explorar':'Choose how deeply you want to explore';
+    panel.appendChild(heading);
+    const grid=document.createElement('div');
+    grid.className='zl-discovery-grid';
+    items.forEach(item=>{
+      const article=document.createElement('article');
+      article.className='zl-discovery-card';
+      const step=document.createElement('span');step.className='zl-discovery-step';step.textContent=item.step;
+      const title=document.createElement('h3');title.textContent=item.title;
+      const body=document.createElement('p');body.textContent=item.body;
+      const link=document.createElement('a');link.href=item.href;link.textContent=item.link;
+      article.append(step,title,body,link);grid.appendChild(article);
+    });
+    panel.appendChild(grid);
+    const search=document.getElementById('zl-home-search');
+    if(search)search.insertAdjacentElement('afterend',panel);
+    else hero.appendChild(panel);
+  }
   function createSettingsDisclosure(){
     const settings=document.querySelector('#settings .settings');
     if(!settings)return;
@@ -367,6 +402,7 @@
   function initialize(){
     createViewSelector();
     createHomeSearch();
+    createDiscoveryPathways();
     createSettingsDisclosure();
     organizeCommunityDetails();
     organizeReadout();
