@@ -73,10 +73,12 @@ A static site generated with Node.js from public data files, tested automaticall
 
 Conceived, designed and developed by **Amy Smith** with AI assistance (Claude, by Anthropic).
 
-[LinkedIn](https://www.linkedin.com/in/amy-smithfl2026) · [GitHub](https://github.com/amy-ai-transformation)
+[Portfolio](https://amy-ai-transformation.github.io/amy-ai-transformation/) · [LinkedIn](https://www.linkedin.com/in/amy-smithfl2026/) · [GitHub](https://github.com/amy-ai-transformation)
 
-© 2026 Amy Smith. All rights reserved in the original project code and materials, subject to applicable law. No general open-source license is granted. This repository is public for viewing and evaluation only. Copying, modifying, distributing or commercially reusing the original materials requires prior written permission, except as permitted by GitHub's Terms of Service or applicable law.
+**Creator attribution:** Zip Lens was conceived and directed by Amy Smith. The product concept, project direction, research framing, editorial organization, original design decisions and human-authored contributions are attributed to Amy Smith. AI tools assisted with portions of development.
 
-Third-party software, fonts, map assets, datasets and public-agency data remain subject to their own licenses and terms, including U.S. Census Bureau and CDC data, map shapes derived from Census boundary files through the `us-atlas` project, and the Source Serif 4 and Inter typefaces served by Google Fonts under their respective font licenses.
+© 2026 Amy Smith. All rights reserved in original human-authored project materials to the extent protected by applicable law. No general open-source license is granted. No permission is granted to reproduce, adapt, distribute, republish or commercially reuse the original project materials except as permitted by applicable law or GitHub's Terms of Service. Because this is a public GitHub repository, GitHub users may view and fork it under GitHub's platform terms; this notice does not override those terms or erase copies already made.
 
-For partnership, research or licensing inquiries, contact the creator through LinkedIn.
+Copyright protects qualifying original expression, not an abstract idea, concept, method or system. AI-generated portions may have different copyright status; the notice does not claim exclusive copyright over material that applicable law does not protect. Third-party software, fonts, map assets, datasets and public-agency data remain subject to their own licenses and terms.
+
+For permission, research, partnership or licensing inquiries, contact Amy through [LinkedIn](https://www.linkedin.com/in/amy-smithfl2026/). See [RIGHTS_AND_PERMISSIONS.md](RIGHTS_AND_PERMISSIONS.md) for the project rights and attribution statement.

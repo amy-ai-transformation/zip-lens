@@ -7,7 +7,7 @@
     {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
     {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
     {id:'action-center',title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},sections:['act','assist','officials','community-guide']},
-    {id:'research-evidence',title:{en:'Research & Evidence',es:'Investigación y evidencia'},sections:['lenses','hope','works','history','accountability','money','policy']},
+    {id:'research-evidence',title:{en:'Research & Evidence',es:'Investigación y evidencia'},sections:['lenses','opportunity-atlas','hope','works','history','accountability','money','policy']},
     {id:'data-methods',title:{en:'Data & Methodology',es:'Datos y metodología'},sections:['data','layers','method','glossary','faq','accessibility','feedback','about']}
   ];
   const researchOnlySections=['dashboards','lenses','history','accountability','money','policy','data','layers','method','glossary'];
