@@ -109,7 +109,7 @@
       communityTitle:'Your community at a glance',
       communityIntro:'A plain-language snapshot of key measures, what they mean, and where the numbers come from.',
       compareTitle:'Compare communities',
-      compareIntro:'Explore differences and change with clear explanations of what the data can and cannot show.',
+      compareIntro:'Compare the selected example ZIP areas or add a ZIP you look up. These examples are curated for exploration; they are not a statistically representative sample of the country.',
       actionsTitle:'Explore practical actions',
       researchTitle:'Research & evidence',
       researchIntro:'Detailed measures, source definitions, uncertainty, methods and limitations for research, teaching and policy analysis.',
