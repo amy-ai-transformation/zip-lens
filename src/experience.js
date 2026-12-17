@@ -198,11 +198,34 @@
   }
   function createSettingsDisclosure(){
     const settings=document.querySelector('#settings .settings');
-    if(!settings||document.getElementById('zl-settings-details'))return;
-    const details=document.createElement('details');details.id='zl-settings-details';
-    const summary=document.createElement('summary');summary.id='zl-settings-summary';
-    details.appendChild(summary);details.appendChild(settings);
-    document.getElementById('settings').prepend(details);
+    if(!settings)return;
+    let details=document.getElementById('zl-settings-details');
+    if(!details){
+      details=document.createElement('details');details.id='zl-settings-details';
+      const summary=document.createElement('summary');summary.id='zl-settings-summary';
+      details.appendChild(summary);details.appendChild(settings);
+      document.getElementById('settings').prepend(details);
+    }
+    if(!document.getElementById('zl-accessibility-shortcut')){
+      const shortcut=document.createElement('button');
+      shortcut.type='button';
+      shortcut.id='zl-accessibility-shortcut';
+      shortcut.className='btn zl-accessibility-shortcut';
+      shortcut.setAttribute('aria-controls','zl-settings-details');
+      shortcut.setAttribute('aria-expanded','false');
+      shortcut.textContent=isSpanish()?'Accesibilidad y ajustes de pantalla':'Accessibility & display settings';
+      shortcut.addEventListener('click',()=>{
+        details.open=true;
+        shortcut.setAttribute('aria-expanded','true');
+        details.scrollIntoView({behavior:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+        const firstControl=details.querySelector('select, input, button');
+        if(firstControl)firstControl.focus({preventScroll:true});
+      });
+      details.addEventListener('toggle',()=>shortcut.setAttribute('aria-expanded',String(details.open)));
+      const anchor=document.getElementById('zl-view-switcher')||hero.querySelector('.lede');
+      if(anchor)anchor.insertAdjacentElement('afterend',shortcut);
+      else hero.insertBefore(shortcut,hero.firstChild);
+    }
   }
   function wrapInDetails(element,id,summaryId){
     if(!element||element.closest('details'))return;
