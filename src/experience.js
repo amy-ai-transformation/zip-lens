@@ -10,12 +10,16 @@
     {id:'research-evidence',title:{en:'Research & Evidence',es:'Investigación y evidencia'},sections:['lenses','hope','works','history','accountability','money','policy']},
     {id:'data-methods',title:{en:'Data & Methodology',es:'Datos y metodología'},sections:['data','layers','method','glossary','faq','accessibility','feedback','about']}
   ];
-  const researchOnlySections=['dashboards','trends','lenses','hope','works','history','accountability','money','policy','data','layers','method','glossary'];
+  const researchOnlySections=['dashboards','lenses','history','accountability','money','policy','data','layers','method','glossary'];
   const communityOnlySections=['assist'];
   function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
   function isResearchOnly(id){return researchOnlySections.includes(id);}
   function isCommunityOnly(id){return communityOnlySections.includes(id);}
   function destinationIsVisible(item){return item.sections.some(id=>!isResearchOnly(id)||currentView()==='research');}
+  function destinationTitle(item){
+    if(item.id==='research-evidence'&&currentView()==='community')return isSpanish()?'Evidencia y programas':'Evidence & What Works';
+    return item.title[isSpanish()?'es':'en'];
+  }
   function applyView(){
     const research=currentView()==='research';
     document.documentElement.dataset.zlView=research?'research':'community';
@@ -90,7 +94,7 @@
     destinations.filter(destinationIsVisible).forEach(item=>{
       const link=document.createElement('a');
       link.href='#'+item.id;
-      link.textContent=item.title[isSpanish()?'es':'en'];
+      link.textContent=destinationTitle(item);
       link.dataset.zlDestination=item.id;
       if(window.location.hash==='#'+item.id)link.setAttribute('aria-current','location');
       grid.appendChild(link);
@@ -193,7 +197,7 @@
       'zl-share-summary':isSpanish()?'Compartir este perfil':'Share this profile'
     };
     Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
-    destinations.forEach(item=>{const wrapper=document.getElementById(item.id);if(wrapper)wrapper.setAttribute('aria-label',item.title[isSpanish()?'es':'en']);});
+    destinations.forEach(item=>{const wrapper=document.getElementById(item.id);if(wrapper)wrapper.setAttribute('aria-label',destinationTitle(item));});
     updatePrimarySectionCopy();
   }
   function createDiscoveryPathways(){
