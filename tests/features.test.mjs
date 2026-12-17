@@ -146,3 +146,11 @@ test('unmatched postal ZIPs are explained without suggesting a substituted Censu
   assert.match(template, /Postal ZIP codes and Census ZCTAs are different geographies/);
   assert.match(template, /No nearby ZIP code has been substituted/);
 });
+
+test('sample ZIP comparisons are clearly labeled as curated examples, not a national sample', () => {
+  const template = read('src/index.template.html');
+  const experience = read('src/experience.js');
+  assert.match(template, /selected examples for exploration, not a statistically representative sample of the United States/);
+  assert.match(template, /18 selected example ZIP areas/);
+  assert.match(experience, /not a statistically representative sample of the country/);
+});
