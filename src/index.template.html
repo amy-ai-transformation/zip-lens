@@ -2457,7 +2457,7 @@ function renderZlayers() {
     '<p class="small muted">Three layers are shown on this page. The rest say what they are, how local the data gets, and where to look. A ZIP sits inside a county, so county data is named here.</p>' +
     '<div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Layer</th><th>Status</th><th>What to know</th><th>Open</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
-function shareLink() { return /^https?:/.test(location.href) ? location.href.split('#')[0] + '#zip-' + sel : ''; }
+function shareLink() { return 'https://amy-ai-transformation.github.io/zip-lens/#zip-' + sel; }
 function shareMessage() {
   const d = BYZ[sel], p = P[sel];
   const inc = d.inc == null ? 'not published' : d.inc >= 250001 ? 'more than $250,000' : '$' + d.inc.toLocaleString('en-US');
