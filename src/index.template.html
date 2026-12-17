@@ -983,7 +983,6 @@ const COLORBIN = p => p < 10 ? 1 : p < 20 ? 2 : p < 30 ? 3 : p < 40 ? 4 : 5;
 const BINLAB = ['', 'under 10%', '10% to 19%', '20% to 29%', '30% to 39%', '40% or more'];
 
 let sel = '32304', role = 'self', lens = 'live', lang = 'en';
-const BLOCKED_ZIPS = new Set(['32305', '32312']);
 let sortKey = 'pov', sortDir = -1, ymeas = 'mh', tview = 'chart';
 let hsel = 'h6', era = 'all', lensSel = 'mental', dfilter = 'all', dq = '';
 
@@ -3064,7 +3063,6 @@ function addExtra(z, f, row) {
 function lookup(v, fromHashLink) {
   const m = document.getElementById('msg');
   if (!/^\d{5}$/.test(v)) { m.textContent = 'Enter five digits.'; return; }
-  if (BLOCKED_ZIPS.has(v)) { m.textContent = 'This ZIP code is not included in Zip Lens.'; return; }
   if (BYZ[v]) { addMine(v); pick(v, fromHashLink); return; }
   m.textContent = 'Looking up ' + v + '...';
   loadZfile(v.slice(0, 3)).then(file => {
