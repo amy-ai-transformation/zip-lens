@@ -179,7 +179,7 @@ test('three source-backed research explorers, creator attribution, privacy and p
   assert.match(page, /Google Fonts/);
   assert.match(page, /https:\/\/amy-ai-transformation\.github\.io\/amy-ai-transformation\//);
   assert.match(page, /https:\/\/www\.linkedin\.com\/in\/amy-smithfl2026\//);
-  assert.match(rights, /No general open-source license is granted/);
+  assert.match(rights, /No general open-source license or other permission is granted/);
   assert.match(rights, /GitHub's Terms of Service permit users to view and fork public repositories/);
   assert.match(rights, /Copyright does not protect facts, ideas, concepts, methods, systems, processes, formulas or discoveries/);
 });
