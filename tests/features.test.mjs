@@ -125,3 +125,17 @@ test('new place entries name their sources and say what they do not cover', () =
     assert.ok(!/wikipedia/i.test(block), id + ' cites Wikipedia');
   }
 });
+
+
+test('national lookup does not exclude valid Tallahassee ZCTAs from the national shard', () => {
+  const template = read('src/index.template.html');
+  const shard = JSON.parse(read('data/zcta/323.json'));
+  const samples = JSON.parse(read('data/zips.json')).zips;
+  assert.doesNotMatch(template, /BLOCKED_ZIPS/);
+  for (const zip of ['32305', '32312']) {
+    assert.ok(shard.z[zip], zip + ' should remain available through the national ZCTA lookup data.');
+  }
+  const tallahasseeSamples = samples.filter(row => row.place === 'Tallahassee, FL');
+  assert.equal(tallahasseeSamples.length, 1, 'Tallahassee should appear once in the sample collection.');
+  assert.equal(tallahasseeSamples[0].z, '32304');
+});
