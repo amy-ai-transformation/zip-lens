@@ -2063,3 +2063,22 @@ details[open] > summary .zl-disclosure-hint {
 .zl-discovery-card a:focus-visible{outline:3px solid var(--research-amber,#d59a48);outline-offset:3px;border-radius:2px}
 @media(max-width:700px){.zl-discovery-grid{grid-template-columns:1fr}.zl-discovery-card{padding:.9rem}}
 @media(prefers-reduced-motion:reduce){.zl-discovery-card a{scroll-behavior:auto}}
+
+/* Source-backed explorer workspaces and creator rights. */
+.zl-explorer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+.zl-explorer-card{min-width:0;padding:clamp(1rem,2vw,1.35rem);background:var(--surface,#fff);border:1px solid var(--line-strong,#a9b7bd);border-radius:.85rem;box-shadow:0 2px 10px rgba(23,45,64,.06)}
+.zl-explorer-card h3{font-family:var(--font-heading,'Source Serif 4',Georgia,serif);font-size:1.35rem;line-height:1.2;color:var(--ink);margin:.2rem 0 .65rem}
+.zl-explorer-card .eyebrow{font:700 .74rem/1.35 Inter,system-ui,sans-serif;letter-spacing:.07em;color:var(--field-green,#47766f)}
+.zl-explorer-card dl{margin:1rem 0;padding:.85rem;border-left:3px solid var(--research-amber,#d59a48);background:var(--surface-2,#f3efe5)}
+.zl-explorer-card dt{font-weight:800;margin:.2rem 0}
+.zl-explorer-card dd{margin:0 0 .7rem;line-height:1.5}
+.zl-source-list{list-style:none;padding:0;margin:1rem 0}
+.zl-source-list li{padding:.65rem 0;border-top:1px solid var(--line,#d7dfdf)}
+.zl-source-list a{font-weight:750;text-underline-offset:.16em}
+.zl-source-list span{display:block;margin-top:.2rem;font-size:.92rem;color:var(--muted,var(--ink))}
+.zl-explorer-card details{margin-top:.85rem;padding:.75rem;border:1px solid var(--line,#d7dfdf);border-radius:.5rem}
+.zl-explorer-card details>summary{cursor:pointer;font-weight:750;min-height:2.5rem;display:flex;align-items:center}
+.zl-explorer-card details>summary:focus-visible,.zl-explorer-card a:focus-visible{outline:3px solid var(--focus,#d59a48);outline-offset:3px}
+#creator-rights{scroll-margin-top:2rem}
+@media(max-width:900px){.zl-explorer-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.zl-explorer-card a{scroll-behavior:auto}}
