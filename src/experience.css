@@ -1751,6 +1751,24 @@ a { text-decoration-thickness:1px; text-underline-offset:4px; }
 .topnav strong::after { content:none !important; display:none !important; }
 
 
+/* Dark-theme start cards use opaque surfaces so their supporting copy keeps
+   readable contrast even when the surrounding section background changes. */
+:root[data-theme="dark"] .start-card {
+  background:#172D40 !important;
+  color:#FFFFFF !important;
+}
+:root[data-theme="dark"] .start-card strong,
+:root[data-theme="dark"] .start-card > span:not(.start-icon):not(.start-link) {
+  color:#FFFFFF !important;
+}
+:root[data-theme="dark"] .start-card .start-link {
+  color:#F0C16F !important;
+}
+:root[data-theme="dark"] .start-card .start-icon {
+  background:#243D4A;
+  color:#FFFFFF;
+}
+
 /* Dark-theme accessibility correction: keep search labels and section kickers readable
    against the dark Atlas surfaces in both audience views. */
 :root[data-theme="dark"] #zl-zip-label,
