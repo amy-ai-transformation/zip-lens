@@ -2027,3 +2027,25 @@ details[open] > summary .zl-disclosure-hint {
 @media (max-width: 600px) {
   .zl-accessibility-shortcut { width: 100%; }
 }
+
+
+/* Accessibility controls and settings are presented together at the top of the experience. */
+#zl-accessibility-shortcut{margin:12px 0 6px;min-height:50px;font-size:1rem;font-weight:800}
+#zl-settings-details{width:min(100%,960px);margin:0 0 22px;padding:14px 18px;background:var(--surface);border:2px solid var(--line-strong);border-left:6px solid var(--atlas-amber);border-radius:3px}
+#zl-settings-details>summary{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink)}
+#zl-settings-details[open]{box-shadow:0 8px 24px rgba(23,45,64,.10)}
+#zl-settings-details .settings{padding-top:12px}
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .hero .lede,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .head p,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .panel p,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .panel li,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .panel small,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-destination p,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-destination li,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-destination small,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-destination label,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .zl-destination .muted,
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .stat .k{color:#263b4a}
+:root[data-theme="contrast"] #zl-settings-details{background:#000;border:2px solid #fff}
+:root[data-theme="contrast"] #zl-settings-details>summary{color:#ffeb3b}
+@media(max-width:600px){#zl-settings-details{padding:12px}}
