@@ -159,3 +159,27 @@ test('homepage branding, tagline and ZIP search labels are distinct and consiste
   assert.ok(source.includes("zipFieldLabel:'Ingrese un código postal de EE. UU.'"));
   assert.ok(!css.includes("UNDERSTANDING AMERICA, ONE ZIP CODE AT A TIME."));
 });
+
+
+test('three source-backed research explorers, creator attribution, privacy and portfolio links are present', () => {
+  const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
+  const experience = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  const rights = readFileSync(new URL('../RIGHTS_AND_PERMISSIONS.md', import.meta.url), 'utf8');
+  assert.match(page, /id="opportunity-atlas"/);
+  assert.match(page, /National Opportunity &amp; Innovation Atlas/);
+  assert.match(page, /Housing &amp; Community Stability Explorer/);
+  assert.match(page, /Workforce Transition &amp; Skills Pathways Explorer/);
+  assert.match(page, /not yet a unified live-data feed/);
+  assert.match(page, /recipient mailing address is not necessarily the place where funded work happens/);
+  assert.match(page, /AI exposure or task automation potential does not prove/);
+  assert.match(experience, /'opportunity-atlas'/);
+  assert.match(page, /id="creator-rights"/);
+  assert.match(page, /Amy Smith/);
+  assert.match(page, /GitHub Pages/);
+  assert.match(page, /Google Fonts/);
+  assert.match(page, /https:\/\/amy-ai-transformation\.github\.io\/amy-ai-transformation\//);
+  assert.match(page, /https:\/\/www\.linkedin\.com\/in\/amy-smithfl2026\//);
+  assert.match(rights, /No general open-source license is granted/);
+  assert.match(rights, /GitHub's Terms of Service permit users to view and fork public repositories/);
+  assert.match(rights, /Copyright does not protect facts, ideas, concepts, methods, systems, processes, formulas or discoveries/);
+});
