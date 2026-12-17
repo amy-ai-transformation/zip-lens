@@ -7,7 +7,7 @@
   panel.id = 'zl-five-year';
   panel.className = 'panel gap14 zl-five-year';
   panel.setAttribute('aria-labelledby','zl-five-year-title');
-  panel.innerHTML = '<div class="zl-five-year-head"><div><p class="zl-kicker">COMMUNITY CHANGE · ACS FIVE-YEAR ESTIMATES</p><h3 id="zl-five-year-title">Five-year comparison</h3><p id="zl-five-year-intro">Compare 2015–2019 with 2020–2024 for the ZIP area selected above. Earlier-period income and rent estimates, including their margins of error, are adjusted to 2024 dollars.</p></div><p class="zl-five-year-status" id="zl-five-year-status" role="status" aria-live="polite">Select a ZIP code to load its comparison.</p></div><div id="zl-five-year-caveat" class="zl-five-year-caveat"></div><div class="zl-five-year-table-wrap" id="zl-five-year-table-wrap"><p class="muted">The comparison dataset has not been generated yet. No figures are being estimated or filled in.</p></div><p class="zl-five-year-sources" id="zl-five-year-sources">Sources: U.S. Census Bureau American Community Survey; BLS R-CPI-U-RS inflation research series.</p>';
+  panel.innerHTML = '<div class="zl-five-year-head"><div><p class="zl-kicker">COMMUNITY CHANGE · ACS FIVE-YEAR ESTIMATES</p><h3 id="zl-five-year-title">Five-year comparison</h3><p id="zl-five-year-intro">Compare 2015–2019 with 2020–2024 for the ZIP area selected above. Earlier-period income and rent estimates, including their margins of error, are adjusted to 2024 dollars.</p></div><p class="zl-five-year-status" id="zl-five-year-status" role="status" aria-live="polite">Select a ZIP code to load its comparison.</p></div><div id="zl-five-year-caveat" class="zl-five-year-caveat"></div><div class="zl-five-year-table-wrap" id="zl-five-year-table-wrap"><div class="note"><b>Comparison dataset is not published yet.</b><p>The comparison data is not available yet. No estimates have been invented. The dataset will appear here after its separate Census download and review.</p></div></div><p class="zl-five-year-sources" id="zl-five-year-sources">Sources: U.S. Census Bureau American Community Survey; BLS R-CPI-U-RS inflation research series.</p>';
   const head = compareSection.querySelector('.head');
   if (head) head.insertAdjacentElement('afterend',panel); else compareSection.prepend(panel);
   const status = panel.querySelector('#zl-five-year-status');
@@ -82,7 +82,7 @@
     sources.replaceChildren();
     const intro=node('span','', 'Earlier-period dollar estimates and MOEs are inflation-adjusted to 2024 dollars. ');
     sources.appendChild(intro);
-    const bls=node('a','','Census inflation-adjustment guidance');bls.href=metadata.cpi?.source||'https://www.bls.gov/cpi/';bls.target='_blank';bls.rel='noopener';sources.appendChild(bls);
+    const censusInflation=node('a','','Census guidance on comparing ACS periods');censusInflation.href=metadata.cpi?.source||'https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2024.html';censusInflation.target='_blank';censusInflation.rel='noopener';sources.appendChild(censusInflation);sources.append(' · ');const bls=node('a','','BLS R-CPI-U-RS inflation research series');bls.href='https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm';bls.target='_blank';bls.rel='noopener';sources.appendChild(bls);
     sources.append(' · ');
     const method=node('span','', 'The two period MOEs are combined as √(MOE₁² + MOE₂²). A change is marked statistically different only when its absolute value exceeds that combined 90% margin of error. ');
     sources.appendChild(method);
