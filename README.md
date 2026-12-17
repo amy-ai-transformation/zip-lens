@@ -63,7 +63,7 @@ Zip Lens is an independent project. It is not affiliated with or endorsed by any
 
 ## Project status
 
-Zip Lens is an actively developed public-interest data product. The Community and Research experiences and the Civic Data Atlas redesign were merged through PRs #29 and #31. A further product-structure and ZIP-coverage correction is under review in draft PR #32; it has not been merged or deployed. The current product direction, information architecture, data-quality rules and phased delivery plan are documented in [PRODUCT_BLUEPRINT.md](PRODUCT_BLUEPRINT.md). Manual keyboard, screen-reader, magnification, cross-browser and real-device testing remains outstanding. The Spanish translation is a machine-assisted draft awaiting review by a fluent speaker. Expert reviewers and community partners are welcome.
+Zip Lens is an actively developed public-interest data product. The Community and Research experiences and the Civic Data Atlas redesign were merged through PRs #29 and #31. A further product-structure and ZIP-coverage correction is under review in draft PR #32; it has not been merged or deployed. The current product direction, information architecture, data-quality rules and phased delivery plan are documented in [PRODUCT_BLUEPRINT.md](PRODUCT_BLUEPRINT.md), with a section-by-section inventory in [PRODUCT_CONTENT_MAP.md](PRODUCT_CONTENT_MAP.md). Manual keyboard, screen-reader, magnification, cross-browser and real-device testing remains outstanding. The Spanish translation is a machine-assisted draft awaiting review by a fluent speaker. Expert reviewers and community partners are welcome.
 
 ## Built with
 
