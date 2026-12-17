@@ -2049,3 +2049,238 @@ details[open] > summary .zl-disclosure-hint {
 :root[data-theme="contrast"] #zl-settings-details{background:#000;border:2px solid #fff}
 :root[data-theme="contrast"] #zl-settings-details>summary{color:#ffeb3b}
 @media(max-width:600px){#zl-settings-details{padding:12px}}
+
+
+/* Original Zip Lens Civic Data Atlas art direction.
+   All decorative elements below are CSS or data-driven page graphics.
+   No third-party example screenshots, stock images, or copied map artwork are used. */
+
+/* The ZIP lookup and audience choice are the homepage's two primary actions.
+   The older four-card start panel repeated those same choices, so it is removed. */
+.start-here { display: none !important; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #172D40 !important;
+  background-image:
+    linear-gradient(rgba(243,239,229,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243,239,229,.055) 1px, transparent 1px),
+    radial-gradient(ellipse at 88% 12%, rgba(71,118,111,.42), transparent 48%),
+    linear-gradient(135deg, #172D40 0%, #203C4C 68%, #172D40 100%) !important;
+  background-size: 36px 36px, 36px 36px, auto, auto;
+  border-bottom: 5px solid #D59A48;
+}
+.hero-in { position: relative; z-index: 1; padding-bottom: clamp(24px,4vw,48px); }
+.hero .eyebrow { color: #E8BD78 !important; letter-spacing: .14em; }
+.hero h1 {
+  max-width: 13ch;
+  color: #F3EFE5 !important;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(2.8rem,7vw,5.3rem);
+  letter-spacing: -.035em;
+  line-height: 1.02;
+}
+.hero .lede { max-width: 54ch; color: #F3EFE5 !important; font-size: clamp(1.08rem,2vw,1.3rem); }
+.hero .chips .chip {
+  color: #F3EFE5;
+  background: rgba(23,45,64,.72);
+  border-color: rgba(243,239,229,.38);
+}
+
+/* Two clearly differentiated entry points, using the same restrained Atlas palette. */
+.zl-view-switcher {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin: 8px 0 20px;
+  padding: 18px 0 20px;
+  border-top: 1px solid rgba(243,239,229,.28);
+  border-bottom: 1px solid rgba(243,239,229,.28);
+}
+.zl-view-prompt {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #E8BD78;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.zl-view-switcher button {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-height: 116px;
+  padding: 18px 20px;
+  border: 1px solid rgba(243,239,229,.48);
+  border-radius: 3px;
+  background: rgba(243,239,229,.08);
+  color: #F3EFE5;
+  text-align: left;
+}
+.zl-view-switcher .zl-view-label { font-size: 1.08rem; font-weight: 800; }
+.zl-view-switcher .zl-view-description { color: #E2E9E5; font-size: .9rem; font-weight: 450; line-height: 1.5; }
+.zl-view-switcher button[aria-pressed="true"] {
+  background: #47766F;
+  border: 2px solid #F3EFE5;
+  color: #FFFFFF;
+  box-shadow: inset 0 -4px 0 #D59A48;
+}
+.zl-view-switcher button[aria-pressed="true"] .zl-view-description { color: #FFFFFF; }
+.zl-view-switcher button:focus-visible { outline: 3px solid #F0C16F; outline-offset: 4px; }
+
+/* Search reads as a civic-publication search panel, not another dashboard card. */
+#zl-home-search {
+  width: min(100%, 920px);
+  padding: clamp(18px,3vw,28px);
+  border: 1px solid #AFC2BA;
+  border-left: 7px solid #47766F;
+  border-radius: 3px;
+  background: #F3EFE5;
+  color: #172D40;
+}
+#zl-home-search .zl-search-heading .zl-kicker,
+#zl-home-search label[for="zipin"],
+#zl-home-search details > summary { color: #172D40 !important; }
+#zl-home-search .finder input {
+  min-height: 62px;
+  border: 2px solid #71877F;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #172D40;
+  font-size: 1.25rem;
+}
+#zl-home-search .finder button {
+  min-height: 62px;
+  border: 2px solid #315D57;
+  border-radius: 2px;
+  background: #47766F;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+#zl-home-search .finder button:hover { background: #315D57; }
+#zl-home-search details { border-color: #C8D3CC; }
+#zl-home-search details > summary { min-height: 48px; }
+
+/* Original map frames: the map geometry and plotted values remain generated from
+   Zip Lens' own source-backed data; these rules only establish their visual language. */
+#zl-map-details,
+#mapbox {
+  border: 1px solid #AEBDB5;
+  border-top: 5px solid #47766F;
+  border-radius: 3px;
+  background: #F7F5EE;
+  color: #172D40;
+  box-shadow: none;
+}
+#zl-map-details > summary { color: #172D40; font-weight: 800; }
+#zl-map-details svg,
+#mapbox svg {
+  max-width: 100%;
+  height: auto;
+}
+#zl-map-details svg .grid,
+#mapbox svg .grid { stroke: #D5DED8; }
+#zl-map-details svg .gtxt,
+#mapbox svg .gtxt { fill: #435B66; }
+#zl-map-details svg .gtxt-b,
+#mapbox svg .gtxt-b { fill: #172D40; }
+#zl-map-details .legend,
+#mapbox .legend { color: #435B66; }
+#zl-map-details .panel,
+#mapbox .panel { border-color: #D4E0DA; background: #FFFFFF; }
+
+/* The public-facing reading experience uses spacious editorial measures. */
+html[data-zl-view="community"] #readout {
+  border: 0;
+  border-top: 5px solid #47766F;
+  border-radius: 3px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(23,45,64,.06);
+}
+html[data-zl-view="community"] #readout .stat {
+  border-top-color: #D4E0DA;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-zl-view="community"] #readout .stat .v {
+  color: #172D40;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(1.8rem,3.5vw,2.35rem);
+}
+
+/* Research remains a distinct, denser evidence environment without changing data. */
+html[data-zl-view="research"] #mapbox,
+html[data-zl-view="research"] #zl-map-details {
+  border-top-color: #D59A48;
+  background: #F8FAFA;
+}
+html[data-zl-view="research"] .zl-destination table {
+  border-color: #AEBCC1;
+}
+html[data-zl-view="research"] .zl-destination th {
+  background: #E9EEF0;
+  color: #172D40;
+}
+
+/* Retain legibility in the user-selected high-contrast theme. */
+:root[data-theme="contrast"] .hero {
+  background: #000000 !important;
+  background-image: none !important;
+  border-bottom: 5px solid #FFEB3B;
+}
+:root[data-theme="contrast"] .hero h1,
+:root[data-theme="contrast"] .hero .lede,
+:root[data-theme="contrast"] .hero .chips .chip { color: #FFFFFF !important; }
+:root[data-theme="contrast"] .zl-view-switcher button {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+:root[data-theme="contrast"] .zl-view-switcher button[aria-pressed="true"] {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFEB3B;
+  box-shadow: inset 0 -4px 0 #FFEB3B;
+}
+:root[data-theme="contrast"] #zl-home-search {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-left: 7px solid #FFEB3B;
+}
+:root[data-theme="contrast"] #zl-home-search .zl-search-heading .zl-kicker,
+:root[data-theme="contrast"] #zl-home-search label[for="zipin"],
+:root[data-theme="contrast"] #zl-home-search details > summary { color: #FFFFFF !important; }
+:root[data-theme="contrast"] #zl-home-search .finder input {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+:root[data-theme="contrast"] #zl-home-search .finder button {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFEB3B;
+}
+:root[data-theme="contrast"] #zl-map-details,
+:root[data-theme="contrast"] #mapbox {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-top: 5px solid #FFEB3B;
+}
+:root[data-theme="contrast"] #zl-map-details > summary { color: #FFFFFF; }
+
+@media (max-width: 680px) {
+  .zl-view-switcher { grid-template-columns: minmax(0,1fr); }
+  .zl-view-switcher button { min-height: 96px; }
+  .hero h1 { max-width: 11ch; }
+  #zl-home-search { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zl-view-switcher button,
+  #zl-home-search,
+  #zl-home-search * { transition: none !important; }
+}
