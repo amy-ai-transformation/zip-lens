@@ -322,6 +322,21 @@ button.drow { cursor: pointer; }
   #hmap svg g[data-h] { transform-box: fill-box; transform-origin: center; transform: scale(1.5); }
   #scatter svg .gtxt { font-size: 22px; }
 }
+/* Plain-language start-here navigation and project mission */
+.start-here { display:grid; gap:18px; }
+.start-here .head { display:grid; gap:8px; max-width:70ch; }
+.start-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.start-card { display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-height:190px; padding:18px; border:1px solid var(--line-strong); border-radius:14px; background:var(--surface); text-decoration:none; transition:transform .16s ease,border-color .16s ease,background .16s ease; }
+.start-card:hover { transform:translateY(-2px); border-color:var(--focus); background:var(--surface-2); color:var(--ink); }
+.start-card strong { font-size:1.05rem; color:var(--ink); }
+.start-card > span:not(.start-icon):not(.start-link) { color:var(--muted); font-size:.9rem; }
+.start-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:var(--surface-2); color:var(--violet); font-size:1.45rem; }
+.start-link { margin-top:auto; color:var(--focus); font-weight:700; font-size:.9rem; }
+.mission-intro { display:grid; gap:12px; max-width:82ch; }
+.mission-intro p { max-width:76ch; }
+.mission-intro a { font-weight:700; }
+@media(max-width:850px) { .start-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .start-grid { grid-template-columns:1fr; } .start-card { min-height:0; } }
 </style>
 
 <a class="skip" href="#lookup">Skip to the lookup</a>
@@ -368,6 +383,20 @@ button.drow { cursor: pointer; }
       <span class="chip">No account, no personal data</span>
     </div>
     <p class="small muted" style="margin-top:12px">The release year identifies when a source dataset was published; it is not the date this page was last refreshed. Built by Amy Smith. <a href="https://www.linkedin.com/in/amy-smithfl2026" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/amy-ai-transformation" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
+<section class="start-here" aria-labelledby="start-title">
+  <div class="head">
+    <p class="eyebrow">A good place to begin</p>
+    <h2 id="start-title">What would you like to do?</h2>
+    <p>Start with a simple question. You can explore the details whenever you’re ready.</p>
+  </div>
+  <div class="start-grid">
+    <a class="start-card" href="#lookup"><span class="start-icon" aria-hidden="true">⌕</span><strong>Explore my community</strong><span>Enter a ZIP code to see local economic and health indicators.</span><span class="start-link">Find a community →</span></a>
+    <a class="start-card" href="#compare"><span class="start-icon" aria-hidden="true">⇄</span><strong>Compare places</strong><span>Look at differences between communities and understand the limits of comparisons.</span><span class="start-link">Compare communities →</span></a>
+    <a class="start-card" href="#assist"><span class="start-icon" aria-hidden="true">♡</span><strong>Find help and resources</strong><span>Explore assistance, education, career and community resources.</span><span class="start-link">See resources →</span></a>
+    <a class="start-card" href="#data"><span class="start-icon" aria-hidden="true">▤</span><strong>Understand the evidence</strong><span>Explore public sources, research, definitions and how the numbers are measured.</span><span class="start-link">Explore the evidence →</span></a>
   </div>
 </section>
 
@@ -867,6 +896,16 @@ button.drow { cursor: pointer; }
 </section>
 
 <section id="about">
+  <div class="head">
+    <p class="eyebrow">The purpose behind the project</p>
+    <h2>Why we built Zip Lens</h2>
+    <p>Community information should be understandable and useful—not locked behind technical language or complicated dashboards.</p>
+  </div>
+  <div class="panel mission-intro">
+    <p>Zip Lens brings public data, research and practical resources together to help people understand the conditions shaping their communities, see what is changing and explore possible next steps. It is built around a simple belief: people deserve clear information, honest explanations of what the numbers can and cannot tell us, and easier ways to find knowledge and opportunity.</p>
+    <p>This is an independent project inspired by a commitment to accessible learning and public-interest information. It is not affiliated with or endorsed by PBS or any government agency, nonprofit, university or other institution.</p>
+    <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/#about" target="_blank" rel="noopener">Learn about the founder and the wider project vision →</a></p>
+  </div>
   <div class="head">
     <h2 data-i18n="sec_about">About, privacy and disclaimer</h2>
     <p>Plain words about what this is, what it does with your information, and what it cannot do for you.</p>
