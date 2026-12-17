@@ -1707,7 +1707,7 @@ input[type=text],input[type=number],input[type=search],select,textarea {
   background:var(--atlas-navy); color:#FFF; border-color:var(--atlas-navy);
   box-shadow:inset 5px 0 0 var(--atlas-amber);
 }
-.zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#F3EFE5; }
+.zl-view-switcher button[aria-pressed="true"] .zl-view-description { color:#FFFFFF; }
 .zl-section-accordion {
   border:1px solid var(--line); border-radius:2px; background:var(--surface);
 }
@@ -1782,9 +1782,9 @@ html[data-zl-view="community"] main.wrap {
 }
 html[data-zl-view="community"] .zl-destination {
   padding:clamp(22px,3.5vw,38px);
-  background:#FFFFFF;
-  border:1px solid #D5CEC1;
-  border-top:6px solid #47766F;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:6px solid var(--atlas-green);
   border-radius:10px;
   box-shadow:0 8px 26px rgba(23,45,64,.07);
   gap:clamp(26px,4vw,42px);
