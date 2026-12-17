@@ -1942,8 +1942,8 @@ function renderMap() {
   }).join('') + extraDot();
   const key = [1, 2, 3, 4, 5].map(i => '<span><i class="sq" style="background:var(--seq' + i + ')"></i>' + BINLAB[i] + '</span>').join('');
   document.getElementById('mapbox').innerHTML =
-    '<h3>Where the 18 sample ZIPs are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The sample includes one Tallahassee ZIP. Other ZIP codes can be looked up separately.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
-    '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of the 18 sample ZIP codes, colored by poverty rate">' + baseMap() + dots + '</svg>' +
+    '<h3>Where the 18 selected example ZIP areas are' + (MINE.length ? ', and yours' : '') + '</h3><p class="sub">Dot color is the poverty rate band. Select a dot to open its panel. The sample includes one Tallahassee ZIP. Other ZIP codes can be looked up separately.' + (MINE.length ? ' ZIP codes you looked up have a dark outline.' : ' Type any ZIP code above to add it here.') + '</p>' +
+    '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of 18 selected example ZIP areas, colored by poverty rate">' + baseMap() + dots + '</svg>' +
     '<div class="legend">' + key + '<span><i style="background:var(--viz-orange)"></i>Selected</span></div>';
 }
 function renderScatter() {
