@@ -217,14 +217,18 @@
       shortcut.addEventListener('click',()=>{
         details.open=true;
         shortcut.setAttribute('aria-expanded','true');
-        details.scrollIntoView({behavior:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
         const firstControl=details.querySelector('select, input, button');
         if(firstControl)firstControl.focus({preventScroll:true});
       });
       details.addEventListener('toggle',()=>shortcut.setAttribute('aria-expanded',String(details.open)));
       const topNavigation=hero.querySelector('.topnav');
-      if(topNavigation)topNavigation.insertAdjacentElement('afterend',shortcut);
-      else hero.insertBefore(shortcut,hero.firstChild);
+      if(topNavigation){
+        topNavigation.insertAdjacentElement('afterend',shortcut);
+        shortcut.insertAdjacentElement('afterend',details);
+      }else{
+        hero.insertBefore(details,hero.firstChild);
+        hero.insertBefore(shortcut,details);
+      }
     }
   }
   function wrapInDetails(element,id,summaryId){
