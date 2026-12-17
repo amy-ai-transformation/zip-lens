@@ -1773,8 +1773,8 @@ a { text-decoration-thickness:1px; text-underline-offset:4px; }
 
 /* COMMUNITY VIEW — warm, welcoming, larger reading surfaces and fewer competing details. */
 html[data-zl-view="community"] body {
-  background:#F3EFE5;
-  color:#172D40;
+  background:var(--bg);
+  color:var(--ink);
 }
 html[data-zl-view="community"] main.wrap {
   max-width:1120px;
