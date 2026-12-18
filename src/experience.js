@@ -338,9 +338,61 @@
   }
 
 
+
+  /* A simple ZIP box on every page that has no lookup of its own. It drives the same lookup as the home page, so anything
+     on the page that reacts to the selected ZIP updates, and it always shows a short answer for that ZIP with links on. */
+  const zipBarCopy = {
+    en:{label:'Type a ZIP code to see it here',go:'Show',five:'Enter five digits.',now:'Showing',zip:'ZIP',county:'County',pov:'Poverty rate',inc:'Median household income',pop:'Population',
+      profile:'Full profile for this ZIP',compare:'Compare with another place',help:'Get help for this ZIP',data:'Export this ZIP as CSV',hist:n=>n+(n===1?' history entry is':' history entries are')+' pinned to this ZIP.',noHist:'No history entries are pinned to this ZIP. The national history is below.'},
+    es:{label:'Escriba un código postal para verlo aquí',go:'Mostrar',five:'Ingrese cinco dígitos.',now:'Mostrando',zip:'Código postal',county:'Condado',pov:'Tasa de pobreza',inc:'Ingreso mediano del hogar',pop:'Población',
+      profile:'Perfil completo de este código postal',compare:'Comparar con otro lugar',help:'Obtener ayuda para este código postal',data:'Exportar este código postal en CSV',hist:n=>n+(n===1?' entrada de historia está':' entradas de historia están')+' vinculadas a este código postal.',noHist:'No hay entradas de historia vinculadas a este código postal. La historia nacional está abajo.'}
+  };
+  function createZipBar(){
+    if(document.getElementById('zl-zipbar'))return;
+    const anchor=hero.querySelector('.zl-view-switcher')||hero.querySelector('.lede')||hero.querySelector('h1');
+    if(!anchor)return;
+    const form=document.createElement('form');form.id='zl-zipbar';form.className='zl-zipbar';form.setAttribute('role','search');form.noValidate=true;
+    form.innerHTML='<label for="zl-zipbar-in" id="zl-zipbar-label"></label><div class="zl-zipbar-row"><input type="text" id="zl-zipbar-in" inputmode="numeric" maxlength="5" autocomplete="off" pattern="[0-9]{5}" placeholder="32304"><button class="btn" type="submit" id="zl-zipbar-go"></button></div><p id="zl-zipbar-msg" class="small" role="status" aria-live="polite"></p><div id="zl-zipbar-card" class="zl-zipbar-card"></div>';
+    anchor.insertAdjacentElement('afterend',form);
+    const input=form.querySelector('#zl-zipbar-in'),msg=form.querySelector('#zl-zipbar-msg');
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const v=input.value.trim();
+      if(!/^\d{5}$/.test(v)){msg.textContent=L(zipBarCopy).five;return;}
+      if(typeof lookup==='function')lookup(v);
+    });
+    // The template's lookup writes its progress ("Looking up...", "does not have a matching ZCTA...") to #msg: mirror it here.
+    const source=document.getElementById('msg');
+    if(source)new MutationObserver(()=>{msg.textContent=source.textContent;}).observe(source,{childList:true,characterData:true,subtree:true});
+    renderZipBar();
+  }
+  function renderZipBar(){
+    const form=document.getElementById('zl-zipbar');if(!form)return;
+    const c=L(zipBarCopy);
+    form.querySelector('#zl-zipbar-label').textContent=c.label;
+    form.querySelector('#zl-zipbar-go').textContent=c.go;
+    const card=form.querySelector('#zl-zipbar-card');
+    const d=typeof sel!=='undefined'&&typeof BYZ!=='undefined'?BYZ[sel]:null;
+    if(!d){card.innerHTML='';return;}
+    const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const fact=(k,v)=>v==null?'':'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>';
+    const money=v=>v==null?null:'$'+Math.round(v).toLocaleString('en-US');
+    const hash='#zip-'+sel,pages=SITE.views[PAGE.view].pages,find=key=>pages.find(p=>p.key===key);
+    const link=(p,text)=>p?'<a href="'+esc(urlFor(p.slug,hash))+'">'+esc(text)+'</a>':'';
+    const links=[link(find('lookup'),c.profile)];
+    if(PAGE.key!=='compare')links.push(link(find('compare'),c.compare));
+    if(PAGE.view==='community'&&PAGE.key!=='get-help')links.push(link(find('get-help'),c.help));
+    if(PAGE.view==='research'&&PAGE.key!=='data')links.push(link(find('data'),c.data));
+    let extra='';
+    if(PAGE.key==='history'&&typeof H!=='undefined'){const n=H.filter(h=>h.zip===sel).length;extra='<p class="small">'+esc(n?c.hist(n):c.noHist)+'</p>';}
+    card.innerHTML='<h2 class="zl-zipbar-title">'+esc(c.now)+' '+esc(d.place)+' <span class="muted">'+esc(c.zip)+' '+esc(sel)+'</span></h2>'+
+      '<dl class="zl-zipbar-facts">'+fact(c.county,d.county)+fact(c.pop,d.pop==null?null:Math.round(d.pop).toLocaleString('en-US'))+fact(c.pov,d.pov==null?null:d.pov.toFixed(1)+'%'+(d.povM!=null?' \u00b1'+d.povM.toFixed(1):''))+fact(c.inc,money(d.inc)+(d.incM!=null?' \u00b1'+money(d.incM).slice(1):''))+'</dl>'+extra+
+      '<p class="zl-zipbar-links">'+links.filter(Boolean).join(' ')+'</p>';
+  }
+
   function initialize(){
     createViewSelector();
-    if (hasLookup) createHomeSearch();
+    if (hasLookup) createHomeSearch(); else createZipBar();
     createAccessibility();
     organizeCommunityDetails();
     organizeReadout();
@@ -353,13 +405,13 @@
     document.title = PAGE.title + ' | Zip Lens';
   }
   initialize();
-  initialize();
   const originalPick=window.pick;
   if(typeof originalPick==='function'&&!window.__zlPickWrapped){
     window.pick=function(...args){
       const shouldScroll=pendingHomeProfile;
       pendingHomeProfile=false;
       const result=originalPick.apply(this,args);
+      renderZipBar();
       if(shouldScroll){
         const target=document.getElementById('lookup');
         const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -380,7 +432,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();});
+  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderZipBar();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   routeHash();
   window.addEventListener('load',()=>setTimeout(()=>{if((window.location.hash||'').length>1&&!/^#zip-/.test(window.location.hash))routeHash();},80));

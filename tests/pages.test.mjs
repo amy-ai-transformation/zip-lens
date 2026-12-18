@@ -103,3 +103,11 @@ test('the Census key is only read from the environment, never written to a page 
     assert.doesNotMatch(read(f), /CENSUS_API_KEY|[?&]key=[0-9a-f]{20,}/i, f + ' must not hold the Census key');
   }
 });
+
+test('every page without its own lookup gets a ZIP box that shows a short answer and links on', () => {
+  const exp = read('src/experience.js');
+  assert.match(exp, /function createZipBar\(\)/);
+  assert.match(exp, /if \(hasLookup\) createHomeSearch\(\); else createZipBar\(\);/);
+  assert.match(exp, /renderZipBar\(\);\s*\n\s*if\(shouldScroll\)/);
+  assert.match(exp, /typeof lookup==='function'/);
+});

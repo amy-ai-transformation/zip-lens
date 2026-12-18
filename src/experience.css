@@ -2140,3 +2140,18 @@ html:not([data-zl-has-lookup]) .hero .hero-in > p.small { display: none; }
 .zl-a11y-note { margin: 12px 0 0; }
 #settings { margin: 0; padding: 0; }
 .topnav { gap: 10px; }
+
+/* ZIP box on every page without a lookup of its own */
+.zl-zipbar { display: grid; gap: 8px; margin: 18px 0 4px; max-width: 46rem; min-width: 0; }
+.zl-zipbar label { font-weight: 700; }
+.zl-zipbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.zl-zipbar-row input[type=text] { width: 9rem; min-height: 48px; font-size: 1.1rem; letter-spacing: .04em; }
+.zl-zipbar-row .btn { min-height: 48px; }
+.zl-zipbar-card { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); padding: 12px 16px; display: grid; gap: 8px; min-width: 0; }
+.zl-zipbar-card:empty { display: none; }
+.zl-zipbar-title { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+.zl-zipbar-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 8px 16px; margin: 0; }
+.zl-zipbar-facts dt { font-size: .82rem; font-weight: 600; opacity: .85; }
+.zl-zipbar-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.zl-zipbar-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+.zl-zipbar-links a { padding: 4px 0; font-weight: 600; }
