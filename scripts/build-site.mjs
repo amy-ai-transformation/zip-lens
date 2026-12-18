@@ -104,8 +104,11 @@ export function injectExperienceLayer(html, ctx) {
     boot = '<script id="zip-lens-page-boot">\nwindow.ZL_ROOT=' + JSON.stringify(rootFor(ctx.page.slug)) + ';window.ZL_INDEX=' + JSON.stringify(ctx.linkIndex ? 'index.html' : '') + ';window.ZL_PAGE=' + safeJson(page) + ';window.ZL_SITE=' + safeJson(site) + ';\n</script>\n';
   }
   const exportJs = ctx && ctx.exportJs ? '\n<script id="zip-lens-research-export">\n' + ctx.exportJs + '\n</script>' : '';
+  // Preview only: the artifact host takes a handful of files, so the preview ships the all-ZIP data as ten bundles (one per first
+  // digit) and this loader reads from them. The live site does not include this script and reads zcta/NNN.json as before.
+  const previewShim = ctx && ctx.previewBundles ? '\n<script id="zip-lens-preview-bundles">\n(()=>{const root=window.ZL_ROOT||"",bundles={};window.loadZfile=function(k){if(!ZFILES[k]){const d=k[0];if(!bundles[d])bundles[d]=fetch(root+"zcta/bundle-"+d+".json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(e=>{delete bundles[d];throw e;});ZFILES[k]=bundles[d].then(b=>b[k]||{f:[],z:{}}).catch(e=>{delete ZFILES[k];throw e;});}return ZFILES[k];};})();\n</script>' : '';
   const zipCompareJs = ctx && ctx.zipCompareJs ? '\n<script id="zip-lens-zip-compare">\n' + ctx.zipCompareJs + '\n</script>' : '';
-  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + zipCompareJs + exportJs;
+  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + previewShim + zipCompareJs + exportJs;
   const styled = html.replace('</style>', '</style>' + '\n' + style);
   return styled + '\n' + script + '\n';
 }
@@ -171,7 +174,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const page of allPages()) {
     const shaped = shapeForPage(full, page, baseUrl);
     const shapedPreview = linked ? shaped.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Preview of the reorganized Zip Lens site: separate Community and Research pages for exploring U.S. ZIP code poverty, income and health data, with a Research CSV export. Pages are linked with a short menu in each view.">') : shaped;
-    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '' });
+    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '', previewBundles: linked });
     const dir = join(outDir, page.slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);
@@ -185,10 +188,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     copy(join(nm, 'pptxgenjs', 'dist', 'pptxgen.bundle.js'), 'vendor/pptxgen.bundle.js');
     if (existsSync(join(nm, 'pptxgenjs', 'LICENSE'))) copy(join(nm, 'pptxgenjs', 'LICENSE'), 'vendor/PPTXGENJS-LICENSE.txt');
   }
-  if (mode === 'dist') {
+  if (mode === 'dist' || mode === 'preview-pages') {
     // The "any ZIP code" files. The page downloads one of them when someone types a ZIP outside the 20 samples.
     const zdir = join(root, 'data', 'zcta');
-    if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);
+    if (existsSync(zdir) && mode === 'preview-pages') {
+      const bundles = {};
+      for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) (bundles[f[0]] ||= {})[f.slice(0, 3)] = JSON.parse(readFileSync(join(zdir, f), 'utf8'));
+      for (const [d, b] of Object.entries(bundles)) { mkdirSync(join(outDir, 'zcta'), { recursive: true }); writeFileSync(join(outDir, 'zcta', 'bundle-' + d + '.json'), JSON.stringify(b)); }
+    } else if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);
     const comparisonDir = join(root, 'data', 'comparison');
     if (existsSync(comparisonDir)) for (const f of readdirSync(comparisonDir)) if (f === 'meta.json' || /^\d{3}\.json$/.test(f)) copy(join(comparisonDir, f), 'comparison/' + f);
   }
