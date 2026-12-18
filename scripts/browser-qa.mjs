@@ -72,11 +72,16 @@ try {
   await page.screenshot({ path: 'artifacts/community-home.png' });
 
   // Looking up a ZIP, then moving between pages and views, keeps the ZIP.
-  // The Read-the-entry button on the Research profile opens that entry on the History page.
-  await page.goto(baseUrl + 'research/#zip-32304');
-  await page.locator('[data-hgo]').first().click();
-  await page.waitForURL(/research\/history\/\?h=h\d+/);
-  assert.ok(/bus boycott/i.test(await page.locator('#history').innerText()), 'the chosen history entry should be selected');
+  // The profile has no place story, no sample-place map, no layer table and no how-to-read block, in either view.
+  for (const path of ['research/#zip-32304', '#zip-32304']) {
+    await page.goto(baseUrl + path);
+    await page.waitForFunction(() => /Tallahassee/.test((document.getElementById('readout') || {}).innerText || ''));
+    const body = await page.locator('main').innerText();
+    assert.ok(!/The story of/i.test(body), path + ' should show no place story');
+    assert.ok(!/geography/i.test(body), path + ' should show no geography block');
+    assert.ok(!/Every layer for/i.test(body), path + ' should show no layer table');
+    assert.ok(!/Context and how to read/i.test(body) && !/How to read a ZIP/i.test(body), path + ' should show no how-to-read block');
+  }
   // Get help: the state numbers follow the typed ZIP.
   await page.goto(baseUrl + 'get-help/');
   await page.locator('#zl-zipbar-in').fill('48205'); await page.locator('#zl-zipbar-go').click();

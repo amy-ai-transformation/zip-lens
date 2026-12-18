@@ -259,16 +259,9 @@
     const lookup=document.getElementById('lookup');
     if(!lookup||lookup.dataset.zlOrganized)return;
     wrapInDetails(document.getElementById('health'),'zl-health-details','zl-health-summary');
-    wrapInDetails(lookup.querySelector('.two.gap14'),'zl-context-details','zl-context-summary');
-    wrapInDetails(document.getElementById('zlayers'),'zl-map-details','zl-map-summary');
-    const geography=document.getElementById('zl-map-details');
-    const map=document.getElementById('mapbox');
-    const layerTable=document.getElementById('zlayers');
-    if(geography&&map&&layerTable&&!geography.contains(map)){
-      map.classList.add('zl-community-map');
-      geography.insertBefore(map,layerTable);
-      geography.open=true;
-    }
+    /* The "how to read a ZIP" block, the map of sample places and the layer table are not shown on the profile. */
+    const how=lookup.querySelector('.two.gap14');if(how)how.hidden=true;
+    const layers=document.getElementById('zlayers');if(layers)layers.hidden=true;
     wrapInDetails(document.getElementById('share'),'zl-share-details','zl-share-summary');
     lookup.dataset.zlOrganized='true';
   }

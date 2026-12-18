@@ -17,7 +17,7 @@ export const VIEWS = {
     label: { en: 'Research', es: 'Investigación' },
     description: { en: 'For researchers, educators, analysts and policy teams', es: 'Para investigadores, educadores, analistas y equipos de políticas' },
     pages: [
-      { slug: 'research', key: 'lookup', label: { en: 'ZIP profile', es: 'Perfil por ZIP' }, title: 'ZIP profile', sections: ['lookup', 'placestory'] },
+      { slug: 'research', key: 'lookup', label: { en: 'ZIP profile', es: 'Perfil por ZIP' }, title: 'ZIP profile', sections: ['lookup'] },
       { slug: 'research/compare', key: 'compare', label: { en: 'Compare and trends', es: 'Comparar y tendencias' }, title: 'Compare and trends', sections: ['compare', 'dashboards', 'trends'] },
       { slug: 'research/evidence', key: 'evidence', label: { en: 'Evidence', es: 'Evidencia' }, title: 'Evidence', sections: ['lenses', 'opportunity-atlas', 'works', 'accountability', 'money'] },
       { slug: 'research/history', key: 'history', label: { en: 'History', es: 'Historia' }, title: 'How we got here: a history of poverty', sections: ['history'] },

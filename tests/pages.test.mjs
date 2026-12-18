@@ -112,14 +112,14 @@ test('every page without its own lookup gets a ZIP box that shows a short answer
   assert.match(exp, /typeof lookup==='function'/);
 });
 
-test('the Community view has no 18-place sample tools and no local story; the History button opens the Research History page', () => {
+test('neither view shows a place story, the sample-place map or the how-to-read block on the profile', () => {
   assert.deepEqual(VIEWS.community.pages[0].sections, ['lookup']);
-  assert.ok(VIEWS.research.pages[0].sections.includes('placestory'));
+  assert.deepEqual(VIEWS.research.pages[0].sections, ['lookup']);
   const exp = read('src/experience.js');
   assert.match(exp, /function hideForCommunity\(\)/);
   assert.match(exp, /\['zlayers','scatter','tbl'\]/);
-  assert.match(exp, /\[data-hgo\]/);
-  assert.match(exp, /get\('h'\)/);
+  assert.ok(!/zl-map-summary'\)|wrapInDetails\(document.getElementById\('zlayers'\)/.test(exp), 'the geography block is not built');
+  assert.ok(!VIEWS.community.pages.flatMap(p => p.sections).includes('placestory'));
 });
 
 test('scams and predatory loans are a Community page, not Research; audits stay in Research', () => {
