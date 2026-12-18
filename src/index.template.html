@@ -351,7 +351,6 @@ button.drow { cursor: pointer; }
       <nav aria-label="Sections" id="secnav">
         <a href="#lookup" data-i18n="nav_lookup">Lookup</a>
         <a href="#compare" data-i18n="nav_compare">Compare</a>
-        <a href="#dashboards" data-i18n="nav_dash">Dashboards</a>
         <a href="#lenses" data-i18n="nav_lenses">Topics</a>
         <a href="#act" data-i18n="nav_act">Act</a>
         <a href="#assist" data-i18n="nav_assist">Get assistance</a>
@@ -437,8 +436,8 @@ button.drow { cursor: pointer; }
 
 <section id="compare">
   <div class="head">
-    <h2 data-i18n="sec_compare">Compare the sample</h2>
-    <p>Where the 18 sample ZIPs are, how poverty and health measures line up, and every figure in one sortable table.</p>
+    <h2 data-i18n="sec_compare">Compare places</h2>
+    <p>Compare two ZIP codes side by side, or see how one ZIP changed between two five-year periods.</p>
   </div>
   <div class="two">
     <div class="panel fig" id="mapbox"></div>
@@ -447,24 +446,12 @@ button.drow { cursor: pointer; }
   <div class="panel fig gap14" id="tbl"></div>
 </section>
 
-<section id="dashboards">
-  <div class="head">
-    <h2 data-i18n="sec_dash">Interactive dashboards</h2>
-    <p>Hover over a bar, tap it, or move through the bars with the Tab key. The box under each chart explains what you are looking at, and a table button shows the same numbers as text. Tapping a ZIP code in the first dashboard selects it everywhere on the page.</p>
-  </div>
-  <div class="chipbtns" id="dtabs" role="group" aria-label="Dashboards"></div>
-  <div class="panel" id="dboard"></div>
-</section>
-
 <section id="trends">
   <div class="head">
-    <h2 data-i18n="sec_trends">Is it getting better or worse?</h2>
-    <p>Two views: the nation over the past year, and the ZIP you picked over time.</p>
+    <h2 data-i18n="sec_trends">National context</h2>
+    <p>The national picture for the most recent year, for context only. For change in a ZIP code, use the five-year comparison above: it compares two non-overlapping ACS periods and shows the margin of error on the change.</p>
   </div>
-  <div class="two">
-    <div class="panel" id="ntrend"></div>
-    <div class="panel" id="ztrend"></div>
-  </div>
+  <div class="panel" id="ntrend"></div>
 </section>
 
 <section id="lenses">
@@ -750,28 +737,35 @@ button.drow { cursor: pointer; }
   </div>
 </section>
 
+<section id="downloads">
+  <div class="head">
+    <h2>Dataset and downloads</h2>
+    <p>The complete, versioned dataset behind this site: every ZIP Code Tabulation Area (ZCTA) in one file, with margins of error, coefficients of variation, percentiles and a data dictionary. Use these files for analysis; use the buttons below only for a single profile.</p>
+  </div>
+  <div class="panel" id="zl-dl-panel">
+    <p class="small muted" role="status" id="zl-dl-status">Loading the file list&hellip;</p>
+    <div id="zl-dl-body"></div>
+  </div>
+  <div class="panel gap14" id="zl-dl-cite" hidden>
+    <h3>Cite the dataset</h3>
+    <p class="small muted">Cite this dataset and the original sources it compiles (U.S. Census Bureau, American Community Survey; CDC PLACES).</p>
+    <textarea id="zl-dl-citetxt" rows="3" readonly aria-label="Dataset citation"></textarea>
+    <div class="row"><button class="btn" type="button" id="zl-dl-copy">Copy citation</button><span class="small muted" id="zl-dl-copymsg" role="status" aria-live="polite"></span></div>
+    <p class="small muted" id="zl-dl-license"></p>
+  </div>
+</section>
+
 <section id="export">
   <div class="head">
-    <h2>Export data (CSV)</h2>
-    <p>Download the figures behind the page as a spreadsheet file. Each file carries the margins of error, sources, vintage and limits, so a number does not travel without its caveats.</p>
+    <h2>Export one ZIP (CSV)</h2>
+    <p>Download one ZIP profile as a spreadsheet file. Each file carries the margins of error, sources, vintage and limits, so a number does not travel without its caveats.</p>
   </div>
-  <div class="two">
-    <div class="panel">
-      <h3>This ZIP profile</h3>
-      <p class="small muted" id="export-profile-desc"></p>
-      <div class="row"><button class="btn" type="button" data-csv="profile">Download profile (CSV)</button></div>
-    </div>
-    <div class="panel">
-      <h3>Comparison set</h3>
-      <p class="small muted" id="export-compare-desc"></p>
-      <div class="row"><button class="btn" type="button" data-csv="compare">Download comparison (CSV)</button></div>
-    </div>
+  <div class="panel">
+    <h3>This ZIP profile</h3>
+    <p class="small muted" id="export-profile-desc"></p>
+    <div class="row"><button class="btn" type="button" data-csv="profile">Download profile (CSV)</button></div>
   </div>
-  <div class="panel gap14">
-    <h3>Current dashboard table</h3>
-    <p class="small muted">The table behind whichever dashboard you last opened on Compare and trends, with its sources.</p>
-    <div class="row"><button class="btn" type="button" data-csv="dashboard">Download dashboard table (CSV)</button></div>
-  </div>
+  <p class="small muted">To download a two-ZIP comparison, use the download button under the comparison on Compare and trends. For many ZIP codes, use the full dataset above.</p>
   <p class="small muted" id="exportstatus" role="status" aria-live="polite"></p>
 </section>
 
@@ -818,33 +812,49 @@ button.drow { cursor: pointer; }
 
 <section id="method">
   <div class="head">
-    <h2 data-i18n="sec_method">Sources, method and limits</h2>
-    <p>Read this before using any number in public. It is also the page a reviewer should start with.</p>
+    <h2 data-i18n="sec_method">Methods and limitations</h2>
+    <p>How each figure was produced, what it can and cannot support, and how to cite it. The data dictionary in the downloads gives the column-level definitions.</p>
   </div>
   <div class="cols">
     <div class="panel">
-      <h3>How the numbers were gathered</h3>
+      <h3>Data and geography</h3>
       <ul class="plain">
-        <li>Census figures are ACS __ACS_YEAR__ 5-year estimates, downloaded from the Census Bureau’s own data service (the Census API). They were last updated __CENSUS_REFRESHED__. The page checks for newer figures on the first day of each month.</li>
-        <li>Margins of error are at 90% confidence. Two places differ clearly only if |a − b| is larger than √(MOE a² + MOE b²).</li>
-        <li>Health figures come from the CDC PLACES ZCTA data set, 2025 release, through the CDC’s public data API. They are crude (not age-adjusted) model-based estimates built from BRFSS survey responses, so a ZIP with an older population shows more disability for that reason alone.</li>
-        <li>Place names for the ZIPs were added by hand.</li>
-        <li>Each ZIP’s figures were matched to its ZIP code by hand. Check a ZIP against data.census.gov before quoting it.</li>
-        <li>The scatter plot shows association across 18 hand-picked places. It is not a national estimate and it does not show cause.</li>
-        <li>The history entries and life stories are labeled by source type: government source, primary document, scholarly work, university or research institution, or news or magazine report. Where an entry rests on a magazine or news report, its note says so. No entry relies on an encyclopedia that anyone can edit.</li>
-        <li>The audit figures come from GAO reports and web pages. They are national and program-level, and they say nothing about any ZIP.</li>
-        <li>Counties for each ZIP were assigned by hand. Check before relying on one.</li>
-        <li>The “what you can do” links go to each organization’s own site. A listing is not an endorsement.</li>
+        <li><b>Census.</b> American Community Survey (ACS) __ACS_YEAR__ 5-year estimates, retrieved from the Census Bureau&rsquo;s API and last refreshed __CENSUS_REFRESHED__. These are period estimates pooled over five years, not a single-year snapshot, and each carries sampling error.</li>
+        <li><b>Health.</b> CDC PLACES, ZCTA release of 2025 (dataset kee5-23sr). These are model-based estimates, not direct measurements (see below).</li>
+        <li><b>Geography.</b> Census ZIP Code Tabulation Areas (ZCTAs), 2020 vintage. A ZCTA approximates the area served by a ZIP code and is not the same thing: PO-box-only and single-building ZIP codes have no ZCTA, and a ZCTA can cross county and state lines. The place, county and state labels use the county or place with the largest land overlap, so they are labels, not boundaries.</li>
+        <li><b>Unit of analysis.</b> Everything here describes areas. A ZCTA figure says nothing about any one person in it (the ecological fallacy), and results can change with how areas are drawn (the modifiable areal unit problem). Do not read a ZCTA as a neighborhood.</li>
       </ul>
     </div>
     <div class="panel">
-      <h3>For reviewers</h3>
+      <h3>Census measures and uncertainty</h3>
       <ul class="plain">
-        <li>Break it. Pick any figure and try to find a number that contradicts it.</li>
-        <li>Is a margin of error missing, or a ZIP treated as a neighborhood?</li>
-        <li>Is any sentence stronger than its source?</li>
+        <li><b>Variables.</b> Population B01003_001; median age B01002_001; median household income B19013_001; per capita income B19301_001; poverty B17001_001 and B17001_002; bachelor&rsquo;s degree or higher B15003_001 and B15003_022 to 025 (adults 25 and over); median gross rent B25064_001; rent burden B25070_001 to 011 (renters paying 30% or more of income); mean commute B08013_001 / B08303_001; households with no vehicle B08201_001 and 002; median earnings B20002_001.</li>
+        <li><b>Margins of error</b> are the Census Bureau&rsquo;s 90% margins. For derived percentages and ratios I used the Census approximation formulas for proportions, ratios and sums. These ignore covariance between components and are approximations, which the Census Bureau notes for any user-derived margin.</li>
+        <li><b>Coefficient of variation</b> is (margin of error / 1.645) divided by the absolute estimate, in percent. No cut-off is applied: a high CV is a signal to read the estimate with care, not a ruling that it is unusable.</li>
+        <li><b>Poverty universe.</b> The ACS poverty rate covers people whose poverty status is determined, which leaves out people in institutions, military group quarters and college dormitories. In college towns the rate describes a narrower group than the whole population.</li>
+        <li><b>Missing values.</b> The Census codes for &ldquo;not available&rdquo; and suppressed values are treated as missing. Nothing is imputed, and the share of missing values is highest for rent (roughly a quarter of ZCTAs).</li>
+        <li><b>Dollars</b> are inflation-adjusted by the Census Bureau to the final year of the ACS period.</li>
       </ul>
-      <p class="small muted">Corrections change the page and the source note beside the figure.</p>
+    </div>
+  </div>
+  <div class="cols gap14">
+    <div class="panel">
+      <h3>CDC PLACES health estimates</h3>
+      <ul class="plain">
+        <li>PLACES uses multilevel regression and poststratification: a model for each measure, fitted to Behavioral Risk Factor Surveillance System (BRFSS) responses with age, sex, race and ethnicity, education and a county-level poverty measure as inputs, then applied to census block population counts and totaled to ZCTAs. Its 95% confidence intervals come from 1,000 simulated datasets. See <a href="https://www.cdc.gov/places/methodology/index.html" target="_blank" rel="noopener">CDC&rsquo;s PLACES methodology</a>.</li>
+        <li>Because part of the model works at county level, differences between ZCTAs in the same county partly reflect the model&rsquo;s structure and the ZCTA&rsquo;s population mix, not independent local measurements. Treat the PLACES figure as a modeled estimate, and do not use it as an independent check on the Census figures.</li>
+        <li>The figures are crude prevalence, not age-adjusted, so a ZCTA with an older population will show higher values for age-related conditions.</li>
+        <li>This site makes no claim about change over time in PLACES values across release years, because the releases use different model versions and population bases.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Percentiles, comparison and change</h3>
+      <ul class="plain">
+        <li><b>Percentiles</b> rank the point estimate against every ZCTA with a value, nationally and within the state of the ZCTA&rsquo;s label. They use mid-rank for ties, count every ZCTA once (no population weighting) and ignore each estimate&rsquo;s own uncertainty. The range shown beside a percentile is the percentile of the low and high ends of the margin or interval. Percentiles shown on the page are read from a 101-point table and are accurate to about one point; the downloadable percentile file is exact.</li>
+        <li><b>&ldquo;Clearly different.&rdquo;</b> Two estimates are called clearly different when the gap exceeds the square root of the sum of the two squared margins of error (90% level). That test applies to one comparison. If you make many comparisons, some will pass by chance.</li>
+        <li><b>Change over time.</b> The five-year comparison sets 2015&ndash;2019 against 2020&ndash;2024, which do not overlap, adjusts dollars with the Census R-CPI-U-RS series and reports a margin of error on the change. ZCTA boundaries were redrawn for 2020, so some areas changed shape between the two periods; check the comparability note on the panel. Never compare overlapping ACS periods.</li>
+        <li><b>Not shown.</b> These estimates describe association and conditions, not cause. Nothing here is a forecast.</li>
+      </ul>
     </div>
   </div>
   <div class="panel gap14">
@@ -852,8 +862,8 @@ button.drow { cursor: pointer; }
     <ol class="srcs" id="srcs"></ol>
   </div>
   <div class="panel" id="citebox" style="margin-top:18px">
-    <h3>Cite this page</h3>
-    <p class="small muted">If you use something from Zip Lens in a paper, a grant application or a post, cite it, and cite the original source named next to each figure.</p>
+    <h3>Cite this site</h3>
+    <p class="small muted">To cite the data, use the dataset citation under Dataset and downloads. To cite the site, use the text below, and cite the original source named next to each figure.</p>
     <textarea id="citetxt" rows="4" readonly aria-label="Citation text"></textarea>
     <div class="row"><button class="btn" type="button" data-cite="1">Copy citation</button><span id="citemsg" class="small muted" role="status" aria-live="polite"></span></div>
   </div>
@@ -1269,8 +1279,8 @@ const STR = {
     theme_label:'Pantalla', size_label:'Tamaño del texto', lang_label:'Idioma',
     draft_banner:'Traducción en borrador. Todavía no la ha revisado un voluntario.',
     sec_lookup:'Consulta', type_zip:'O escriba cualquier código postal', look_up:'Buscar',
-    sec_compare:'Comparar la muestra', sec_lenses:'Otras formas de ver', sec_history:'Cómo llegamos aquí', sec_data:'Índice de datos públicos',
-    sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'¿Mejora o empeora?', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio y fraude', sec_scams:'Estafas y préstamos abusivos', sec_method:'Fuentes, método y límites'
+    sec_compare:'Comparar lugares', sec_lenses:'Otras formas de ver', sec_history:'Cómo llegamos aquí', sec_data:'Índice de datos públicos',
+    sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'Contexto nacional', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio y fraude', sec_scams:'Estafas y préstamos abusivos', sec_method:'Fuentes, método y límites'
   }
 };
 function t(k) { return (STR[lang] && STR[lang][k]) || null; }
@@ -1901,30 +1911,19 @@ function renderReadout() {
   const url = 'https://censusreporter.org/profiles/86000US' + d.z + '-' + d.z + '/';
   const hasPov = d.pov != null && d.povM != null;
   const facts = [];
-  const COMM = window.ZL_VIEW === 'community';
-  if (COMM) { /* residents see their own ZIP only: no sample ranking */ }
-  else if (hasPov && !d.extra) {
-    const rank = SORTED.findIndex(x => x.z === sel) + 1;
-    facts.push('Poverty rate ranks <b>' + rank + ' of ' + Z.length + '</b> in this sample, from highest to lowest.');
-  } else if (hasPov) {
-    const below = Z.filter(o => o.pov < d.pov).length;
-    facts.push('Its poverty rate is higher than <b>' + below + ' of the ' + Z.length + '</b> sample ZIP codes on this page.');
-  }
   if (hasPov) {
     const lo = Math.max(0, d.pov - d.povM).toFixed(1), hi = (d.pov + d.povM).toFixed(1);
-    const same = Z.filter(o => o.z !== sel && !differs(d, o)).map(o => o.z);
     facts.push('The true rate is probably between <b>' + lo + '%</b> and <b>' + hi + '%</b>.');
-    if (!COMM) facts.push(same.length ? 'Not clearly different from ' + same.join(', ') + ' once margins of error are counted.' : 'Clearly different from every other ZIP in the sample once margins of error are counted.');
   } else {
     facts.push('The Census did not publish a poverty rate for this ZIP area. That usually means very few people live here, or most live in group quarters such as dorms, barracks or prisons.');
   }
   let note = d.note || '';
-  if (COMM) note = note.replace(/This is the highest poverty rate in the sample\.\s*/, '');
+  note = note.replace(/This is the highest poverty rate in the sample\.\s*/, '');
   if (!note && d.povM >= 5) note = 'The margin of error is wide (±' + d.povM.toFixed(1) + ' points), so treat the poverty rate as a range, not a point.';
   if (!note && d.extra && d.pop != null && d.pop < 1000) note = 'Fewer than 1,000 people live here, so every figure has a wide margin of error.';
   document.getElementById('readout').innerHTML =
     '<div class="readout-head"><h3 style="font-size:1.5rem">' + d.z + ' &middot; ' + d.place + '</h3><span class="chip">ZIP Code Tabulation Area</span></div>' +
-    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + (COMM ? 'The figures come straight from the Census Bureau and CDC files.' : 'Not one of the 18 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.') + '</p>' : '') +
+    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + 'The figures come straight from the Census Bureau and CDC files.' + '</p>' : '') +
     '<div class="stats">' +
       stat('People living here', n0(d.pop), '') +
       stat('Poverty rate', pct(d.pov), hasPov ? '&plusmn; ' + d.povM.toFixed(1) + ' points &middot; ' + n0(d.povN) + ' people &plusmn; ' + n0(d.povNM) : '') +
@@ -2181,17 +2180,6 @@ function renderTrends() {
     '<li>Real median household income was <b>$87,460</b>, up 2.6% from $85,210 in 2024.</li></ul>' +
     '<p class="small muted">The page does not attribute the declines to specific causes. A fall in one year does not undo longer trends: see the 90% to 50% figures under What works.</p>' +
     '<p class="srcline">Source: ' + '<a href="https://www.census.gov/newsroom/press-releases/2026/income-poverty-health-insurance-coverage.html" target="_blank" rel="noopener">Census Bureau, Poverty in the United States: 2025</a>, released September 15, 2026.</p>';
-  const d = BYZ[sel], t = d.trend;
-  let body;
-  if (t && t.pov != null && d.pov != null) {
-    const ch = d.pov - t.pov, moe = Math.sqrt(d.povM * d.povM + t.povM * t.povM), sig = Math.abs(ch) > moe;
-    body = '<p>Poverty rate: <b>' + t.pov.toFixed(1) + '%</b> (±' + t.povM.toFixed(1) + ') in ' + t.period + ', and <b>' + d.pov.toFixed(1) + '%</b> (±' + d.povM.toFixed(1) + ') in __ACS_PERIOD__. The change is <b>' + (ch > 0 ? '+' : '') + ch.toFixed(1) + ' points</b>.</p>' +
-      '<p>' + (sig ? 'The change is larger than the combined margin of error (±' + moe.toFixed(1) + '), so it is probably real.' : 'The change is within the combined margin of error (±' + moe.toFixed(1) + '), so these two periods cannot be told apart.') + '</p>';
-  } else {
-    body = '<p>No earlier-period figure for this ZIP is on this page.</p>';
-  }
-  document.getElementById('ztrend').innerHTML = '<h3>' + d.z + ' over time</h3>' + body +
-    '<div class="note"><b>How to compare over time.</b> Compare two five-year periods that do not overlap, such as 2015 to 2019 and __ACS_PERIOD__. Never compare overlapping periods. ZIP code areas are redrawn after each census, so an area’s 2015 to 2019 boundary may not match its __ACS_PERIOD__ boundary. Treat any ZIP trend as a clue, not a finding.</div>';
 }
 function feedbackContext() { return 'ZIP I was looking at: ' + sel + '\n\n'; }
 function feedbackBody() { const el = document.getElementById('fbtxt'); return feedbackContext() + (el ? el.value : ''); }
@@ -2645,6 +2633,7 @@ function exportBar(M) {
     '<span id="expmsg" class="small muted" role="status" aria-live="polite"></span></div>';
 }
 function renderDash() {
+  if (!document.getElementById('dboard')) return; /* the dashboards section is not part of the site; this code is kept dormant */
   const tabs = [['rank', 'Compare ZIP codes'], ['gap', 'Two places side by side'], ['cliff', 'Benefit lines'], ['then', 'Then and now'], ['cost', 'What it costs to live'], ['nation', 'The nation in 2025']];
   document.getElementById('dtabs').innerHTML = tabs.map(t => '<button class="btn" type="button" data-dtab="' + t[0] + '" aria-pressed="' + (t[0] === dtab) + '">' + t[1] + '</button>').join('');
   const M = dashModel(); window.__dash = M;

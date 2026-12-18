@@ -1,6 +1,7 @@
 // Builds dist/index.html from the page template plus the data files.
 // Run with: npm run build
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { writeAll as writeDownloads } from './build-downloads.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { VIEWS, allPages, rootFor } from '../src/pages.mjs';
@@ -115,8 +116,10 @@ export function injectExperienceLayer(html, ctx) {
     if (!html.includes(LOADER_OLD)) throw new Error('The page loader changed; update the preview bundle swap in build-site.mjs');
     html = html.replace(LOADER_OLD, () => LOADER_BUNDLE);
   }
+  const downloadsJs = ctx && ctx.downloadsJs ? '\n<script id="zip-lens-downloads">\n' + ctx.downloadsJs + '\n</script>' : '';
+  const benchmarksJs = ctx && ctx.benchmarksJs ? '\n<script id="zip-lens-benchmarks">\n' + ctx.benchmarksJs + '\n</script>' : '';
   const zipCompareJs = ctx && ctx.zipCompareJs ? '\n<script id="zip-lens-zip-compare">\n' + ctx.zipCompareJs + '\n</script>' : '';
-  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + previewShim + zipCompareJs + exportJs;
+  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + previewShim + zipCompareJs + benchmarksJs + downloadsJs + exportJs;
   const styled = html.replace('</style>', '</style>' + '\n' + style);
   return styled + '\n' + script + '\n';
 }
@@ -128,7 +131,7 @@ export function shapeForPage(html, page, baseUrl) {
   const url = baseUrl + (page.slug ? page.slug + '/' : '');
   if (!/^\s*<!DOCTYPE/i.test(out)) out = '<!DOCTYPE html>\n<html lang="en">\n' + out;
   // The way back to the site root must exist before the page script runs: a #zip-12345 link looks up data files at load.
-  out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug)) + ';window.ZL_VIEW=' + JSON.stringify(page.view) + ';(function(){var e=document.documentElement;e.setAttribute("data-zl-view",window.ZL_VIEW);e.setAttribute("data-zl-zip",window.ZL_VIEW==="community"&&!/^#zip-\\d{5}$/.test(location.hash)?"none":"set");})();</script>');
+  out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug)) + ';window.ZL_VIEW=' + JSON.stringify(page.view) + ';(function(){var e=document.documentElement;e.setAttribute("data-zl-view",window.ZL_VIEW);e.setAttribute("data-zl-zip",(window.ZL_VIEW==="community"||'+JSON.stringify(['lookup','compare','data'].includes(page.key))+')&&!/^#zip-\\d{5}$/.test(location.hash)?"none":"set");})();</script>');
   out = out.replace(/<title>[^<]*<\/title>/, '<title>' + page.title.replace(/&/g, '&amp;') + ' | Zip Lens</title>')
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
     .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">');
@@ -177,12 +180,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // One build of the full page, then one HTML file per page: each shows only its own sections.
   const full = buildPage(template, zipsFile, map, settings);
   const zipCompareSource = readFileSync(join(root, 'src', 'zip-compare.js'), 'utf8');
+  const downloadsSource = readFileSync(join(root, 'src', 'downloads.js'), 'utf8');
+  const benchmarksSource = readFileSync(join(root, 'src', 'benchmarks.js'), 'utf8');
   const exportSource = fillYears(readFileSync(join(root, 'src', 'research-export.js'), 'utf8'), zipsFile);
   let totalBytes = 0;
   for (const page of allPages()) {
     const shaped = shapeForPage(full, page, baseUrl);
     const shapedPreview = linked ? shaped.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Preview of the reorganized Zip Lens site: separate Community and Research pages for exploring U.S. ZIP code poverty, income and health data, with a Research CSV export. Pages are linked with a short menu in each view.">') : shaped;
-    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '', previewBundles: linked });
+    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', downloadsJs: page.sections.includes('downloads') ? downloadsSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '', benchmarksJs: page.view === 'research' && page.sections.includes('lookup') ? benchmarksSource : '', previewBundles: linked });
     const dir = join(outDir, page.slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);
@@ -204,6 +209,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) (bundles[f[0]] ||= {})[f.slice(0, 3)] = JSON.parse(readFileSync(join(zdir, f), 'utf8'));
       for (const [d, b] of Object.entries(bundles)) { mkdirSync(join(outDir, 'zcta'), { recursive: true }); writeFileSync(join(outDir, 'zcta', 'bundle-' + d + '.json'), JSON.stringify(b)); }
     } else if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);
+    // The percentile table the Research profile reads, and (live site only) the complete downloadable dataset.
+    writeDownloads(outDir, { includeDownloads: mode === 'dist' });
     const comparisonDir = join(root, 'data', 'comparison');
     if (existsSync(comparisonDir)) for (const f of readdirSync(comparisonDir)) if (f === 'meta.json' || /^\d{3}\.json$/.test(f)) copy(join(comparisonDir, f), 'comparison/' + f);
   }

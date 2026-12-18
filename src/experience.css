@@ -2170,6 +2170,8 @@ html[data-zl-zip="none"] .two:has(#foryou),
 html[data-zl-zip="none"] #zl-zipbar-card,
 html[data-zl-zip="none"] #zl-compare-link,
 html[data-zl-zip="none"] #assistbody,
-html[data-zl-zip="none"] #officials { display: none !important; }
+html[data-zl-zip="none"] #officials,
+html[data-zl-zip="none"] #zl-benchmarks,
+html[data-zl-zip="none"] #zl-five-year { display: none !important; }
 html:not([data-zl-zip="none"]) .zl-zip-first { display: none; }
 .zl-zip-first { margin: 10px 0 0; font-weight: 600; }

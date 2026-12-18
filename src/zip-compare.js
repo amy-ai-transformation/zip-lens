@@ -90,8 +90,29 @@
     $('zl-zc-out').innerHTML = '<div class="tablewrap" role="region" tabindex="0" aria-label="' + esc(L.cap(A.z, B.z)) + '"><table style="min-width:560px"><caption class="sr-only" style="position:absolute;left:-9999px">' + esc(L.cap(A.z, B.z)) + '</caption>' +
       '<thead><tr><th scope="col">' + esc(L.measure) + '</th><th scope="col">' + place(A) + '</th><th scope="col">' + place(B) + '</th><th scope="col">' + esc(L.gap) + '</th></tr></thead><tbody>' +
       '<tr><th scope="row" colspan="4" class="sublab">' + esc(L.group1) + '</th></tr>' + rows + (hrows ? '<tr><th scope="row" colspan="4" class="sublab">' + esc(L.group2) + '</th></tr>' + hrows : '') +
-      '</tbody></table></div><p class="small muted">' + esc(L.census) + ' ' + (hrows ? esc(L.cdc) + ' ' : '') + esc(L.note) + '</p>';
+      '</tbody></table></div>' + (window.ZL_VIEW === 'research' ? '<div class="row"><button class="btn" type="button" id="zl-zc-csv">' + esc(es() ? 'Descargar esta comparaci\u00f3n (CSV)' : 'Download this comparison (CSV)') + '</button></div>' : '') + '<p class="small muted">' + esc(L.census) + ' ' + (hrows ? esc(L.cdc) + ' ' : '') + esc(L.note) + '</p>';
   }
+  function csvCell(v) { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+  function downloadCsv() {
+    if (!last) return;
+    const head = ['Measure', 'Unit', 'ZIP ' + last[0].z + ' estimate', 'ZIP ' + last[0].z + ' margin of error (90%)', 'ZIP ' + last[1].z + ' estimate', 'ZIP ' + last[1].z + ' margin of error (90%)', 'Clearly different at 90%'];
+    const rows = [head];
+    MEASURES.en.forEach(([k, name, u, mk]) => {
+      const A = last[0], B = last[1];
+      const diff = mk && A[k] != null && B[k] != null && A[mk] != null && B[mk] != null ? (Math.abs(A[k] - B[k]) > Math.sqrt(A[mk] * A[mk] + B[mk] * B[mk]) ? 'yes' : 'no') : '';
+      rows.push([name, u, A[k], mk ? A[mk] : '', B[k], mk ? B[mk] : '', diff]);
+    });
+    [['Frequent mental distress', 0], ['Depression', 3], ['Binge drinking', 6], ['No health insurance, 18-64', 9], ['Any disability', 10], ['Current smoking', 11]].forEach(([name, i]) => {
+      const pa = healthOf(last[0].z), pb = healthOf(last[1].z);
+      rows.push(['CDC PLACES: ' + name, 'percent (model-based, crude)', pa ? pa[i] : '', '', pb ? pb[i] : '', '', '']);
+    });
+    rows.push([]); rows.push(['Source: U.S. Census Bureau ACS 5-year estimates and CDC PLACES. Margins of error are 90% (Census). Estimates describe ZIP Code Tabulation Areas, not neighborhoods or individuals. Cite the original sources.']);
+    const text = '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'zip-lens-compare-' + last[0].z + '-' + last[1].z + '.csv'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+  document.addEventListener('click', e => { if (e.target && e.target.id === 'zl-zc-csv') downloadCsv(); });
   async function run(ev) {
     if (ev) ev.preventDefault();
     const L = t(), a = $('zl-zc-a').value.trim(), b = $('zl-zc-b').value.trim(), msg = $('zl-zc-msg');

@@ -40,7 +40,7 @@ test('the Research page carries the CSV export and Community pages do not load i
   const withExport = injectExperienceLayer(shapeForPage(full, research, 'https://example.test/'), { page: research, where, exportJs });
   assert.match(withExport, /zip-lens-research-export/);
   assert.match(withExport, /data-csv="profile"/);
-  assert.match(withExport, /data-csv="compare"/);
+  assert.doesNotMatch(withExport, /data-csv="dashboard"/);
   const community = allPages().find(p => p.view === 'community' && p.key === 'lookup');
   const without = injectExperienceLayer(shapeForPage(full, community, 'https://example.test/'), { page: community, where, exportJs: '' });
   assert.doesNotMatch(without, /zip-lens-research-export/);
@@ -56,7 +56,7 @@ test('CSV export keeps margins of error, sources and caveats with the numbers', 
 });
 
 test('every id a link can point to resolves to a page, and legacy help anchors land on Help', () => {
-  for (const id of ['faq', 'accessibility', 'feedback', 'glossary', 'creator-rights', 'method', 'dashboards', 'trends', 'scams', 'act']) {
+  for (const id of ['faq', 'accessibility', 'feedback', 'glossary', 'creator-rights', 'method', 'downloads', 'trends', 'scams', 'act']) {
     assert.ok(where[id] && where[id].length, `no page for #${id}`);
   }
   assert.ok(where.faq.every(w => w.slug === 'about' || w.slug === 'research/about'));

@@ -39,7 +39,7 @@
   ];
   const nameFor = (kind) => 'zip-lens-' + kind + '-' + (kind === 'profile' ? sel : new Date().toISOString().slice(0, 10));
   function profileCsv() {
-    const d = BYZ[sel]; if (!d) return null;
+    const d = BYZ[sel]; if (!d || document.documentElement.getAttribute('data-zl-zip') === 'none') return null;
     const rows = [line(['ZIP', 'Place', 'Measure', 'Estimate', 'Unit', 'Margin of error (90%, Census)', 'Range low (95%, CDC)', 'Range high (95%, CDC)', 'Source', 'Vintage'])];
     ACS_FIELDS.forEach(f => { if (d[f[0]] != null) rows.push(line([d.z, d.place, f[1], d[f[0]], f[2], f[3] && d[f[3]] != null ? d[f[3]] : '', '', '', 'U.S. Census Bureau, American Community Survey', acsLabel()])); });
     health(d).forEach(([m, v, lo, hi]) => rows.push(line([d.z, d.place, m.name + ': ' + m.def, v, 'percent', '', lo == null ? '' : lo, hi == null ? '' : hi, 'CDC PLACES', '2025 release'])));
@@ -61,7 +61,7 @@
     return { text: rows.concat(footer()).join('\n'), n: set.length };
   }
   function describe() {
-    const d = BYZ[sel];
+    const d = document.documentElement.getAttribute('data-zl-zip') === 'none' ? null : BYZ[sel];
     const set = CMP();
     const pr = document.getElementById('export-profile-desc'), cr = document.getElementById('export-compare-desc');
     if (pr) pr.textContent = d ? 'ZIP ' + d.z + ', ' + d.place + '. One row per measure, with its margin of error or confidence range, source and vintage.' : 'Pick a ZIP code first.';
@@ -79,7 +79,6 @@
     try {
       if (kind === 'profile') { const t = profileCsv(); if (!t) { say('Pick a ZIP code on the ZIP profile page first.'); return; } save(nameFor('profile'), t); say('Saved ' + nameFor('profile') + '.csv'); }
       else if (kind === 'compare') { const r = compareCsv(); save(nameFor('compare'), r.text); say('Saved ' + r.n + ' places to ' + nameFor('compare') + '.csv'); }
-      else if (kind === 'dashboard') { if (window.__dash && typeof doExport === 'function') { doExport('csv'); say('Saved the current dashboard table.'); } else say('Open Compare and trends and choose a dashboard first.'); }
     } catch (err) { say('That export did not work in this browser. Try again, or copy the numbers from the table view.'); }
   });
   window.addEventListener('hashchange', describe);

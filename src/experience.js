@@ -371,7 +371,8 @@
   }
   /* Community pages start empty: nothing is shown for a ZIP until the visitor types one. */
   function renderZipPrompt(){
-    if(PAGE.view!=='community'||!['lookup','get-help'].includes(PAGE.key))return;
+    if(!(PAGE.view==='community'?['lookup','get-help']:['lookup','compare','data']).includes(PAGE.key))return;
+    if(document.documentElement.getAttribute('data-zl-zip')!=='none'){const old=document.getElementById('zl-zip-first');if(old)old.remove();return;}
     let p=document.getElementById('zl-zip-first');
     if(!p){
       p=document.createElement('p');p.id='zl-zip-first';p.className='zl-zip-first';
@@ -379,7 +380,7 @@
       if(!anchor)return;anchor.insertAdjacentElement('afterend',p);
     }
     const es=isSpanish();
-    p.textContent=PAGE.key==='get-help'?(es?'Escriba su código postal arriba para ver la ayuda de su estado.':'Type your ZIP code above to see help for your state.'):(es?'Escriba su código postal arriba para ver su comunidad.':'Type your ZIP code above to see your community.');
+    p.textContent=PAGE.view==='research'?(es?'Escriba un código postal arriba para ver su perfil, su comparación y su descarga.':'Type a ZIP code above to see its profile, five-year change and download.'):PAGE.key==='get-help'?(es?'Escriba su código postal arriba para ver la ayuda de su estado.':'Type your ZIP code above to see help for your state.'):(es?'Escriba su código postal arriba para ver su comunidad.':'Type your ZIP code above to see your community.');
   }
   function createZipBar(){
     /* The history page is the same for everyone, so it has no ZIP box. */
@@ -429,7 +430,6 @@
   /* The community view is for typing in your own ZIP codes. The 18-place sample map, scatter, table and the layer-by-layer
      data table are for researchers, so they stay in the Research view. */
   function hideForCommunity(){
-    if(PAGE.view!=='community')return;
     ['zlayers','scatter','tbl'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true;});
     const map=document.getElementById('mapbox');if(map){map.hidden=true;if(map.parentElement&&map.parentElement.classList.contains('two'))map.parentElement.hidden=true;}
   }

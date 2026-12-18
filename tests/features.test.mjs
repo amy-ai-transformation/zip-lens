@@ -20,8 +20,8 @@ test('every menu link points to a section that exists', () => {
   for (const h of hrefs) assert.ok(full.includes('id="' + h + '"'), 'menu link without a section: ' + h);
 });
 
-test('dashboards, assistance, officials, glossary and citation sections exist', () => {
-  for (const id of ['dashboards', 'assist', 'officials', 'glossary', 'citebox']) assert.ok(full.includes('id="' + id + '"'), id);
+test('assistance, officials, glossary and citation sections exist', () => {
+  for (const id of ['assist', 'officials', 'glossary', 'citebox']) assert.ok(full.includes('id="' + id + '"'), id);
 });
 
 test('the English and Spanish toggle is in the top bar', () => {

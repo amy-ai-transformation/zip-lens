@@ -133,26 +133,63 @@ try {
   assert.ok((await page.locator('#readout').innerText()).includes('32301'), 'The ZIP should follow the visitor into Research');
   await page.getByRole('link', { name: 'Compare and trends' }).click();
   await page.waitForURL(/research\/compare\//);
-  assert.equal(await page.locator('#dashboards').isVisible(), true);
+  assert.equal(await page.locator('#dashboards').count(), 0, 'the dashboards section is gone');
+  assert.equal(await page.locator('#scatter').isVisible(), false, 'the 18-place scatter is not shown');
+  assert.equal(await page.locator('#tbl').isVisible(), false, 'the 18-place table is not shown');
+  assert.equal(await page.locator('#zl-five-year').isVisible(), true, 'the five-year comparison shows for a carried ZIP');
   await page.screenshot({ path: 'artifacts/research-compare.png' });
 
   // Research CSV export.
   await page.goto(baseUrl + 'research/data/', { waitUntil: 'networkidle' });
-  for (const kind of ['profile', 'compare']) {
-    const [download] = await Promise.all([page.waitForEvent('download'), page.locator(`[data-csv="${kind}"]`).click()]);
-    assert.match(download.suggestedFilename(), new RegExp('^zip-lens-' + kind + '-.*\\.csv$'));
+  // Research starts empty too: nothing is shown or exported for a ZIP nobody chose.
+  await page.goto(baseUrl + 'research/');
+  assert.equal(await page.locator('#readout').isVisible(), false, 'Research should show no result before a ZIP is typed');
+  assert.equal(await page.locator('#zl-benchmarks').isVisible(), false, 'no benchmark table before a ZIP is typed');
+  assert.ok(await page.locator('#zl-zip-first').isVisible(), 'Research should ask for a ZIP');
+  await page.fill('#zipin', '90210'); await page.press('#zipin', 'Enter');
+  await page.waitForSelector('#zl-benchmarks table', { timeout: 20000 });
+  const bench = await page.locator('#zl-benchmarks').innerText();
+  assert.match(bench, /Poverty rate/); assert.match(bench, /U\.S\. percentile/i); assert.match(bench, /State percentile/i); assert.match(bench, /CV/);
+  assert.match(bench, /Methods and limitations/i);
+  assert.ok(!/in the sample|sample ZIP/i.test(await page.locator('#readout').innerText()), 'no sample wording in Research');
+  await page.goto(baseUrl + 'research/data/', { waitUntil: 'networkidle' });
+  assert.ok(/Dataset and downloads/.test(await page.locator('#downloads').innerText()));
+  assert.ok(/Methods and limitations/.test(await page.locator('#method').innerText()));
+  assert.ok(/ecological fallacy/i.test(await page.locator('#method').innerText()));
+  assert.equal(await page.locator('[data-csv="dashboard"]').count(), 0);
+  await page.goto(baseUrl + 'research/data/#zip-32301', { waitUntil: 'networkidle' });
+  {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-csv="profile"]').click()]);
+    assert.match(download.suggestedFilename(), /^zip-lens-profile-.*\.csv$/);
     const stream = await download.createReadStream();
     let text = ''; for await (const chunk of stream) text += chunk;
     assert.match(text, /margin of error/i);
     assert.match(text, /ACS \d{4} 5-year/);
+  }
+  // Typed two-ZIP compare in Research offers its own CSV.
+  await page.goto(baseUrl + 'research/compare/');
+  await page.locator('#zl-zc-a').fill('32304'); await page.locator('#zl-zc-b').fill('48205'); await page.locator('#zl-zc-go').click();
+  await page.waitForSelector('#zl-zc-csv');
+  {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#zl-zc-csv').click()]);
+    assert.equal(download.suggestedFilename(), 'zip-lens-compare-32304-48205.csv');
+  }
+  // The dataset files exist and match their listed checksums.
+  {
+    const r = await page.request.get(baseUrl + 'downloads/metadata.json');
+    assert.equal(r.ok(), true, 'metadata.json is published');
+    const meta = await r.json();
+    assert.ok(meta.files.length >= 6);
+    const c = await page.request.get(baseUrl + 'downloads/zip-lens-zcta.csv');
+    assert.equal(c.ok(), true);
   }
   assert.equal(await page.locator('#community-guide').count() >= 0, true);
 
   // Older links such as #faq and #method still land on the right page.
   await page.goto(baseUrl + '#faq', { waitUntil: 'networkidle' });
   await page.waitForURL(/about\/#faq$/);
-  await page.goto(baseUrl + '#dashboards', { waitUntil: 'networkidle' });
-  await page.waitForURL(/research\/compare\/#dashboards$/);
+  await page.goto(baseUrl + '#method', { waitUntil: 'networkidle' });
+  await page.waitForURL(/research\/data\/#method$/);
 
   // Display settings, themes and large text on a content page.
   await page.goto(baseUrl, { waitUntil: 'networkidle' });

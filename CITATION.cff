@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below and cite the original Census Bureau and CDC sources."
+title: "Zip Lens ZCTA dataset: Census ACS and CDC PLACES measures for every ZIP Code Tabulation Area"
+version: "2026.12.10"
+date-released: "2026-12-10"
+type: dataset
+license: CC-BY-4.0
+url: "https://amy-ai-transformation.github.io/zip-lens/"
+repository-code: "https://github.com/amy-ai-transformation/zip-lens"
+authors:
+  - name: "Amy Smith"
+abstract: "Census ACS 5-year estimates (with margins of error) and CDC PLACES model-based estimates (with confidence limits) for every ZIP Code Tabulation Area, with a data dictionary and exact percentiles."
