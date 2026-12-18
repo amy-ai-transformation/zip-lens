@@ -40,7 +40,7 @@ async function auditAccessibility(page, viewName) {
 }
 
 const server = spawn('python3', ['-m', 'http.server', '4173', '--directory', 'dist'], { stdio: 'ignore' });
-const pagePaths = ['', 'compare/', 'get-help/', 'stories/', 'about/', 'research/', 'research/compare/', 'research/evidence/', 'research/data/', 'research/about/'];
+const pagePaths = ['', 'compare/', 'get-help/', 'stories/', 'about/', 'research/', 'research/compare/', 'research/evidence/', 'research/history/', 'research/data/', 'research/about/'];
 let browser;
 try {
   await waitForServer();
@@ -126,7 +126,7 @@ try {
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '#top', 'The skip link should be the first stop');
   assert.deepEqual(pageErrors, [], `Browser JavaScript errors: ${pageErrors.join('; ')}`);
-  console.log('Browser QA passed: ten pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
+  console.log('Browser QA passed: eleven pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

@@ -15,9 +15,10 @@ Zip Lens is a set of separate, interactive pages over the same public data and Z
 | --- | --- |
 | **Your community**: ZIP snapshot and its story | **ZIP profile**: the same lookup with its uncertainty |
 | **Compare places** | **Compare and trends**: dashboards and change over time |
-| **Get help and act**: assistance, officials, community guide | **Evidence and policy**: research lenses, history, accountability |
-| **Stories and what works** | **Data, methods and export**: CSV export, public data index, sources and method |
-| **Help and About** | **Help and About** (the same text) |
+| **Get help and act**: assistance, officials, community guide | **Evidence**: research lenses, what works, accountability |
+| **Stories and what works** | **History**: how we got here, from the poor laws of 1601 to now |
+| **Help and About** | **Data, methods and export**: CSV export, public data index, sources and method |
+| | **Help and About** (the same text) |
 
 Both views use the same lookup, source data, definitions, calculations and uncertainty treatment. The Research view adds **CSV export**: the selected ZIP profile, the whole comparison set, or the current dashboard table, each with margins of error, sources, vintage and limits. Help, About, privacy and rights are written once and shown on one page in each view. Pages are plain HTML files in folders (`/`, `/compare/`, `/research/`, `/research/data/` and so on); older `#section` links still find their page. The page map lives in `src/pages.mjs`.
 
