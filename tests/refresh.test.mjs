@@ -174,7 +174,7 @@ test('date: the page clearly distinguishes the full data refresh date from sourc
   assert.doesNotMatch(tpl, /read from Census Reporter|via Census Reporter|as shown on <a[^>]*>Census Reporter|5-yr, Census Reporter/);
   const built = buildPage(tpl, { ...data, source: 'Values from the Census Bureau API (ACS 2024 5-year), refreshed 2027-02-01.' }, {}, {});
   assert.ok(!built.includes('__CENSUS_REFRESHED__') && built.includes('2027-02-01'));
-  assert.ok(!built.includes('__DATA_REFRESHED__') && built.includes('December 10, 2026'));
+  assert.ok(!built.includes('__DATA_REFRESHED__') && built.includes(dataRefreshed(data)));
 });
 
 test('year: the template has no hard-coded Census survey year', () => {
