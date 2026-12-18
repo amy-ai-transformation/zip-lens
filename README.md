@@ -13,7 +13,7 @@ Zip Lens is a set of separate, interactive pages over the same public data and Z
 
 | Community (residents, families, community groups) | Research (researchers, educators, analysts, policy teams) |
 | --- | --- |
-| **Your community**: ZIP snapshot and its story | **ZIP profile**: the same lookup with its uncertainty |
+| **Your community**: the ZIP snapshot | **ZIP profile**: the same lookup with its uncertainty |
 | **Compare places** | **Compare and trends**: dashboards and change over time |
 | **Get help and act**: assistance, officials, community guide | **Evidence**: research lenses, what works, accountability |
 | **Stories and what works** | **History**: how we got here, from the poor laws of 1601 to now |

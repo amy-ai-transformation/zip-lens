@@ -108,6 +108,10 @@
   }
   $('zl-zc-form').addEventListener('submit', run);
   $('zl-zc-swap').addEventListener('click', () => { const a = $('zl-zc-a'), b = $('zl-zc-b'), v = a.value; a.value = b.value; b.value = v; run(); });
+  // Until the five-year dataset has been built, the community view hides its empty panel instead of showing "not published yet".
+  if (window.ZL_PAGE && window.ZL_PAGE.view === 'community') {
+    fetch((window.ZL_ROOT || '') + 'comparison/meta.json').then(r => { if (!r.ok) throw new Error('none'); }).catch(() => { const f = document.getElementById('zl-five-year'); if (f) f.hidden = true; });
+  }
   labels();
   const start = typeof sel !== 'undefined' && /^\d{5}$/.test(sel) ? sel : '';
   $('zl-zc-a').value = start;

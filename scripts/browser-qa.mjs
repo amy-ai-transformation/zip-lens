@@ -69,6 +69,11 @@ try {
   await page.screenshot({ path: 'artifacts/community-home.png' });
 
   // Looking up a ZIP, then moving between pages and views, keeps the ZIP.
+  // The Read-the-entry button on the Research profile opens that entry on the History page.
+  await page.goto(baseUrl + 'research/#zip-32304');
+  await page.locator('[data-hgo]').first().click();
+  await page.waitForURL(/research\/history\/\?h=h\d+/);
+  assert.ok(/bus boycott/i.test(await page.locator('#history').innerText()), 'the chosen history entry should be selected');
   // The ZIP box on pages without a lookup of their own.
   for (const path of ['get-help/', 'stories/', 'about/', 'compare/', 'research/compare/', 'research/evidence/', 'research/history/', 'research/data/', 'research/about/']) {
     await page.goto(baseUrl + path);
@@ -84,7 +89,7 @@ try {
   await page.goto(baseUrl);
   await page.locator('#zipin').fill('32301');
   await page.locator('#finder button[type="submit"]').click();
-  await page.locator('#readout').waitFor({ state: 'visible' });
+  await page.waitForFunction(() => (document.getElementById('readout') || {}).innerText && document.getElementById('readout').innerText.includes('32301'), null, { timeout: 15000 });
   assert.ok((await page.locator('#readout').innerText()).includes('32301'), 'ZIP lookup should render the profile');
   await page.getByRole('link', { name: 'Compare places' }).click();
   await page.waitForURL(/compare\/#zip-32301$/);

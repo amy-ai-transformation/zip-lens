@@ -2155,3 +2155,5 @@ html:not([data-zl-has-lookup]) .hero .hero-in > p.small { display: none; }
 .zl-zipbar-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .zl-zipbar-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
 .zl-zipbar-links a { padding: 4px 0; font-weight: 600; }
+
+#zlayers[hidden], #scatter[hidden], #tbl[hidden], #mapbox[hidden], .two[hidden], #zl-five-year[hidden] { display: none !important; }

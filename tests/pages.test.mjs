@@ -111,3 +111,13 @@ test('every page without its own lookup gets a ZIP box that shows a short answer
   assert.match(exp, /renderZipBar\(\);\s*\n\s*if\(shouldScroll\)/);
   assert.match(exp, /typeof lookup==='function'/);
 });
+
+test('the Community view has no 18-place sample tools and no local story; the History button opens the Research History page', () => {
+  assert.deepEqual(VIEWS.community.pages[0].sections, ['lookup']);
+  assert.ok(VIEWS.research.pages[0].sections.includes('placestory'));
+  const exp = read('src/experience.js');
+  assert.match(exp, /function hideForCommunity\(\)/);
+  assert.match(exp, /\['zlayers','scatter','tbl'\]/);
+  assert.match(exp, /\[data-hgo\]/);
+  assert.match(exp, /get\('h'\)/);
+});

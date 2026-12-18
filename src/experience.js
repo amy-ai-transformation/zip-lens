@@ -105,7 +105,8 @@
       zipLabel:'Look up a ZIP code',
       communityTitle:'ZIP profile',
       communityIntro:'Key measures with their margins of error, definitions and sources.',
-      compareTitle:'Compare ZIP codes'
+      compareTitle:'Compare ZIP codes',
+      compareIntro:'Compare the selected example ZIP areas or any two ZIP codes you type. The examples are curated for exploration; they are not a statistically representative sample of the country.'
     },
     es:{
       heroEyebrow:'INVESTIGACIÓN · ZIP LENS',
@@ -114,7 +115,8 @@
       zipLabel:'Busque un código postal',
       communityTitle:'Perfil del código postal',
       communityIntro:'Medidas principales con sus márgenes de error, definiciones y fuentes.',
-      compareTitle:'Comparar códigos postales'
+      compareTitle:'Comparar códigos postales',
+      compareIntro:'Compare las áreas de ejemplo o dos códigos postales que escriba. Los ejemplos son una selección y no una muestra representativa del país.'
     }
   };
   const copy = {
@@ -128,8 +130,8 @@
       settingsLabel:'Display and accessibility settings',
       communityTitle:'Your community at a glance',
       communityIntro:'A plain-language snapshot of key measures, what they mean, and where the numbers come from.',
-      compareTitle:'Compare communities',
-      compareIntro:'Compare the selected example ZIP areas or add a ZIP you look up. These examples are curated for exploration; they are not a statistically representative sample of the country.',
+      compareTitle:'Compare two places',
+      compareIntro:'Type any two ZIP codes to see them side by side. The Census figures come with margins of error, so you can tell a real gap from a small difference.',
       actionsTitle:'Explore practical actions',
       researchTitle:'Research & evidence',
       researchIntro:'Detailed measures, source definitions, uncertainty, methods and limitations for research, teaching and policy analysis.',
@@ -148,8 +150,8 @@
       settingsLabel:'Ajustes de pantalla y accesibilidad',
       communityTitle:'Su comunidad de un vistazo',
       communityIntro:'Un resumen claro de las medidas principales, su significado y el origen de las cifras.',
-      compareTitle:'Comparar comunidades',
-      compareIntro:'Explore diferencias y cambios con explicaciones claras de lo que los datos pueden y no pueden mostrar.',
+      compareTitle:'Comparar dos lugares',
+      compareIntro:'Escriba dos códigos postales para verlos lado a lado. Las cifras del Censo traen márgenes de error, para distinguir una diferencia real de una pequeña.',
       actionsTitle:'Explore acciones prácticas',
       researchTitle:'Investigación y evidencia',
       researchIntro:'Medidas detalladas, definiciones de fuentes, incertidumbre, métodos y limitaciones para investigación, enseñanza y análisis de políticas.',
@@ -390,10 +392,31 @@
       '<p class="zl-zipbar-links">'+links.filter(Boolean).join(' ')+'</p>';
   }
 
+  /* The community view is for typing in your own ZIP codes. The 18-place sample map, scatter, table and the layer-by-layer
+     data table are for researchers, so they stay in the Research view. */
+  function hideForCommunity(){
+    if(PAGE.view!=='community')return;
+    ['zlayers','scatter','tbl'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true;});
+    const map=document.getElementById('mapbox');if(map){map.hidden=true;if(map.parentElement&&map.parentElement.classList.contains('two'))map.parentElement.hidden=true;}
+  }
+  /* "Read the entry in History" lives on the Research History page; open it with that entry selected. */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-hgo]'); if (!b || onThisPage('history')) return;
+    const p = pageForTarget('history'); if (!p) return;
+    e.preventDefault(); e.stopPropagation();
+    window.location.href = urlFor(p.slug, '').replace(/#.*$/, '') + '?h=' + encodeURIComponent(b.dataset.hgo) + (typeof sel !== 'undefined' ? '#zip-' + sel : '');
+  }, true);
+  function openRequestedHistoryEntry(){
+    if(PAGE.key!=='history'||typeof H==='undefined')return;
+    const id=new URLSearchParams(window.location.search).get('h');
+    if(id&&H.some(x=>x.id===id)){hsel=id;era='all';renderHistory();}
+  }
   function initialize(){
     createViewSelector();
     if (hasLookup) createHomeSearch(); else createZipBar();
     createAccessibility();
+    hideForCommunity();
+    openRequestedHistoryEntry();
     organizeCommunityDetails();
     organizeReadout();
     enhanceDisclosures();
