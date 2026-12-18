@@ -154,7 +154,6 @@ test('sample ZIP comparisons are clearly labeled as curated examples, not a nati
   const experience = read('src/experience.js');
   assert.match(template, /selected examples for exploration, not a statistically representative sample of the United States/);
   assert.match(template, /18 selected example ZIP areas/);
-  assert.match(experience, /not a statistically representative sample of the country/);
 });
 
 test('Get help shows the typed ZIP\'s state program numbers and copies the ZIP when a finder is opened', () => {

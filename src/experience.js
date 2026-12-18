@@ -34,6 +34,50 @@
     });
     nav.replaceChildren(list);
   }
+  /* Once the top menu has scrolled away, a slim bar keeps the pages of this view one tap away. */
+  function renderStickyNav(){
+    const top=document.querySelector('.topnav'); if(!top)return;
+    let bar=document.getElementById('zl-sticky');
+    if(!bar){
+      bar=document.createElement('nav');bar.id='zl-sticky';bar.className='zl-sticky';bar.hidden=true;
+      document.body.insertBefore(bar,document.body.firstChild);
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(entries=>{bar.hidden=entries[0].isIntersecting;},{threshold:0}).observe(top);
+      }
+    }
+    const es=isSpanish();
+    bar.setAttribute('aria-label',es?'Acceso rápido a las páginas':'Quick page links');
+    const name=document.createElement('span');name.className='zl-sticky-view';name.textContent=PAGE.view==='research'?(es?'Investigación':'Research'):(es?'Comunidad':'Community');
+    const list=document.createElement('div');list.className='zl-sticky-list';
+    SITE.views[PAGE.view].pages.filter(p=>!p.footer).forEach(p=>{
+      const a=document.createElement('a');a.href=urlFor(p.slug,zipHash());a.textContent=L(p.label);
+      if(p.key===PAGE.key)a.setAttribute('aria-current','page');
+      list.appendChild(a);
+    });
+    const topLink=document.createElement('a');topLink.href='#top';topLink.className='zl-sticky-top';topLink.textContent=es?'Arriba':'Top';
+    topLink.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0});const h=document.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}});
+    bar.replaceChildren(name,list,topLink);
+  }
+  /* At the end of each page, the other pages of the view, so nobody has to scroll back up to move on. */
+  const PAGE_BLURB={
+    en:{lookup:'Look up any ZIP code.',compare:'Put two places side by side.','get-help':'Find help and ways to act.',stories:'Stories and what helped.',evidence:'Research, programs and audits.',history:'How we got here, from the 1600s to now.',data:'The dataset, methods and limitations.'},
+    es:{lookup:'Busque cualquier código postal.',compare:'Ponga dos lugares lado a lado.','get-help':'Encuentre ayuda y formas de actuar.',stories:'Historias y lo que ayudó.',evidence:'Investigaciones, programas y auditorías.',history:'Cómo llegamos aquí, desde el siglo XVII.',data:'Los datos, los métodos y sus límites.'}
+  };
+  function renderPageEnd(){
+    const main=document.querySelector('main'); if(!main)return;
+    let box=document.getElementById('zl-keep-going');
+    const es=isSpanish();
+    if(!box){box=document.createElement('section');box.id='zl-keep-going';box.className='zl-keep-going';const foot=main.querySelector('footer');if(foot)foot.insertAdjacentElement('beforebegin',box);else main.appendChild(box);}
+    const h=document.createElement('h2');h.textContent=es?'Siga explorando':'Keep exploring';
+    const grid=document.createElement('div');grid.className='zl-keep-grid';
+    SITE.views[PAGE.view].pages.filter(p=>!p.footer&&p.key!==PAGE.key).forEach(p=>{
+      const a=document.createElement('a');a.href=urlFor(p.slug,zipHash());
+      const t=document.createElement('strong');t.textContent=L(p.label);
+      const d=document.createElement('span');d.textContent=(PAGE_BLURB[es?'es':'en']||{})[p.key]||'';
+      a.append(t,d);grid.appendChild(a);
+    });
+    box.replaceChildren(h,grid);
+  }
   /* About, privacy and help are linked from the footer, as on most sites, not from the top menu. */
   function renderFooterLinks(){
     const slot = document.getElementById('zl-foot-links'); if (!slot) return;
@@ -109,7 +153,7 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-open-settings]') && window.zlOpenAccessibility) window.zlOpenAccessibility();
   });
-  window.addEventListener('hashchange', () => { renderNavigation(); document.querySelectorAll('[data-zl-view-choice]').forEach(a => { a.href = urlFor(SITE.views[a.dataset.zlViewChoice].pages[0].slug, zipHash()); }); routeHash(); });
+  window.addEventListener('hashchange', () => { renderNavigation(); renderStickyNav(); renderPageEnd(); document.querySelectorAll('[data-zl-view-choice]').forEach(a => { a.href = urlFor(SITE.views[a.dataset.zlViewChoice].pages[0].slug, zipHash()); }); routeHash(); });
   // Researchers are not looking for "their community": the Research view talks about ZIP codes, measures and sources.
   const researchCopy = {
     en:{
@@ -120,7 +164,7 @@
       communityTitle:'ZIP profile',
       communityIntro:'Key measures with their margins of error, definitions and sources.',
       compareTitle:'Compare ZIP codes',
-      compareIntro:'Compare the selected example ZIP areas or any two ZIP codes you type. The examples are curated for exploration; they are not a statistically representative sample of the country.'
+      compareIntro:'Compare any two ZIP codes you type, or see how one ZIP changed between two five-year periods.'
     },
     es:{
       heroEyebrow:'INVESTIGACIÓN · ZIP LENS',
@@ -130,7 +174,7 @@
       communityTitle:'Perfil del código postal',
       communityIntro:'Medidas principales con sus márgenes de error, definiciones y fuentes.',
       compareTitle:'Comparar códigos postales',
-      compareIntro:'Compare las áreas de ejemplo o dos códigos postales que escriba. Los ejemplos son una selección y no una muestra representativa del país.'
+      compareIntro:'Compare dos códigos postales que escriba, o vea cómo cambió uno entre dos periodos de cinco años.'
     }
   };
   const copy = {
@@ -457,6 +501,8 @@
     enhanceDisclosures();
     renderHome();
     renderNavigation();
+    renderStickyNav();
+    renderPageEnd();
     renderFooterLinks();
     renderZipPrompt();
     renderChrome();
@@ -494,7 +540,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderFooterLinks();renderZipPrompt();renderZipBar();renderCompareLink();});
+  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderStickyNav();renderPageEnd();renderFooterLinks();renderZipPrompt();renderZipBar();renderCompareLink();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   routeHash();
   window.addEventListener('load',()=>setTimeout(()=>{if((window.location.hash||'').length>1&&!/^#zip-/.test(window.location.hash))routeHash();},80));
