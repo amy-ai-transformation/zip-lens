@@ -363,6 +363,8 @@
     p.innerHTML='<a></a>';const a=p.firstChild;a.textContent=text;a.href=urlFor(page.slug,'#zip-'+sel);
   }
   function createZipBar(){
+    /* The history page is the same for everyone, so it has no ZIP box. */
+    if(PAGE.key==='history')return;
     if(document.getElementById('zl-zipbar'))return;
     const anchor=hero.querySelector('.zl-view-switcher')||hero.querySelector('.lede')||hero.querySelector('h1');
     if(!anchor)return;

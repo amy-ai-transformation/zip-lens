@@ -40,7 +40,7 @@ async function auditAccessibility(page, viewName) {
 }
 
 const server = spawn('python3', ['-m', 'http.server', '4173', '--directory', 'dist'], { stdio: 'ignore' });
-const pagePaths = ['', 'compare/', 'get-help/', 'stories/', 'about/', 'research/', 'research/compare/', 'research/evidence/', 'research/history/', 'research/data/', 'research/about/'];
+const pagePaths = ['', 'compare/', 'get-help/', 'stories/', 'about/', 'research/', 'research/compare/', 'research/evidence/', 'research/data/', 'research/about/'];
 let browser;
 try {
   await waitForServer();
@@ -81,11 +81,15 @@ try {
   await page.locator('#zl-zipbar-in').fill('32304'); await page.locator('#zl-zipbar-go').click();
   await page.waitForFunction(() => /Florida/.test((document.getElementById('statehelp') || {}).innerText || ''));
   // The ZIP box on pages without a lookup of their own.
-  for (const path of ['get-help/', 'stories/', 'about/', 'compare/', 'research/compare/', 'research/evidence/', 'research/history/', 'research/data/', 'research/about/']) {
+  for (const path of ['get-help/', 'stories/', 'about/', 'compare/', 'research/compare/', 'research/evidence/', 'research/data/', 'research/about/']) {
     await page.goto(baseUrl + path);
     await page.locator('#zl-zipbar-in').fill('48205'); await page.locator('#zl-zipbar-go').click();
     await page.waitForFunction(() => /Detroit/.test((document.getElementById('zl-zipbar-card') || {}).innerText || ''));
   }
+  // The history page is the same for everyone: no ZIP box, no sample places.
+  await page.goto(baseUrl + 'research/history/');
+  assert.equal(await page.locator('#zl-zipbar').count(), 0, 'the history page should have no ZIP box');
+  assert.ok(!/in the sample/i.test(await page.locator('#history').innerText()), 'the history page should not mention sample places');
   // Typed side-by-side compare: two ZIPs typed by the visitor, on the Community compare page.
   await page.goto(baseUrl + 'compare/');
   await page.locator('#zl-zc-a').fill('32304'); await page.locator('#zl-zc-b').fill('48205'); await page.locator('#zl-zc-go').click();
