@@ -349,6 +349,19 @@
     es:{label:'Escriba un código postal para verlo aquí',go:'Mostrar',five:'Ingrese cinco dígitos.',now:'Mostrando',zip:'Código postal',county:'Condado',pov:'Tasa de pobreza',inc:'Ingreso mediano del hogar',pop:'Población',
       profile:'Perfil completo de este código postal',compare:'Comparar con otro lugar',help:'Obtener ayuda para este código postal',data:'Exportar este código postal en CSV',hist:n=>n+(n===1?' entrada de historia está':' entradas de historia están')+' vinculadas a este código postal.',noHist:'No hay entradas de historia vinculadas a este código postal. La historia nacional está abajo.'}
   };
+
+  /* On the pages that have their own lookup, a direct way from the ZIP you just looked up to comparing it with another place. */
+  function renderCompareLink(){
+    if(!hasLookup)return;
+    const search=document.getElementById('zl-home-search');if(!search)return;
+    let p=document.getElementById('zl-compare-link');
+    if(!p){p=document.createElement('p');p.id='zl-compare-link';p.className='zl-compare-link';const anchor=document.getElementById('zl-finder-slot')||search;anchor.insertAdjacentElement('afterend',p);}
+    const page=SITE.views[PAGE.view].pages.find(x=>x.key==='compare');
+    if(!page||typeof sel==='undefined'){p.hidden=true;return;}
+    p.hidden=false;
+    const text=isSpanish()?'Comparar el código postal '+sel+' con otro lugar':'Compare ZIP '+sel+' with another place';
+    p.innerHTML='<a></a>';const a=p.firstChild;a.textContent=text;a.href=urlFor(page.slug,'#zip-'+sel);
+  }
   function createZipBar(){
     if(document.getElementById('zl-zipbar'))return;
     const anchor=hero.querySelector('.zl-view-switcher')||hero.querySelector('.lede')||hero.querySelector('h1');
@@ -414,6 +427,7 @@
   function initialize(){
     createViewSelector();
     if (hasLookup) createHomeSearch(); else createZipBar();
+    renderCompareLink();
     createAccessibility();
     hideForCommunity();
     openRequestedHistoryEntry();
@@ -435,6 +449,7 @@
       pendingHomeProfile=false;
       const result=originalPick.apply(this,args);
       renderZipBar();
+      renderCompareLink();
       if(shouldScroll){
         const target=document.getElementById('lookup');
         const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -455,7 +470,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderZipBar();});
+  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderZipBar();renderCompareLink();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   routeHash();
   window.addEventListener('load',()=>setTimeout(()=>{if((window.location.hash||'').length>1&&!/^#zip-/.test(window.location.hash))routeHash();},80));
