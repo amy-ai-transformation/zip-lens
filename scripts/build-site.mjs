@@ -106,7 +106,15 @@ export function injectExperienceLayer(html, ctx) {
   const exportJs = ctx && ctx.exportJs ? '\n<script id="zip-lens-research-export">\n' + ctx.exportJs + '\n</script>' : '';
   // Preview only: the artifact host takes a handful of files, so the preview ships the all-ZIP data as ten bundles (one per first
   // digit) and this loader reads from them. The live site does not include this script and reads zcta/NNN.json as before.
-  const previewShim = ctx && ctx.previewBundles ? '\n<script id="zip-lens-preview-bundles">\n(()=>{const root=window.ZL_ROOT||"",bundles={};window.loadZfile=function(k){if(!ZFILES[k]){const d=k[0];if(!bundles[d])bundles[d]=fetch(root+"zcta/bundle-"+d+".json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(e=>{delete bundles[d];throw e;});ZFILES[k]=bundles[d].then(b=>b[k]||{f:[],z:{}}).catch(e=>{delete ZFILES[k];throw e;});}return ZFILES[k];};})();\n</script>' : '';
+  const previewShim = '';
+  // The preview reads the ZIP data from the ten bundles. The swap is made in the page's own loader (not by a later script),
+  // so a ZIP carried in the address is read the same way as a typed one from the first moment.
+  const LOADER_OLD = "if (!ZFILES[k]) ZFILES[k] = fetch((window.ZL_ROOT || '') + 'zcta/' + k + '.json').then(r => { if (r.status === 404) return {f:[], z:{}}; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete ZFILES[k]; throw e; });";
+  const LOADER_BUNDLE = "if (!ZFILES[k]) { window.ZL_BUNDLES = window.ZL_BUNDLES || {}; const d = k[0]; if (!window.ZL_BUNDLES[d]) window.ZL_BUNDLES[d] = fetch((window.ZL_ROOT || '') + 'zcta/bundle-' + d + '.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete window.ZL_BUNDLES[d]; throw e; }); ZFILES[k] = window.ZL_BUNDLES[d].then(b => b[k] || {f:[], z:{}}).catch(e => { delete ZFILES[k]; throw e; }); }";
+  if (ctx && ctx.previewBundles) {
+    if (!html.includes(LOADER_OLD)) throw new Error('The page loader changed; update the preview bundle swap in build-site.mjs');
+    html = html.replace(LOADER_OLD, () => LOADER_BUNDLE);
+  }
   const zipCompareJs = ctx && ctx.zipCompareJs ? '\n<script id="zip-lens-zip-compare">\n' + ctx.zipCompareJs + '\n</script>' : '';
   const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + previewShim + zipCompareJs + exportJs;
   const styled = html.replace('</style>', '</style>' + '\n' + style);
