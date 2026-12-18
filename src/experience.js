@@ -1,106 +1,102 @@
-/* Zip Lens: two audience experiences using the same source-backed ZIP data.
-   Everyday users get a clear start; research users retain the complete evidence trail.
-   This layer changes organization and explanation only, not data or calculations. */
+/* Zip Lens page layer. Every page is its own HTML file; this script gives each one its menu,
+   view links, search box and display settings. It changes organization and explanation only,
+   never the data or calculations. window.ZL_PAGE and window.ZL_SITE are written by the build. */
 (() => {
   'use strict';
-  const destinations = [
-    {id:'community-overview',title:{en:'Community Overview',es:'Resumen de la comunidad'},sections:['lookup','placestory']},
-    {id:'compare-change',title:{en:'Compare & Measure Change',es:'Comparar y medir cambios'},sections:['compare','dashboards','trends']},
-    {id:'action-center',title:{en:'Economic & Anti-Poverty Actions',es:'Acciones económicas y contra la pobreza'},sections:['act','assist','officials','community-guide']},
-    {id:'research-evidence',title:{en:'Research & Evidence',es:'Investigación y evidencia'},sections:['lenses','opportunity-atlas','hope','works','history','accountability','money','policy']},
-    {id:'data-methods',title:{en:'Data & Methodology',es:'Datos y metodología'},sections:['data','layers','method','glossary','faq','accessibility','feedback','about']}
-  ];
-  const researchOnlySections=['dashboards','lenses','history','accountability','money','policy','data','layers','method','glossary'];
-  const communityOnlySections=['assist'];
-  function currentView(){return document.documentElement.dataset.zlView==='research'?'research':'community';}
-  function isResearchOnly(id){return researchOnlySections.includes(id);}
-  function isCommunityOnly(id){return communityOnlySections.includes(id);}
-  function destinationIsVisible(item){return item.sections.some(id=>!isResearchOnly(id)||currentView()==='research');}
-  function destinationTitle(item){
-    if(item.id==='research-evidence'&&currentView()==='community')return isSpanish()?'Evidencia y programas':'Evidence & What Works';
-    return item.title[isSpanish()?'es':'en'];
-  }
-  function applyView(){
-    const research=currentView()==='research';
-    document.documentElement.dataset.zlView=research?'research':'community';
-    researchOnlySections.forEach(id=>{
-      const section=document.getElementById(id);
-      if(!section)return;
-      const container=section.closest('details.zl-section-accordion')||section;
-      container.hidden=!research;
-    });
-    communityOnlySections.forEach(id=>{
-      const section=document.getElementById(id);
-      if(!section)return;
-      const container=section.closest('details.zl-section-accordion')||section;
-      container.hidden=research;
-    });
-    destinations.forEach(item=>{
-      const wrapper=document.getElementById(item.id);
-      if(wrapper)wrapper.hidden=!destinationIsVisible(item);
-    });
-    updateViewButtons();
-  }
-  function updateViewButtons(){
-    const research=currentView()==='research';
-    const community=document.querySelector('[data-zl-view-choice="community"]');
-    const academic=document.querySelector('[data-zl-view-choice="research"]');
-    if(community){community.setAttribute('aria-pressed',String(!research));const label=community.querySelector('.zl-view-label'),description=community.querySelector('.zl-view-description');if(label)label.textContent=isSpanish()?'Vista comunitaria':'Community View';if(description)description.textContent=isSpanish()?'Para residentes, familias, estudiantes y grupos comunitarios.':'For residents, families, students and community groups.';}
-    if(academic){academic.setAttribute('aria-pressed',String(research));const label=academic.querySelector('.zl-view-label'),description=academic.querySelector('.zl-view-description');if(label)label.textContent=isSpanish()?'Vista de investigación y académica':'Research & Academic View';if(description)description.textContent=isSpanish()?'Para investigadores, educadores, analistas y equipos de políticas públicas.':'For researchers, educators, analysts and policy teams.';}
-  }
-  function setView(view){
-    const nextView=view==='research'?'research':'community';
-    const currentHash=decodeURIComponent((window.location.hash||'').slice(1));
-    const hashDestination=destinations.find(item=>item.id===currentHash);
-    const destinationWillBeHidden=hashDestination&&!hashDestination.sections.some(id=>!isResearchOnly(id));
-    if(nextView==='community'&&(isResearchOnly(currentHash)||destinationWillBeHidden)){
-      window.history.replaceState(null,'','#community-overview');
-    }
-    if(nextView==='research'&&isCommunityOnly(currentHash)){
-      window.history.replaceState(null,'','#community-overview');
-    }
-    document.documentElement.dataset.zlView=nextView;
-    applyView();
-    renderNavigation();
-    updateActiveDestination();
-  }
-  function createViewSelector(){
-    if(document.getElementById('zl-view-switcher'))return;
-    const selector=document.createElement('div');
-    selector.id='zl-view-switcher';
-    selector.className='zl-view-switcher';
-    selector.setAttribute('role','group');
-    selector.setAttribute('aria-label',isSpanish()?'Elija una vista de Zip Lens':'Choose a Zip Lens view');
-    selector.innerHTML='<p class="zl-view-prompt">'+(isSpanish()?'Elija cómo desea explorar los datos':'Choose how you want to explore the data')+'</p><div class="zl-view-options"><button type="button" data-zl-view-choice="community" aria-pressed="true" aria-describedby="zl-community-view-help"><span class="zl-view-label">Community View</span><span class="zl-view-description" id="zl-community-view-help">For residents, families, students and community groups.</span></button><button type="button" data-zl-view-choice="research" aria-pressed="false" aria-describedby="zl-research-view-help"><span class="zl-view-label">Research &amp; Academic View</span><span class="zl-view-description" id="zl-research-view-help">For researchers, educators, analysts and policy teams.</span></button></div><span class="zl-view-status" role="status" aria-live="polite" aria-atomic="true"></span>';
-    selector.addEventListener('click',event=>{
-      const button=event.target.closest('[data-zl-view-choice]');
-      if(button){setView(button.dataset.zlViewChoice);const status=selector.querySelector('.zl-view-status');if(status)status.textContent=isSpanish()?(button.dataset.zlViewChoice==='research'?'Se activó la vista de investigación y académica.':'Se activó la vista comunitaria.'):(button.dataset.zlViewChoice==='research'?'Research & Academic View is now active.':'Community View is now active.');}
-    });
-    const lede=hero.querySelector('.lede');
-    if(lede)lede.insertAdjacentElement('afterend',selector);else hero.appendChild(selector);
-    updateViewButtons();
-  }
-  const main=document.querySelector('main.wrap');
-  const nav=document.getElementById('secnav');
-  const hero=document.querySelector('.hero-in');
-  let pendingHomeProfile=false;
-  if(!main||!nav||!hero)return;
+  const PAGE = window.ZL_PAGE, SITE = window.ZL_SITE, ROOT = window.ZL_ROOT || '';
+  const main = document.querySelector('main.wrap');
+  const nav = document.getElementById('secnav');
+  const hero = document.querySelector('.hero-in');
+  if (!PAGE || !SITE || !main || !nav || !hero) return;
+  document.documentElement.dataset.zlView = PAGE.view;
+  document.documentElement.dataset.zlPage = PAGE.key;
+  if (PAGE.sections.includes('lookup')) document.documentElement.dataset.zlHasLookup = 'true';
+  let pendingHomeProfile = false;
+  const hasLookup = PAGE.sections.includes('lookup');
   function isSpanish(){return(document.documentElement.lang||'en').toLowerCase().startsWith('es');}
   function languageCopy(){return copy[isSpanish()?'es':'en'];}
+  const L = obj => obj[isSpanish() ? 'es' : 'en'];
+  /* The selected ZIP rides along in the address so it follows you from page to page. */
+  const zipHash = () => (/^#zip-\d{5}$/.test(window.location.hash) ? window.location.hash : '');
+  const urlFor = (slug, hash) => ROOT + (slug ? slug + '/' : '') + (window.ZL_INDEX || '') + (hash || '');
   function renderNavigation(){
     nav.classList.add('zl-nav');
-    nav.setAttribute('aria-label',isSpanish()?'Destinos principales':'Primary destinations');
-    const grid=document.createElement('div');grid.className='zl-nav-grid';
-    destinations.filter(destinationIsVisible).forEach(item=>{
-      const link=document.createElement('a');
-      link.href='#'+item.id;
-      link.textContent=destinationTitle(item);
-      link.dataset.zlDestination=item.id;
-      if(window.location.hash==='#'+item.id)link.setAttribute('aria-current','location');
-      grid.appendChild(link);
+    nav.setAttribute('aria-label', isSpanish() ? 'Páginas de esta vista' : 'Pages in this view');
+    const list = document.createElement('div'); list.className = 'zl-nav-grid';
+    SITE.views[PAGE.view].pages.forEach(p => {
+      const a = document.createElement('a');
+      a.href = urlFor(p.slug, zipHash()); a.textContent = L(p.label); a.dataset.zlPageLink = p.key;
+      if (p.key === PAGE.key) a.setAttribute('aria-current', 'page');
+      list.appendChild(a);
     });
-    nav.replaceChildren(grid);
+    nav.replaceChildren(list);
   }
+  function createViewSelector(){
+    if (document.getElementById('zl-view-switcher')) return;
+    const box = document.createElement('div'); box.id = 'zl-view-switcher'; box.className = 'zl-view-switcher';
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', isSpanish() ? 'Elija una vista de Zip Lens' : 'Choose a Zip Lens view');
+    box.innerHTML = '<div class="zl-view-options"></div>';
+    const opts = box.firstChild;
+    Object.entries(SITE.views).forEach(([id, v]) => {
+      const a = document.createElement('a'); a.className = 'zl-view-choice'; a.dataset.zlViewChoice = id;
+      a.href = urlFor(v.pages[0].slug, zipHash());
+      a.innerHTML = '<span class="zl-view-label"></span><span class="zl-view-description"></span>';
+      if (id === PAGE.view) a.setAttribute('aria-current', 'true');
+      opts.appendChild(a);
+    });
+    const lede = hero.querySelector('.lede');
+    if (lede) lede.insertAdjacentElement('afterend', box); else hero.appendChild(box);
+  }
+  function renderChrome(){
+    document.querySelectorAll('[data-zl-view-choice]').forEach(a => {
+      const v = SITE.views[a.dataset.zlViewChoice];
+      a.querySelector('.zl-view-label').textContent = L(v.label);
+      a.querySelector('.zl-view-description').textContent = L(v.description);
+    });
+    const eyebrow = hero.querySelector('.eyebrow'), title = hero.querySelector('h1'), lede = hero.querySelector('.lede');
+    if (!hasLookup) {
+      if (eyebrow) { eyebrow.removeAttribute('data-i18n'); eyebrow.textContent = L(SITE.views[PAGE.view].label).toUpperCase() + ' · ZIP LENS'; }
+      if (title) title.textContent = PAGE.title;
+      if (lede) lede.hidden = true;
+    }
+  }
+  /* Links and buttons that point at a section living on another page go to that page. */
+  function pageForTarget(id){
+    const list = SITE.where[id]; if (!list || !list.length) return null;
+    return list.find(p => p.view === PAGE.view) || list[0];
+  }
+  function onThisPage(id){const el=document.getElementById(id);return !!el && !el.closest('[hidden]');}
+  function go(id){
+    if (onThisPage(id)) return false;
+    const p = pageForTarget(id); if (!p) return false;
+    window.location.href = urlFor(p.slug, '#' + id); return true;
+  }
+  function routeHash(){
+    const id = decodeURIComponent((window.location.hash || '').slice(1));
+    if (!id || /^zip-\d{5}$/.test(id)) return;
+    if (!onThisPage(id)) { go(id); return; }
+    const el = document.getElementById(id), d = el.closest('details'); if (d) d.open = true;
+    el.scrollIntoView({block:'start'});
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'), g = e.target.closest('[data-goto]');
+    const id = a ? decodeURIComponent(a.getAttribute('href').slice(1)) : g ? g.dataset.goto : '';
+    if (!id || /^zip-\d{5}$/.test(id)) return;
+    if (!onThisPage(id) && pageForTarget(id)) { e.preventDefault(); e.stopPropagation(); go(id); }
+  }, true);
+  /* Carry the selected ZIP to the next page at the moment of the click. */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-zl-page-link], a[data-zl-view-choice]'); if (!a) return;
+    const base = a.getAttribute('href').split('#')[0]; a.setAttribute('href', base + zipHash());
+  }, true);
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-open-settings]')) {
+      const d = document.getElementById('zl-settings-details'); if (!d) return;
+      d.open = true; d.scrollIntoView({block:'start'});
+      const first = d.querySelector('select, input, button'); if (first) first.focus({preventScroll:true});
+    }
+  });
+  window.addEventListener('hashchange', () => { renderNavigation(); document.querySelectorAll('[data-zl-view-choice]').forEach(a => { a.href = urlFor(SITE.views[a.dataset.zlViewChoice].pages[0].slug, zipHash()); }); routeHash(); });
   const copy = {
     en:{
       heroEyebrow:'THE COMMUNITY ATLAS',
@@ -165,16 +161,6 @@
       coverage.querySelector('.zl-coverage-content').appendChild(chips);search.appendChild(coverage);
     }
   }
-  function organizeDestinations(){
-    if(document.getElementById('community-overview'))return;
-    destinations.forEach(item=>{
-      const wrapper=document.createElement('div');wrapper.className='zl-destination';wrapper.id=item.id;
-      wrapper.setAttribute('aria-label',item.title[isSpanish()?'es':'en']);
-      const first=document.getElementById(item.sections[0]);if(!first)return;
-      first.parentNode.insertBefore(wrapper,first);
-      item.sections.forEach(id=>{const section=document.getElementById(id);if(section)wrapper.appendChild(section);});
-    });
-  }
   function renderHome(){
     const t=languageCopy();
     const title=hero.querySelector('h1'),eyebrow=hero.querySelector('.eyebrow'),lede=hero.querySelector('.lede');
@@ -187,7 +173,7 @@
     if(exampleLabel)exampleLabel.textContent=t.exampleLabel;
     const settingsSummary=document.getElementById('zl-settings-summary');
     if(settingsSummary)settingsSummary.textContent=t.settingsLabel;
-    updateViewButtons();
+    renderChrome();
     const coverageLabel=document.getElementById('zl-coverage-label');
     if(coverageLabel)coverageLabel.textContent=isSpanish()?'Cobertura y fuentes de datos':'Data coverage and sources';
     const summaries={
@@ -197,43 +183,7 @@
       'zl-share-summary':isSpanish()?'Compartir este perfil':'Share this profile'
     };
     Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
-    destinations.forEach(item=>{const wrapper=document.getElementById(item.id);if(wrapper)wrapper.setAttribute('aria-label',destinationTitle(item));});
     updatePrimarySectionCopy();
-  }
-  function createDiscoveryPathways(){
-    if(document.getElementById('zl-discovery-pathways'))return;
-    const panel=document.createElement('nav');
-    panel.id='zl-discovery-pathways';
-    panel.className='zl-discovery-pathways';
-    panel.setAttribute('aria-label',isSpanish()?'Formas de explorar Zip Lens':'Ways to explore Zip Lens');
-    const items=isSpanish()?[
-      {step:'01',title:'Comience con un resumen',body:'Vea los indicadores principales de su comunidad y lo que significan.',href:'#lookup',link:'Ver el resumen'},
-      {step:'02',title:'Explore la evidencia',body:'Compare comunidades, examine tendencias y conozca la evidencia detrás de las cifras.',href:'#compare',link:'Explorar la evidencia'},
-      {step:'03',title:'Investigue los detalles',body:'Consulte fuentes, definiciones, incertidumbre, métodos y limitaciones.',href:'#method',link:'Consultar métodos y fuentes'}
-    ]:[
-      {step:'01',title:'Start with a snapshot',body:'See key measures for a community and understand what they mean.',href:'#lookup',link:'View the snapshot'},
-      {step:'02',title:'Explore the evidence',body:'Compare communities, examine trends and learn what supports the numbers.',href:'#compare',link:'Explore the evidence'},
-      {step:'03',title:'Investigate the details',body:'Review sources, definitions, uncertainty, methods and limitations.',href:'#method',link:'Review methods and sources'}
-    ];
-    const heading=document.createElement('h2');
-    heading.className='zl-discovery-heading';
-    heading.textContent=isSpanish()?'Elija qué tan profundo desea explorar':'Choose how deeply you want to explore';
-    panel.appendChild(heading);
-    const grid=document.createElement('div');
-    grid.className='zl-discovery-grid';
-    items.forEach(item=>{
-      const article=document.createElement('article');
-      article.className='zl-discovery-card';
-      const step=document.createElement('span');step.className='zl-discovery-step';step.textContent=item.step;
-      const title=document.createElement('h3');title.textContent=item.title;
-      const body=document.createElement('p');body.textContent=item.body;
-      const link=document.createElement('a');link.href=item.href;link.textContent=item.link;
-      article.append(step,title,body,link);grid.appendChild(article);
-    });
-    panel.appendChild(grid);
-    const search=document.getElementById('zl-home-search');
-    if(search)search.insertAdjacentElement('afterend',panel);
-    else hero.appendChild(panel);
   }
   function createSettingsDisclosure(){
     const settings=document.querySelector('#settings .settings');
@@ -245,29 +195,11 @@
       details.appendChild(summary);details.appendChild(settings);
       document.getElementById('settings').prepend(details);
     }
-    if(!document.getElementById('zl-accessibility-shortcut')){
-      const shortcut=document.createElement('button');
-      shortcut.type='button';
-      shortcut.id='zl-accessibility-shortcut';
-      shortcut.className='btn zl-accessibility-shortcut';
-      shortcut.setAttribute('aria-controls','zl-settings-details');
-      shortcut.setAttribute('aria-expanded','false');
-      shortcut.textContent=isSpanish()?'Accesibilidad y ajustes de pantalla':'Accessibility & display settings';
-      shortcut.addEventListener('click',()=>{
-        details.open=true;
-        shortcut.setAttribute('aria-expanded','true');
-        const firstControl=details.querySelector('select, input, button');
-        if(firstControl)firstControl.focus({preventScroll:true});
-      });
-      details.addEventListener('toggle',()=>shortcut.setAttribute('aria-expanded',String(details.open)));
+    if(!details.parentElement||details.parentElement.id==='settings'){
+      /* One control for display and accessibility settings: the disclosure itself, placed under the menu. */
       const topNavigation=hero.querySelector('.topnav');
-      if(topNavigation){
-        topNavigation.insertAdjacentElement('afterend',shortcut);
-        shortcut.insertAdjacentElement('afterend',details);
-      }else{
-        hero.insertBefore(details,hero.firstChild);
-        hero.insertBefore(shortcut,details);
-      }
+      if(topNavigation)topNavigation.insertAdjacentElement('afterend',details);
+      else hero.insertBefore(details,hero.firstChild);
     }
   }
   function wrapInDetails(element,id,summaryId){
@@ -354,25 +286,6 @@
       method.append(' ');method.appendChild(link);
     } else if(document.getElementById('zl-method-link')) document.getElementById('zl-method-link').textContent=t.dataMethodLink;
   }
-  function organizeSecondarySections(){
-    destinations.forEach(item=>{
-      item.sections.slice(1).forEach(id=>{
-        const section=document.getElementById(id);
-        if(!section||section.dataset.zlAccordion==='true')return;
-        const heading=section.querySelector('.head h2');
-        if(!heading)return;
-        const details=document.createElement('details');
-        details.className='zl-section-accordion';
-        details.id='zl-accordion-'+id;
-        const summary=document.createElement('summary');
-        summary.appendChild(heading);
-        details.appendChild(summary);
-        section.parentNode.insertBefore(details,section);
-        details.appendChild(section);
-        section.dataset.zlAccordion='true';
-      });
-    });
-  }
   function enhanceDisclosures(){
     const language=isSpanish();
     document.querySelectorAll('details > summary').forEach(summary=>{
@@ -393,40 +306,20 @@
     });
   }
 
-  function openHashDetails(){
-    const id=decodeURIComponent((window.location.hash||'').slice(1));
-    if(!id)return;
-    const deepLinkDestination=destinations.find(item=>item.id===id);
-    if((isResearchOnly(id)||(deepLinkDestination&&!destinationIsVisible(deepLinkDestination)))&&currentView()==='community')setView('research');
-    if(isCommunityOnly(id)&&currentView()==='research')setView('community');
-    const target=document.getElementById(id);
-    const details=target?.closest('details.zl-section-accordion');
-    if(details)details.open=true;
-  }
+
   function initialize(){
     createViewSelector();
-    createHomeSearch();
-    createDiscoveryPathways();
+    if (hasLookup) createHomeSearch();
     createSettingsDisclosure();
     organizeCommunityDetails();
     organizeReadout();
-    organizeDestinations();
-    organizeSecondarySections();
     enhanceDisclosures();
-    applyView();
     renderHome();
     renderNavigation();
+    renderChrome();
+    document.title = PAGE.title + ' | Zip Lens';
   }
-  function updateActiveDestination(){
-    const hash=window.location.hash;
-    const target=hash?document.getElementById(hash.slice(1)):null;
-    const active=/^#zip-\d{5}$/.test(hash)?'community-overview':target?.closest('.zl-destination')?.id || (hash?destinations.find(d=>d.sections.includes(hash.slice(1)))?.id:null);
-    nav.querySelectorAll('a[data-zl-destination]').forEach(link=>{
-      if(link.dataset.zlDestination===active)link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('hashchange',()=>{openHashDetails();renderNavigation();updateActiveDestination();});
+  initialize();
   initialize();
   const originalPick=window.pick;
   if(typeof originalPick==='function'&&!window.__zlPickWrapped){
@@ -454,8 +347,8 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderNavigation();renderHome();applyView();updateActiveDestination();});
+  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  openHashDetails();
-  updateActiveDestination();
+  routeHash();
+  window.addEventListener('load',()=>setTimeout(()=>{if((window.location.hash||'').length>1&&!/^#zip-/.test(window.location.hash))routeHash();},80));
 })();

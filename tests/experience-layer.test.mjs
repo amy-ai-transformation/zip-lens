@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { injectExperienceLayer } from '../scripts/build-site.mjs';
+import { VIEWS, allPages } from '../src/pages.mjs';
 
 test('the build inserts the experience stylesheet after the original style block and script after the page', () => {
   const input = '<style>.original{color:inherit}</style><main class="wrap"></main>';
@@ -14,27 +15,18 @@ test('the build inserts the experience stylesheet after the original style block
   assert.ok(newStyle < output.indexOf('<main'));
   assert.ok(mainEnd < script);
   assert.match(output, /Enter a U\.S\. ZIP code/);
-  assert.match(output, /Community View/);
-  assert.match(output, /Research &amp; Academic View/);
   assert.match(output, /zip-lens-comparison-script/);
 });
 
-test('the redesign separates everyday and research audiences while preserving every existing section', () => {
-  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  const expectedDestinations = ['community-overview','compare-change','action-center','research-evidence','data-methods'];
-  for (const destination of expectedDestinations) assert.match(source, new RegExp("id:'" + destination + "'"));
-  const expectedSections = ['lookup','placestory','compare','dashboards','trends','act','assist','officials','faq','accessibility','feedback','about','lenses','opportunity-atlas','hope','works','history','accountability','money','policy','data','layers','method','glossary','community-guide'];
-  for (const section of expectedSections) assert.match(source, new RegExp("'" + section + "'"));
+test('every section is assigned to a page in at least one view, and nothing is left out', () => {
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   const mainSections = [...page.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]).filter(id => id !== 'settings');
-  for (const section of mainSections) assert.ok(expectedSections.includes(section), `Existing section ${section} is not assigned to an audience.`);
-  assert.match(source, /function createHomeSearch\(\)/);
-  assert.match(source, /function organizeDestinations\(\)/);
-  assert.match(source, /function organizeReadout\(\)/);
+  const assigned = new Set(allPages().flatMap(p => p.sections));
+  for (const section of mainSections) assert.ok(assigned.has(section), `Section ${section} is not on any page.`);
+  for (const id of assigned) assert.ok(mainSections.includes(id), `The page map lists ${id} but the template has no such section.`);
+  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+  for (const fn of ['createHomeSearch', 'organizeReadout', 'createViewSelector', 'renderNavigation', 'routeHash']) assert.match(source, new RegExp('function ' + fn + '\\('));
   assert.match(source, /createSettingsDisclosure\(\)/);
-  assert.match(source, /function setView\(view\)/);
-  assert.match(source, /function applyView\(\)/);
-  assert.match(source, /data-zl-view-choice/);
   assert.match(source, /document\.documentElement\.dataset\.zlView/);
 });
 
@@ -66,15 +58,18 @@ test('light theme follows explicit and system preferences with accessible accent
   assert.doesNotMatch(css, /:root:not\(\[data-theme="dark"\]\):not\(\[data-theme="contrast"\]\),\s*:root\[data-theme="light"\]/);
 });
 
-test('redesign exposes separate everyday and research entry points', () => {
-  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /Community View/);
-  assert.match(source, /Research &amp; Academic View/);
-  assert.match(source, /function createViewSelector\(\)/);
-  assert.match(source, /function setView\(view\)/);
-  assert.match(source, /plain-language snapshot/);
-  assert.match(source, /source definitions, uncertainty, methods and limitations/);
+test('Community and Research are separate sets of pages with a short menu each', () => {
+  assert.deepEqual(Object.keys(VIEWS), ['community', 'research']);
+  for (const [name, view] of Object.entries(VIEWS)) {
+    assert.ok(view.pages.length >= 4 && view.pages.length <= 6, `${name} menu should stay short`);
+    assert.equal(new Set(view.pages.map(p => p.slug)).size, view.pages.length);
+    assert.ok(view.pages.some(p => p.key === 'about'), `${name} has a Help and About page`);
+    assert.ok(view.pages[0].sections.includes('lookup'), `${name} opens on the ZIP lookup`);
+  }
+  assert.ok(VIEWS.research.pages.some(p => p.sections.includes('export')), 'Research has the CSV export');
+  assert.ok(!VIEWS.community.pages.some(p => p.sections.includes('export')), 'Community does not carry the export');
 });
+
 test('ACS estimate reliability details remain available alongside the two-view experience', () => {
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
@@ -83,15 +78,18 @@ test('ACS estimate reliability details remain available alongside the two-view e
   assert.match(page, /coefficient of variation/);
   assert.match(css, /\.zl-estimate-reliability/);
 });
-test('ZIP profile hashes keep the everyday audience destination active', () => {
+test('ZIP profile links follow the visitor from page to page', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /#zip-\\d\{5\}.*?community-overview/);
-  assert.match(source, /sections\.includes\(hash\.slice\(1\)\)/);
+  assert.match(source, /#zip-\\d\{5\}/);
+  assert.match(source, /const zipHash=|const zipHash =/);
+  assert.match(source, /urlFor\(p\.slug, zipHash\(\)\)/);
 });
-test('switching back to Community View replaces a research-only deep link with a visible destination', () => {
+
+test('a link to a section on another page opens that page', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
-  assert.match(source, /const destinationWillBeHidden=hashDestination&&!hashDestination\.sections\.some\(id=>!isResearchOnly\(id\)\)/);
-  assert.match(source, /if\(nextView==='community'&&\(isResearchOnly\(currentHash\)\|\|destinationWillBeHidden\)\)\{\s*window\.history\.replaceState\(null,'','#community-overview'\);/);
+  assert.match(source, /function pageForTarget\(id\)/);
+  assert.match(source, /list\.find\(p => p\.view === PAGE\.view\) \|\| list\[0\]/);
+  assert.match(source, /\[data-goto\]/);
 });
 
 test('the page includes standard search-engine and social-sharing metadata', () => {
@@ -106,14 +104,12 @@ test('the page includes standard search-engine and social-sharing metadata', () 
 });
 
 
-test('the refreshed audience selector explains who each view is for and keeps the ZIP search immediately after it', () => {
+test('the view selector says who each view is for and the ZIP search follows it', () => {
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/experience.css', import.meta.url), 'utf8');
-  assert.match(source, /Choose how you want to explore the data/);
-  assert.match(source, /For residents, families, students and community groups/);
-  assert.match(source, /For researchers, educators, analysts and policy teams/);
-  assert.match(source, /title:\{en:'Research & Evidence',es:'Investigación y evidencia'\}/);
-  assert.match(source, /title:\{en:'Data & Methodology',es:'Datos y metodología'\}/);
+  const pages = readFileSync(new URL('../src/pages.mjs', import.meta.url), 'utf8');
+  assert.match(pages, /For residents, families and community groups/);
+  assert.match(pages, /For researchers, educators, analysts and policy teams/);
   assert.match(source, /anchor=hero\.querySelector\('\.zl-view-switcher'\)/);
   assert.match(css, /\.zl-view-options\s*\{/);
   assert.match(css, /--violet:\s*#47766F/i);
@@ -131,16 +127,19 @@ test('the fixed upstream image-size override is locked and enforced by CI', () =
 });
 
 
-test('community visitors can reach the FAQ, accessibility guidance, feedback and About without entering Research View', () => {
-  const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
+test('help is one merged section and About is written once, both reachable from either view', () => {
   const page = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
-  assert.match(source, /id:'data-methods'.*?sections:\[[^\]]*'faq'.*?'accessibility'.*?'feedback'.*?'about'/s);
-  assert.doesNotMatch(source, /const researchOnlySections=\[[^\]]*'faq'[^\]]*\]/);
-  assert.doesNotMatch(source, /const researchOnlySections=\[[^\]]*'accessibility'[^\]]*\]/);
-  for (const id of ['faq','accessibility']) assert.match(page, new RegExp('<section id="' + id + '"'));
+  for (const view of Object.values(VIEWS)) {
+    const about = view.pages.find(p => p.key === 'about');
+    assert.deepEqual(about.sections, ['help', 'about']);
+  }
+  for (const id of ['faq', 'accessibility', 'feedback', 'glossary']) assert.match(page, new RegExp('id="' + id + '"'));
+  assert.doesNotMatch(page, /<section id="(faq|accessibility|feedback|glossary)"/);
   assert.match(page, /Full screen-reader and assistive-technology testing is still in progress/);
-  assert.match(page, /href="#faq"/);
-  assert.match(page, /href="#accessibility"/);
+  assert.equal((page.match(/All rights reserved in original human-authored project materials to the extent protected by applicable law/g) || []).length, 1);
+  assert.equal((page.match(/<h3>Privacy<\/h3>/g) || []).length, 1);
+  assert.equal((page.match(/id="creator-rights"/g) || []).length, 1);
+  assert.equal((page.match(/What to check before you go/g) || []).length, 1);
 });
 
 test('homepage branding, tagline and ZIP search labels are distinct and consistent', () => {
@@ -172,7 +171,7 @@ test('three source-backed research explorers, creator attribution, privacy and p
   assert.match(page, /not yet a unified live-data feed/);
   assert.match(page, /recipient mailing address is not necessarily the place where funded work happens/);
   assert.match(page, /AI exposure or task automation potential does not prove/);
-  assert.match(experience, /'opportunity-atlas'/);
+  assert.ok(allPages().some(p => p.sections.includes('opportunity-atlas')));
   assert.match(page, /id="creator-rights"/);
   assert.match(page, /Amy Smith/);
   assert.match(page, /GitHub Pages/);

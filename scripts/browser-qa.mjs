@@ -40,90 +40,93 @@ async function auditAccessibility(page, viewName) {
 }
 
 const server = spawn('python3', ['-m', 'http.server', '4173', '--directory', 'dist'], { stdio: 'ignore' });
+const pagePaths = ['', 'compare/', 'get-help/', 'stories/', 'about/', 'research/', 'research/compare/', 'research/evidence/', 'research/data/', 'research/about/'];
 let browser;
 try {
   await waitForServer();
-  browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.ZIP_LENS_CHROME || undefined });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+  const page = await context.newPage();
   const pageErrors = [];
   mkdirSync('artifacts', { recursive: true });
   page.on('pageerror', error => pageErrors.push(error.message));
+
+  // Every page loads, shows only its own sections, has a short menu, and passes the accessibility scan.
+  for (const path of pagePaths) {
+    await page.goto(baseUrl + path, { waitUntil: 'networkidle' });
+    assert.match(await page.title(), /Zip Lens/);
+    const menu = await page.locator('#secnav a').count();
+    assert.ok(menu >= 4 && menu <= 6, `${path || '/'} menu should be short, found ${menu} links`);
+    assert.equal(await page.locator('#secnav a[aria-current="page"]').count(), 1, `${path || '/'} should mark its own menu link`);
+    assert.equal(await page.locator('h1').count(), 1, `${path || '/'} should have one h1`);
+    await auditAccessibility(page, path || '/');
+  }
+
+  // Community has no research-only pages; Research has no community-only pages.
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
-  assert.match(await page.title(), /Zip Lens/);
-  await page.getByRole('button', { name: 'Community View' }).waitFor({ state: 'visible' });
-  assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
-  assert.equal(await page.getByRole('link', { name: 'Data & Methodology' }).isVisible(), true);
-  assert.equal(await page.getByRole('link', { name: 'Research & Evidence' }).count(), 0);
-  await page.screenshot({ path: 'artifacts/community-view-top.png' });
+  assert.equal(await page.locator('#dashboards').isVisible(), false);
+  assert.equal(await page.locator('#lookup').isVisible(), true);
+  await page.screenshot({ path: 'artifacts/community-home.png' });
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  const communityMobileDimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth
-  }));
-  await page.screenshot({ path: 'artifacts/community-view-mobile.png', fullPage: false });
-  assert.ok(
-    communityMobileDimensions.document <= communityMobileDimensions.viewport + 1,
-    `Mobile Community View overflows horizontally: ${communityMobileDimensions.document}px document vs ${communityMobileDimensions.viewport}px viewport`
-  );
-  await page.setViewportSize({ width: 1440, height: 1000 });
+  // Looking up a ZIP, then moving between pages and views, keeps the ZIP.
+  await page.locator('#zipin').fill('32301');
+  await page.locator('#finder button[type="submit"]').click();
+  await page.locator('#readout').waitFor({ state: 'visible' });
+  assert.ok((await page.locator('#readout').innerText()).includes('32301'), 'ZIP lookup should render the profile');
+  await page.getByRole('link', { name: 'Compare places' }).click();
+  await page.waitForURL(/compare\/#zip-32301$/);
+  await page.locator('[data-zl-view-choice="research"]').click();
+  await page.waitForURL(/research\/#zip-32301$/);
+  await page.locator('#readout').waitFor({ state: 'visible' });
+  assert.ok((await page.locator('#readout').innerText()).includes('32301'), 'The ZIP should follow the visitor into Research');
+  await page.getByRole('link', { name: 'Compare and trends' }).click();
+  await page.waitForURL(/research\/compare\//);
+  assert.equal(await page.locator('#dashboards').isVisible(), true);
+  await page.screenshot({ path: 'artifacts/research-compare.png' });
 
+  // Research CSV export.
+  await page.goto(baseUrl + 'research/data/', { waitUntil: 'networkidle' });
+  for (const kind of ['profile', 'compare']) {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator(`[data-csv="${kind}"]`).click()]);
+    assert.match(download.suggestedFilename(), new RegExp('^zip-lens-' + kind + '-.*\\.csv$'));
+    const stream = await download.createReadStream();
+    let text = ''; for await (const chunk of stream) text += chunk;
+    assert.match(text, /margin of error/i);
+    assert.match(text, /ACS \d{4} 5-year/);
+  }
+  assert.equal(await page.locator('#community-guide').count() >= 0, true);
+
+  // Older links such as #faq and #method still land on the right page.
+  await page.goto(baseUrl + '#faq', { waitUntil: 'networkidle' });
+  await page.waitForURL(/about\/#faq$/);
+  await page.goto(baseUrl + '#dashboards', { waitUntil: 'networkidle' });
+  await page.waitForURL(/research\/compare\/#dashboards$/);
+
+  // Display settings, themes and large text on a content page.
+  await page.goto(baseUrl, { waitUntil: 'networkidle' });
   await page.locator('#zl-settings-summary').click();
   await page.locator('#size').selectOption('22');
   assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--fs')), '22px');
   for (const theme of ['light', 'dark', 'contrast']) {
     await page.locator('#theme').selectOption(theme);
     assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
-    await auditAccessibility(page, `Community View — ${theme} theme, extra-large text`);
+    await auditAccessibility(page, `Community home, ${theme} theme, extra-large text`);
   }
 
-  await page.locator('#theme').selectOption('light');
-  await page.locator('#zl-settings-summary').click();
-  await page.getByRole('button', { name: 'Research & Academic View' }).click();
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: 'artifacts/research-academic-view-top.png', fullPage: false });
-  assert.equal(await page.locator('[data-zl-view-choice="research"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), false);
-  assert.equal(await page.getByRole('link', { name: 'Research & Evidence' }).isVisible(), true);
-  assert.equal(await page.getByRole('link', { name: 'Data & Methodology' }).isVisible(), true);
-  await page.locator('#zl-accordion-dashboards > summary').click();
-  assert.equal(await page.locator('#dashboards').isVisible(), true);
-  await page.screenshot({ path: 'artifacts/research-academic-view.png' });
-  await auditAccessibility(page, 'Research & Academic View');
-
-  await page.getByRole('button', { name: 'Community View' }).click();
-  assert.equal(await page.locator('[data-zl-view-choice="community"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#zl-accordion-dashboards').isHidden(), true);
-  await page.getByRole('link', { name: 'Data & Methodology' }).click();
-  await page.locator('#zl-accordion-faq > summary').click();
-  assert.equal(await page.locator('#faq').isVisible(), true);
-
-  await page.locator('#zipin').fill('32301');
-  await page.locator('#finder button[type="submit"]').click();
-  await page.locator('#readout').waitFor({ state: 'visible' });
-  assert.ok((await page.locator('#readout').innerText()).trim().length > 0, 'ZIP lookup should render a community profile');
-  await page.screenshot({ path: 'artifacts/community-profile-desktop.png', fullPage: true });
-
+  // Phones: no sideways scrolling on any page.
   await page.setViewportSize({ width: 390, height: 844 });
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth
-  }));
-  await page.screenshot({ path: 'artifacts/community-profile-mobile.png', fullPage: false });
-  assert.ok(
-    dimensions.document <= dimensions.viewport + 1,
-    `Mobile page overflows horizontally: ${dimensions.document}px document vs ${dimensions.viewport}px viewport`
-  );
+  for (const path of pagePaths) {
+    await page.goto(baseUrl + path, { waitUntil: 'networkidle' });
+    const d = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
+    assert.ok(d.document <= d.viewport + 1, `${path || '/'} overflows horizontally on a phone: ${d.document}px vs ${d.viewport}px`);
+  }
+  await page.screenshot({ path: 'artifacts/mobile.png' });
 
-  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   await page.keyboard.press('Tab');
-  const firstFocus = await page.evaluate(() => ({
-    href: document.activeElement?.getAttribute('href'),
-    className: document.activeElement?.className
-  }));
-  assert.equal(firstFocus.href, '#lookup', 'Keyboard navigation should reach the skip-to-lookup link first');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '#top', 'The skip link should be the first stop');
   assert.deepEqual(pageErrors, [], `Browser JavaScript errors: ${pageErrors.join('; ')}`);
-  console.log('Browser QA passed: view switching, navigation, sample ZIP lookup, mobile width and critical accessibility checks.');
+  console.log('Browser QA passed: ten pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

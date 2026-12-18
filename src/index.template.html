@@ -284,7 +284,7 @@ button.drow { cursor: pointer; }
 .needs li a { font-weight: 700; }
 .needs li span { display: block; color: var(--muted); font-size: 0.9rem; }
 #citetxt, #offmsg { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.95rem; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); resize: vertical; }
-.offgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.offgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 @media (max-width: 560px) { .drow { grid-template-columns: 1fr auto; } .drow .dt { grid-column: 1 / -1; order: 3; } }
 @media print {
   html, html[data-theme] { --bg: #fff !important; --ink: #111 !important; --muted: #444 !important; --surface: #fff !important; --surface-2: #fff !important; --line: #bbb !important; --line-strong: #888 !important; --viz-bar: #1757ac !important; --viz-orange: #c4510f !important; }
@@ -322,21 +322,10 @@ button.drow { cursor: pointer; }
   #hmap svg g[data-h] { transform-box: fill-box; transform-origin: center; transform: scale(1.5); }
   #scatter svg .gtxt { font-size: 22px; }
 }
-/* Plain-language start-here navigation and project mission */
-.start-here { display:grid; gap:18px; }
-.start-here .head { display:grid; gap:8px; max-width:70ch; }
-.start-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-.start-card { display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-height:190px; padding:18px; border:1px solid var(--line-strong); border-radius:14px; background:var(--surface); text-decoration:none; transition:transform .16s ease,border-color .16s ease,background .16s ease; }
-.start-card:hover { transform:translateY(-2px); border-color:var(--focus); background:var(--surface-2); color:var(--ink); }
-.start-card strong { font-size:1.05rem; color:var(--ink); }
-.start-card > span:not(.start-icon):not(.start-link) { color:var(--muted); font-size:.9rem; }
-.start-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:var(--surface-2); color:var(--violet); font-size:1.45rem; }
-.start-link { margin-top:auto; color:var(--focus); font-weight:700; font-size:.9rem; }
 .mission-intro { display:grid; gap:12px; max-width:82ch; }
 .mission-intro p { max-width:76ch; }
 .mission-intro a { font-weight:700; }
 @media(max-width:850px) { .start-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:520px) { .start-grid { grid-template-columns:1fr; } .start-card { min-height:0; } }
 
 <style>
 .community-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -355,7 +344,7 @@ button.drow { cursor: pointer; }
 </style>
 </style>
 
-<a class="skip" href="#lookup">Skip to the lookup</a>
+<a class="skip" href="#top">Skip to the content</a>
 <main class="wrap" id="top">
 
 <section class="hero">
@@ -399,20 +388,6 @@ button.drow { cursor: pointer; }
       <span class="chip">No account, no personal data</span>
     </div>
     <p class="small muted" style="margin-top:12px">The release year identifies when a source dataset was published; it is not the date this page was last refreshed. Built by Amy Smith. <a href="https://www.linkedin.com/in/amy-smithfl2026" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/amy-ai-transformation" target="_blank" rel="noopener">GitHub</a></p>
-  </div>
-</section>
-
-<section class="start-here" aria-labelledby="start-title">
-  <div class="head">
-    <p class="eyebrow">A good place to begin</p>
-    <h2 id="start-title">What would you like to do?</h2>
-    <p>Start with a simple question. You can explore the details whenever you’re ready.</p>
-  </div>
-  <div class="start-grid">
-    <a class="start-card" href="#lookup"><span class="start-icon" aria-hidden="true">⌕</span><strong>Explore my community</strong><span>Enter a ZIP code to see local economic and health indicators.</span><span class="start-link">Find a community →</span></a>
-    <a class="start-card" href="#compare"><span class="start-icon" aria-hidden="true">⇄</span><strong>Compare places</strong><span>Look at differences between communities and understand the limits of comparisons.</span><span class="start-link">Compare communities →</span></a>
-    <a class="start-card" href="#assist"><span class="start-icon" aria-hidden="true">♡</span><strong>Find help and resources</strong><span>Explore assistance, education, career and community resources.</span><span class="start-link">See resources →</span></a>
-    <a class="start-card" href="#data"><span class="start-icon" aria-hidden="true">▤</span><strong>Understand the evidence</strong><span>Explore public sources, research, definitions and how the numbers are measured.</span><span class="start-link">Explore the evidence →</span></a>
   </div>
 </section>
 
@@ -783,6 +758,31 @@ button.drow { cursor: pointer; }
   </div>
 </section>
 
+<section id="export">
+  <div class="head">
+    <h2>Export data (CSV)</h2>
+    <p>Download the figures behind the page as a spreadsheet file. Each file carries the margins of error, sources, vintage and limits, so a number does not travel without its caveats.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>This ZIP profile</h3>
+      <p class="small muted" id="export-profile-desc"></p>
+      <div class="row"><button class="btn" type="button" data-csv="profile">Download profile (CSV)</button></div>
+    </div>
+    <div class="panel">
+      <h3>Comparison set</h3>
+      <p class="small muted" id="export-compare-desc"></p>
+      <div class="row"><button class="btn" type="button" data-csv="compare">Download comparison (CSV)</button></div>
+    </div>
+  </div>
+  <div class="panel gap14">
+    <h3>Current dashboard table</h3>
+    <p class="small muted">The table behind whichever dashboard you last opened on Compare and trends, with its sources.</p>
+    <div class="row"><button class="btn" type="button" data-csv="dashboard">Download dashboard table (CSV)</button></div>
+  </div>
+  <p class="small muted" id="exportstatus" role="status" aria-live="polite"></p>
+</section>
+
 <section id="data">
   <div class="head">
     <h2 data-i18n="sec_data">Public data index</h2>
@@ -893,75 +893,6 @@ button.drow { cursor: pointer; }
 </section>
 
 
-<section id="faq">
-  <div class="head">
-    <h2>Frequently asked questions</h2>
-    <p>Short answers about the numbers, the geography and what Zip Lens can—and cannot—tell you.</p>
-  </div>
-  <div class="panel">
-    <details><summary>What does a ZIP code represent in Zip Lens?</summary>
-      <p>A postal ZIP code is a mail-delivery area. Census data is published for ZIP Code Tabulation Areas (ZCTAs), which approximate ZIP codes but do not have identical boundaries. A ZCTA is not necessarily a neighborhood or census tract.</p>
-    </details>
-    <details><summary>Are the figures real-time?</summary>
-      <p>No. Census American Community Survey figures are five-year survey estimates, not live counts. Health figures from CDC PLACES are model-based estimates for the release year shown. Check the source year and update date displayed with the data.</p>
-    </details>
-    <details><summary>Why does a number have a margin of error?</summary>
-      <p>The Census figures come from a survey, so they are estimates. The margin of error describes uncertainty around an estimate at the stated confidence level. Smaller areas often have wider margins of error.</p>
-    </details>
-    <details><summary>Can these figures tell me whether a person qualifies for a benefit?</summary>
-      <p>No. Zip Lens describes community conditions, not an individual or household. Eligibility rules and benefit amounts depend on the program and the household. Use the official program links and check the program’s own rules.</p>
-    </details>
-    <details><summary>Is Zip Lens a government or university service?</summary>
-      <p>No. Zip Lens is an independent project. It is not run by or endorsed by a government agency, nonprofit organization, university or other institution. Agency names identify the sources of data or services.</p>
-    </details>
-    <details><summary>Does Zip Lens ask for my personal information?</summary>
-      <p>No account is required, and the lookup does not ask for your name, home address or household details. ZIP codes you add to your comparison list and display preferences are stored in your browser.</p>
-    </details>
-  </div>
-</section>
-
-<section id="accessibility">
-  <div class="head">
-    <h2>Accessibility</h2>
-    <p>Zip Lens includes display options to make public information easier to read and explore. Accessibility improvements are ongoing.</p>
-  </div>
-  <div class="two">
-    <div class="panel">
-      <h3>Adjust the display</h3>
-      <ul class="plain">
-        <li>Open “Display and accessibility settings” near the top of the page.</li>
-        <li>Choose High contrast for a stronger black-and-white display.</li>
-        <li>Choose Large or Extra large text to increase the page text size.</li>
-        <li>Choose light or dark display and select English or Spanish.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Keyboard and data alternatives</h3>
-      <ul class="plain">
-        <li>Use Tab and Shift+Tab to move between controls. Interactive controls can be activated with Enter or Space where supported.</li>
-        <li>Visible focus outlines help show which control is selected.</li>
-        <li>Where a chart provides a data-table control, use it to read the same figures in rows and columns.</li>
-        <li>Full screen-reader and assistive-technology testing is still in progress. If something is difficult to use, please report the barrier through the feedback section.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="feedback">
-  <div class="head">
-    <h2 data-i18n="sec_feedback">Report a problem</h2>
-    <p>A wrong number, a broken link, a missing story, a word that hurts. Write it here. Nothing is sent from this page: you copy the note and send it, or open it as an issue if that link is on.</p>
-  </div>
-  <div class="panel">
-    <div class="ctl2"><label class="lab" for="fbtxt">What did you notice?</label>
-    <textarea id="fbtxt" rows="6" style="font:inherit;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);width:100%" placeholder="For example: the poverty rate for this ZIP does not match the Census page I checked. Please do not include your name, address or other private details."></textarea></div>
-    <p class="small muted">The note will start with the ZIP code you were looking at. Your own words stay as you wrote them.</p>
-    <div class="row"><button class="btn" type="button" data-copy="fb">Copy my note</button><a class="btn" id="fbissue" href="#feedback" aria-disabled="true">Open as a GitHub issue</a></div>
-    <p class="small muted" id="fbmsg" aria-live="polite"></p>
-    <p class="small muted" id="fbhint"></p>
-  </div>
-</section>
-
 <section id="method">
   <div class="head">
     <h2 data-i18n="sec_method">Sources, method and limits</h2>
@@ -1006,54 +937,6 @@ button.drow { cursor: pointer; }
   </div>
 </section>
 
-<section id="about">
-  <div class="head">
-    <p class="eyebrow">The purpose behind the project</p>
-    <h2>Why we built Zip Lens</h2>
-    <p>Community information should be understandable and useful—not locked behind technical language or complicated dashboards.</p>
-  </div>
-  <div class="panel mission-intro">
-    <p>Zip Lens brings public data, research and practical resources together to help people understand the conditions shaping their communities, see what is changing and explore possible next steps. It is built around a simple belief: people deserve clear information, honest explanations of what the numbers can and cannot tell us, and easier ways to find knowledge and opportunity.</p>
-    <p>This is an independent project inspired by a commitment to accessible learning and public-interest information. It is not affiliated with or endorsed by PBS or any government agency, nonprofit, university or other institution.</p>
-    <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/#about" target="_blank" rel="noopener">Learn about the founder and the wider project vision →</a></p>
-  </div>
-  <div class="head">
-    <h2 data-i18n="sec_about">About, privacy and disclaimer</h2>
-    <p>Plain words about what this is, what it does with your information, and what it cannot do for you.</p>
-  </div>
-  <div class="two">
-    <div class="panel"><h3>What this is and is not</h3><ul class="plain">
-      <li>Zip Lens shows public data and the sources behind it. It is an independent project by one person. It is not part of, run by, or endorsed by any government agency, nonprofit organization, university or other institution. Names of agencies and organizations only say where a number or a service comes from.</li>
-      <li>It does not give medical, legal, financial or benefits advice, and it cannot tell you whether you qualify for anything. Talk to a licensed professional or the program itself. For help finding one, call 211 or use the links under What you can do next.</li>
-      <li>Numbers can be wrong, out of date or misread. Each one shows its source and margin of error. Check the source before you rely on a number, and report mistakes using the feedback form.</li>
-      <li>Small areas carry wide margins of error. A ZIP code area is not a neighborhood and not a person.</li>
-      <li>In an emergency, call 911. For a mental health or suicide crisis, call or text 988.</li>
-    </ul></div>
-    <div class="panel"><h3>Privacy</h3><ul class="plain">
-      <li>This static site does not ask visitors to create an account or submit a name, income or street address to use the ZIP lookup. It does not operate its own analytics or advertising tracker.</li>
-      <li>The selected ZIP code can appear in the page address so a visitor can share a link. ZIP codes added to comparisons are stored in that visitor's browser storage, not in a personal account maintained by the creator.</li>
-      <li>Copy buttons place text on the visitor's clipboard. Nothing is sent by the copy action itself; the visitor chooses where to paste or share it.</li>
-      <li>Hosting and delivery providers, including GitHub Pages, may process technical request information such as IP address, browser details and requested pages in accordance with their own policies. The site also loads fonts from Google Fonts, which receives a request from the visitor's browser.</li>
-      <li>External links open third-party websites. Those sites have their own privacy practices, cookies and data collection. Review their policies before submitting information.</li>
-      <li>The creator does not receive the ZIP lookup or browser-stored comparison list through this site's application code. Do not put sensitive personal information in the feedback form or in a shared URL.</li>
-      <li>Please do not put private details in the feedback box. If a future feature adds accounts, forms, analytics or other data collection, this privacy explanation must be updated before that feature is released.</li>
-    </ul></div>
-  </div>
-  <div class="panel gap14" id="creator-rights">
-    <h3>Creator, attribution &amp; intellectual property</h3>
-    <p><b>Zip Lens was conceived and directed by Amy Smith.</b> Amy Smith is the creator of the product concept, project direction, research framing, editorial organization, original design decisions and human-authored contributions to the project. AI tools assisted with portions of development; tool assistance does not make an AI system the owner of the project.</p>
-    <p>© 2026 Amy Smith. All rights reserved in original human-authored project materials to the extent protected by applicable law. No general permission is granted to copy, adapt, republish, distribute, sell or commercially reuse those original materials. Written permission is required unless an applicable legal exception or GitHub platform permission applies.</p>
-    <p>This notice does not claim ownership of public facts, government datasets, third-party software, libraries, fonts, maps, research, logos or other materials owned by others. Those remain subject to their respective licenses, terms and attribution requirements. AI-generated portions may have different copyright status; the notice does not claim exclusive copyright over material that applicable law does not protect.</p>
-    <p>U.S. copyright protects qualifying original expression, not an abstract idea, concept, method or system. This notice records creator attribution and rights in protectable expression; it cannot create a monopoly over the general idea of a community data atlas. Names and slogans may require separate trademark protection.</p>
-    <p>For permission, research collaboration, licensing or speaking inquiries, contact Amy through <a href="https://www.linkedin.com/in/amy-smithfl2026/" target="_blank" rel="noopener">LinkedIn</a>. Visit the <a href="https://amy-ai-transformation.github.io/amy-ai-transformation/" target="_blank" rel="noopener">creator portfolio</a> for related work.</p>
-  </div>
-  <div class="community-guide-method">
-    <h3>What to check before you go</h3>
-    <p>Resource listings are starting points, not confirmations. Verify current availability, geographic coverage, eligibility, cost, hours, transportation, language support and accessibility with the provider. A national website may not list every local option.</p>
-    <p>Zip Lens does not collect sensitive information to browse these links and does not infer a visitor’s disability, benefit status or personal circumstances. ZIP-level statistics describe areas, not individual people.</p>
-  </div>
-</section>
-
 <section id="community-guide">
   <div class="head">
     <h2>Community Guide: find a way to participate</h2>
@@ -1077,18 +960,105 @@ button.drow { cursor: pointer; }
     <p>Zip Lens does not collect sensitive information to browse these links and does not infer a visitor’s disability, benefit status or personal circumstances. ZIP-level statistics describe areas, not individual people.</p>
   </div>
 </section>
-<section id="glossary">
+<section id="help">
   <div class="head">
-    <h2>Plain-language glossary</h2>
-    <p>Words that appear on this page, in everyday language. Hover over a dotted term elsewhere on the page to see its short definition.</p>
+    <h2>Help</h2>
+    <p>Quick answers, display and accessibility options, a place to report a problem, and plain-language definitions. For who runs Zip Lens, what happens to your information and how the material may be reused, see <a href="#about">About, privacy and rights</a>.</p>
   </div>
-  <div class="panel"><dl class="gloss" id="glossbody"></dl></div>
+  <div class="panel" id="faq">
+    <h3>Quick answers</h3>
+    <details><summary>What does a ZIP code represent in Zip Lens?</summary>
+      <p>A postal ZIP code is a mail-delivery area. Census data is published for ZIP Code Tabulation Areas (ZCTAs), which approximate ZIP codes but do not have identical boundaries. A ZCTA is not necessarily a neighborhood or census tract.</p>
+    </details>
+    <details><summary>Are the figures real-time?</summary>
+      <p>No. Census American Community Survey figures are five-year survey estimates, not live counts. Health figures from CDC PLACES are model-based estimates for the release year shown. Check the source year and update date displayed with the data.</p>
+    </details>
+    <details><summary>Why does a number have a margin of error?</summary>
+      <p>The Census figures come from a survey, so they are estimates. The margin of error describes uncertainty around an estimate at the stated confidence level. Smaller areas often have wider margins of error.</p>
+    </details>
+    <details><summary>Can these figures tell me whether a person qualifies for a benefit?</summary>
+      <p>No. Zip Lens describes community conditions, not an individual or household. Eligibility rules and benefit amounts depend on the program and the household. Use the official program links and check the program’s own rules.</p>
+    </details>
+    <details><summary>Who runs Zip Lens, and does it collect my information?</summary>
+      <p>Zip Lens is an independent project, not a government, nonprofit or university service, and it asks for no account or personal details. The full explanation is in <a href="#about">About, privacy and rights</a>.</p>
+    </details>
+  </div>
+  <div class="two gap14" id="accessibility">
+    <div class="panel">
+      <h3>Adjust the display</h3>
+      <ul class="plain">
+        <li>Choose High contrast for a stronger black-and-white display, Large or Extra large text, light or dark display, and English or Spanish.</li>
+        <li>Your choices are remembered in this browser and apply to every page.</li>
+      </ul>
+      <div class="row"><button class="btn" type="button" data-open-settings="1">Open display and accessibility settings</button></div>
+    </div>
+    <div class="panel">
+      <h3>Keyboard and data alternatives</h3>
+      <ul class="plain">
+        <li>Use Tab and Shift+Tab to move between controls, and Enter or Space to activate them. Visible focus outlines show which control is selected.</li>
+        <li>Where a chart provides a data-table control, use it to read the same figures in rows and columns.</li>
+        <li>Full screen-reader and assistive-technology testing is still in progress. If something is difficult to use, please report the barrier below.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel gap14" id="feedback">
+    <h3 data-i18n="sec_feedback">Report a problem</h3>
+    <p class="muted">A wrong number, a broken link, a missing story, a word that hurts. Write it here. Nothing is sent from this page: you copy the note and send it, or open it as an issue if that link is on.</p>
+    <div class="ctl2"><label class="lab" for="fbtxt">What did you notice?</label>
+    <textarea id="fbtxt" rows="6" style="font:inherit;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);width:100%" placeholder="For example: the poverty rate for this ZIP does not match the Census page I checked. Please do not include your name, address or other private details."></textarea></div>
+    <p class="small muted">The note will start with the ZIP code you were looking at. Your own words stay as you wrote them.</p>
+    <div class="row"><button class="btn" type="button" data-copy="fb">Copy my note</button><a class="btn" id="fbissue" href="#feedback" aria-disabled="true">Open as a GitHub issue</a></div>
+    <p class="small muted" id="fbmsg" aria-live="polite"></p>
+    <p class="small muted" id="fbhint"></p>
+  </div>
+  <div class="panel gap14" id="glossary">
+    <h3>Plain-language glossary</h3>
+    <p class="small muted">Words that appear on these pages, in everyday language. Hover over a dotted term to see its short definition.</p>
+    <dl class="gloss" id="glossbody"></dl>
+  </div>
+</section>
+
+<section id="about">
+  <div class="head">
+    <h2 data-i18n="sec_about">About, privacy and rights</h2>
+    <p>Why Zip Lens exists, what it is and is not, what it does with your information, and how its original materials may be used. This is the one place these statements are made.</p>
+  </div>
+  <div class="panel mission-intro">
+    <p>Zip Lens brings public data, research and practical resources together to help people understand the conditions shaping their communities, see what is changing and explore possible next steps. It is built around a simple belief: people deserve clear information, honest explanations of what the numbers can and cannot tell us, and easier ways to find knowledge and opportunity.</p>
+    <p>This is an independent project inspired by a commitment to accessible learning and public-interest information. It is not affiliated with or endorsed by PBS or any government agency, nonprofit, university or other institution.</p>
+    <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/#about" target="_blank" rel="noopener">Learn about the founder and the wider project vision →</a></p>
+  </div>
+  <div class="two gap14">
+    <div class="panel"><h3>What this is and is not</h3><ul class="plain">
+      <li>Zip Lens shows public data and the sources behind it. It is an independent project by one person. It is not part of, run by, or endorsed by any government agency, nonprofit organization, university or other institution. Names of agencies and organizations only say where a number or a service comes from.</li>
+      <li>It does not give medical, legal, financial or benefits advice, and it cannot tell you whether you qualify for anything. Talk to a licensed professional or the program itself. For help finding one, call 211 or use the links under What you can do next.</li>
+      <li>Numbers can be wrong, out of date or misread. Each one shows its source and margin of error. Check the source before you rely on a number, and report mistakes using the feedback form.</li>
+      <li>Small areas carry wide margins of error. A ZIP code area is not a neighborhood and not a person.</li>
+      <li>In an emergency, call 911. For a mental health or suicide crisis, call or text 988.</li>
+    </ul></div>
+    <div class="panel"><h3>Privacy</h3><ul class="plain">
+      <li>This static site does not ask visitors to create an account or submit a name, income or street address to use the ZIP lookup. It does not operate its own analytics or advertising tracker.</li>
+      <li>The selected ZIP code can appear in the page address so a visitor can share a link. ZIP codes added to comparisons are stored in that visitor's browser storage, not in a personal account maintained by the creator.</li>
+      <li>Copy buttons place text on the visitor's clipboard. Nothing is sent by the copy action itself; the visitor chooses where to paste or share it.</li>
+      <li>Hosting and delivery providers, including GitHub Pages, may process technical request information such as IP address, browser details and requested pages in accordance with their own policies. The site also loads fonts from Google Fonts, which receives a request from the visitor's browser.</li>
+      <li>External links open third-party websites. Those sites have their own privacy practices, cookies and data collection. Review their policies before submitting information.</li>
+      <li>The creator does not receive the ZIP lookup or browser-stored comparison list through this site's application code. Do not put sensitive personal information in the feedback note or in a shared URL.</li>
+      <li>If a future feature adds accounts, forms, analytics or other data collection, this privacy explanation must be updated before that feature is released.</li>
+    </ul></div>
+  </div>
+  <div class="panel gap14" id="creator-rights">
+    <h3>Creator, attribution &amp; intellectual property</h3>
+    <p><b>Zip Lens was conceived and directed by Amy Smith.</b> Amy Smith is the creator of the product concept, project direction, research framing, editorial organization, original design decisions and human-authored contributions to the project. AI tools assisted with portions of development; tool assistance does not make an AI system the owner of the project.</p>
+    <p>© 2026 Amy Smith. All rights reserved in original human-authored project materials to the extent protected by applicable law. No general permission is granted to copy, adapt, republish, distribute, sell or commercially reuse those original materials. Written permission is required unless an applicable legal exception or GitHub platform permission applies.</p>
+    <p>This notice does not claim ownership of public facts, government datasets, third-party software, libraries, fonts, maps, research, logos or other materials owned by others. Those remain subject to their respective licenses, terms and attribution requirements. AI-generated portions may have different copyright status; the notice does not claim exclusive copyright over material that applicable law does not protect.</p>
+    <p>U.S. copyright protects qualifying original expression, not an abstract idea, concept, method or system. This notice records creator attribution and rights in protectable expression; it cannot create a monopoly over the general idea of a community data atlas. Names and slogans may require separate trademark protection.</p>
+    <p>For permission, research collaboration, licensing or speaking inquiries, contact Amy through <a href="https://www.linkedin.com/in/amy-smithfl2026/" target="_blank" rel="noopener">LinkedIn</a>. Visit the <a href="https://amy-ai-transformation.github.io/amy-ai-transformation/" target="_blank" rel="noopener">creator portfolio</a> for related work.</p>
+  </div>
 </section>
 </main>
 <footer class="sitefoot">
-  <p><a href="#faq">FAQ</a> · <a href="#accessibility">Accessibility</a> · <a href="#feedback">Feedback</a> · <a href="#about">About and privacy</a> · <a href="#creator-rights">Creator rights</a></p>
-  <p><b>Zip Lens</b> — conceived and directed by Amy Smith, with AI-assisted development and public data. © 2026 Amy Smith. All rights reserved in original human-authored project materials to the extent protected by law. No general license is granted. Third-party software, public data and other third-party materials remain subject to their own terms. This independent project is not affiliated with any government agency, nonprofit organization or university and does not provide medical, legal, financial or benefits advice.</p>
-  <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/" target="_blank" rel="noopener">Amy Smith — Portfolio</a> · <a href="https://www.linkedin.com/in/amy-smithfl2026/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/amy-ai-transformation/zip-lens" target="_blank" rel="noopener">GitHub repository</a></p>
+  <p><b>Zip Lens</b> · an independent project by Amy Smith, built with public data and AI assistance · © 2026 Amy Smith · <a href="#help">Help</a> · <a href="#about">About, privacy and rights</a></p>
+  <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/amy-smithfl2026/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/amy-ai-transformation/zip-lens" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 <div id="tour" class="tourcard" role="dialog" aria-labelledby="tourtitle" aria-describedby="tourtext" hidden>
   <div class="sublab" id="tourstep"></div>
@@ -2835,7 +2805,7 @@ const csvCell = v => { const t = String(v == null ? '' : v); return /[",\n]/.tes
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('load')); }; document.head.appendChild(s); }); }
 async function loadPptx() {
   if (window.PptxGenJS) return;
-  try { await loadScript('vendor/pptxgen.bundle.js'); }
+  try { await loadScript((window.ZL_ROOT || '') + 'vendor/pptxgen.bundle.js'); }
   catch (e) { await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js'); }
 }
 const EXPNAME = () => 'zip-lens-' + dtab + (dtab === 'rank' ? '-' + dm : '');
@@ -3182,7 +3152,7 @@ function nearbyHtml() {
 }
 
 /* ---------- guided tour ---------- */
-const TOUR = [
+const TOUR_ALL = [
   {id:'lookup', title:'Start with a ZIP code', text:'Type a ZIP code or tap a dot on the map. Every number shows its source, its date and its margin of error.'},
   {id:'settings', title:'Make it work for you', text:'Choose who you are, switch between English and Spanish, change the display or make the text larger.'},
   {id:'dashboards', title:'Hover, tap and compare', text:'The dashboards explain what each bar means. Try the benefit lines tab, the tab that sets two places side by side, and the then-and-now slider.'},
@@ -3190,7 +3160,8 @@ const TOUR = [
   {id:'assist', title:'Find help', text:'Pick what you need and open the official finder. The page cannot apply for you or tell you whether you qualify.'},
   {id:'method', title:'Sources and limits', text:'Every source is listed with its limits. Zip Lens is an independent project and does not give medical, legal or benefits advice.'}
 ];
-let tourI = -1, tourOpener = null;
+let TOUR = TOUR_ALL, tourI = -1, tourOpener = null;
+function tourSteps() { TOUR = TOUR_ALL.filter(s => { const e = document.getElementById(s.id); return e && !e.closest('[hidden]'); }); return TOUR.length; }
 function tourShow(i) {
   document.querySelectorAll('.tour-hl').forEach(e => e.classList.remove('tour-hl'));
   tourI = i; const c = document.getElementById('tour'), st = TOUR[i];
@@ -3209,7 +3180,7 @@ function tourEnd() {
   if (tourOpener) tourOpener.focus();
 }
 function tourClick(a) {
-  if (a === 'start') { tourOpener = document.activeElement; tourShow(0); document.getElementById('tournext').focus(); return; }
+  if (a === 'start') { if (!tourSteps()) return; tourOpener = document.activeElement; tourShow(0); document.getElementById('tournext').focus(); return; }
   if (a === 'dismiss') { try { localStorage.setItem('zl-tour', '1'); } catch (e) {} document.getElementById('tourhint').hidden = true; return; }
   if (a === 'next') { if (tourI >= TOUR.length - 1) tourEnd(); else tourShow(tourI + 1); return; }
   if (a === 'back') { if (tourI > 0) tourShow(tourI - 1); return; }
@@ -3227,7 +3198,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'fbtxt
 const SITE = __SITE__;
 /* Loads the file for the first three digits (cached), then adds the ZIP to the page's lookup tables. */
 function loadZfile(k) {
-  if (!ZFILES[k]) ZFILES[k] = fetch('zcta/' + k + '.json').then(r => { if (r.status === 404) return {f:[], z:{}}; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete ZFILES[k]; throw e; });
+  if (!ZFILES[k]) ZFILES[k] = fetch((window.ZL_ROOT || '') + 'zcta/' + k + '.json').then(r => { if (r.status === 404) return {f:[], z:{}}; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete ZFILES[k]; throw e; });
   return ZFILES[k];
 }
 function addExtra(z, f, row) {

@@ -93,12 +93,12 @@
     const derived=node('a','','Census guidance on derived-estimate MOEs');derived.href=metadata.derivedMoeReference||'https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf';derived.target='_blank';derived.rel='noopener';sources.appendChild(derived);
   }
   async function loadMeta() {
-    if(!metaPromise)metaPromise=fetch('comparison/meta.json').then(r=>{if(!r.ok)throw new Error('Comparison dataset is not published yet.');return r.json();});
+    if(!metaPromise)metaPromise=fetch((window.ZL_ROOT||'')+'comparison/meta.json').then(r=>{if(!r.ok)throw new Error('Comparison dataset is not published yet.');return r.json();});
     return metaPromise;
   }
   async function loadZip(zip) {
     const prefix=zip.slice(0,3);
-    if(!shardPromises.has(prefix))shardPromises.set(prefix,fetch('comparison/'+prefix+'.json').then(r=>{if(!r.ok)throw new Error('No comparison shard for this ZIP area.');return r.json();}));
+    if(!shardPromises.has(prefix))shardPromises.set(prefix,fetch((window.ZL_ROOT||'')+'comparison/'+prefix+'.json').then(r=>{if(!r.ok)throw new Error('No comparison shard for this ZIP area.');return r.json();}));
     return (await shardPromises.get(prefix)).z?.[zip]||null;
   }
   async function show(zip) {

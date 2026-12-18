@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { VIEWS, allPages, rootFor } from '../src/pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -83,9 +84,10 @@ export function buildPage(template, zipsFile, map, site = {}, states = JSON.pars
   return html;
 }
 
-// Add the two-experience interface after building the original page.
+// Add the page layer (menu, view links, search, display settings) after building the original page.
 // The source template and public data remain the content authority.
-export function injectExperienceLayer(html) {
+// With a page context ({ page, where }) the script also learns which page it is and where every section lives.
+export function injectExperienceLayer(html, ctx) {
   // The original GitHub Pages source is intentionally an HTML fragment:
   // it contains the page's <style> block and <main>, but no head/body wrapper.
   if (!html.includes('</style>') || !html.includes('</main>')) {
@@ -95,9 +97,45 @@ export function injectExperienceLayer(html) {
   const js = readFileSync(join(root, 'src', 'experience.js'), 'utf8');
   const comparisonJs = readFileSync(join(root, 'src', 'comparison.js'), 'utf8');
   const style = '<style id="zip-lens-experience-styles">\n' + css + '\n</style>';
-  const script = '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>';
+  let boot = '';
+  if (ctx) {
+    const site = { views: Object.fromEntries(Object.entries(VIEWS).map(([id, v]) => [id, { label: v.label, description: v.description, pages: v.pages.map(({ slug, key, label }) => ({ slug, key, label })) }])), where: ctx.where };
+    const page = { view: ctx.page.view, key: ctx.page.key, slug: ctx.page.slug, title: ctx.page.title, sections: ctx.page.sections };
+    boot = '<script id="zip-lens-page-boot">\nwindow.ZL_ROOT=' + JSON.stringify(rootFor(ctx.page.slug)) + ';window.ZL_INDEX=' + JSON.stringify(ctx.linkIndex ? 'index.html' : '') + ';window.ZL_PAGE=' + safeJson(page) + ';window.ZL_SITE=' + safeJson(site) + ';\n</script>\n';
+  }
+  const exportJs = ctx && ctx.exportJs ? '\n<script id="zip-lens-research-export">\n' + ctx.exportJs + '\n</script>' : '';
+  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + exportJs;
   const styled = html.replace('</style>', '</style>' + '\n' + style);
   return styled + '\n' + script + '\n';
+}
+
+// Hides every section that belongs to another page, and points the page's title and address at itself.
+export function shapeForPage(html, page, baseUrl) {
+  const keep = new Set(page.sections.concat(['settings']));
+  let out = html.replace(/<section\b([^>]*?)\bid="([^"]+)"/g, (m, pre, id) => (keep.has(id) ? m : '<section hidden' + pre + 'id="' + id + '"'));
+  const url = baseUrl + (page.slug ? page.slug + '/' : '');
+  // The way back to the site root must exist before the page script runs: a #zip-12345 link looks up data files at load.
+  out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug)) + ';</script>');
+  out = out.replace(/<title>[^<]*<\/title>/, '<title>' + page.title.replace(/&/g, '&amp;') + ' | Zip Lens</title>')
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">');
+  return out;
+}
+
+// Which pages each section (and each fixed id inside it) can be found on, so a link to a section on another page can find it.
+export function sectionMap(template) {
+  const where = {};
+  const add = (id, p) => { (where[id] = where[id] || []).push({ view: p.view, slug: p.slug }); };
+  for (const p of allPages()) {
+    for (const sid of p.sections) {
+      const m = new RegExp('<section\\b[^>]*\\bid="' + sid + '"[\\s\\S]*?\\n</section>').exec(template);
+      if (!m) throw new Error('The page map lists section "' + sid + '" but the template has no such section.');
+      const ids = new Set([sid]);
+      for (const x of m[0].matchAll(/\bid="([A-Za-z][\w-]*)"/g)) ids.add(x[1]);
+      for (const id of ids) if (!where[id] || !where[id].some(w => w.slug === p.slug)) add(id, p);
+    }
+  }
+  return where;
 }
 
 // Optional cookie-free page counter. Off unless data/site.json has a GoatCounter code.
@@ -116,16 +154,30 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   //   npm run build             dist/        for GitHub Pages: Google Fonts and the PowerPoint library are loaded as needed.
   //   node scripts/build-site.mjs --standalone   standalone/   a copy to open from your own computer (loads Google Fonts).
   //   node scripts/build-site.mjs --preview      preview/      for a viewer that blocks downloads: export buttons become a note.
-  const mode = process.argv.includes('--preview') ? 'preview' : process.argv.includes('--standalone') ? 'standalone' : 'dist';
+  const linked = process.argv.includes('--linked-preview'); // pages link to index.html files, for hosts with no folder defaults
+  const mode = linked ? 'preview-pages' : process.argv.includes('--preview') ? 'preview' : process.argv.includes('--standalone') ? 'standalone' : 'dist';
   const settings = mode === 'preview' ? { ...site, exports: false } : site;
-  const html = injectExperienceLayer(buildPage(template, zipsFile, map, settings));
+  const baseUrl = process.env.ZIP_LENS_BASE_URL || 'https://amy-ai-transformation.github.io/zip-lens/';
   const outDir = join(root, mode);
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, 'index.html'), html);
+  const where = sectionMap(template);
+  // One build of the full page, then one HTML file per page: each shows only its own sections.
+  const full = buildPage(template, zipsFile, map, settings);
+  const exportSource = fillYears(readFileSync(join(root, 'src', 'research-export.js'), 'utf8'), zipsFile);
+  let totalBytes = 0;
+  for (const page of allPages()) {
+    const shaped = shapeForPage(full, page, baseUrl);
+    const html = injectExperienceLayer(shaped, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '' });
+    const dir = join(outDir, page.slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), html);
+    totalBytes += html.length;
+  }
+  const html = { length: totalBytes };
   const copy = (from, to) => { mkdirSync(dirname(join(outDir, to)), { recursive: true }); copyFileSync(from, join(outDir, to)); };
   const nm = join(root, 'node_modules');
   // The PowerPoint export loads this file from the same folder. It is copied from the installed packages.
-  if (mode !== 'preview' && existsSync(join(nm, 'pptxgenjs', 'dist', 'pptxgen.bundle.js'))) {
+  if (mode !== 'preview' && mode !== 'preview-pages' && existsSync(join(nm, 'pptxgenjs', 'dist', 'pptxgen.bundle.js'))) {
     copy(join(nm, 'pptxgenjs', 'dist', 'pptxgen.bundle.js'), 'vendor/pptxgen.bundle.js');
     if (existsSync(join(nm, 'pptxgenjs', 'LICENSE'))) copy(join(nm, 'pptxgenjs', 'LICENSE'), 'vendor/PPTXGENJS-LICENSE.txt');
   }
@@ -136,5 +188,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const comparisonDir = join(root, 'data', 'comparison');
     if (existsSync(comparisonDir)) for (const f of readdirSync(comparisonDir)) if (f === 'meta.json' || /^\d{3}\.json$/.test(f)) copy(join(comparisonDir, f), 'comparison/' + f);
   }
-  console.log(`Built ${mode}/index.html (${html.length.toLocaleString('en-US')} bytes, ${zipsFile.zips.length} ZIP codes).`);
+  console.log(`Built ${mode}/ with ${allPages().length} pages (${html.length.toLocaleString('en-US')} bytes in all, ${zipsFile.zips.length} ZIP codes).`);
 }

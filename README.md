@@ -7,14 +7,19 @@
 
 Zip Lens is a public-data tool for understanding economic well-being and anti-poverty action. It brings together information that usually lives in a dozen government websites. Type a ZIP code and see how many people live in poverty there, what households earn and pay in rent, how long people commute, what health looks like, which benefits the state offers, and how the area got to where it is. Each figure identifies its source and release or survey year. Census survey estimates include their margins of error; other measures show the uncertainty information supplied by their publisher.
 
-## Two ways to use Zip Lens
+## Two views, one page per job
 
-Zip Lens offers two viewing experiences over the same public data and ZIP-code lookup:
+Zip Lens is a set of separate, interactive pages over the same public data and ZIP-code lookup. Each view has a short menu, and each page does one job. Your selected ZIP follows you from page to page.
 
-- **Community View** is the welcoming starting point for residents, families, students and community groups: a plain-language community snapshot, comparisons, support resources and practical next steps.
-- **Research & Academic View** is for researchers, educators, analysts and policy teams: detailed measures, dashboards, trends, source definitions, uncertainty, methodology, accountability, policy tools and exports.
+| Community (residents, families, community groups) | Research (researchers, educators, analysts, policy teams) |
+| --- | --- |
+| **Your community**: ZIP snapshot and its story | **ZIP profile**: the same lookup with its uncertainty |
+| **Compare places** | **Compare and trends**: dashboards and change over time |
+| **Get help and act**: assistance, officials, community guide | **Evidence and policy**: research lenses, history, accountability, tax explorer |
+| **Stories and what works** | **Data, methods and export**: CSV export, public data index, sources and method |
+| **Help and About** | **Help and About** (the same text) |
 
-Both experiences use the same ZIP lookup, source data, definitions, calculations and uncertainty treatment. Switching views changes the organization and depth of presentation, not the underlying statistics. Help, FAQ, accessibility guidance, feedback and About information remain available in either view. The original source template and datasets remain the content authority.
+Both views use the same lookup, source data, definitions, calculations and uncertainty treatment. The Research view adds **CSV export**: the selected ZIP profile, the whole comparison set, or the current dashboard table, each with margins of error, sources, vintage and limits. Help, About, privacy and rights are written once and shown on one page in each view. Pages are plain HTML files in folders (`/`, `/compare/`, `/research/`, `/research/data/` and so on); older `#section` links still find their page. The page map lives in `src/pages.mjs`.
 
 ## Who it is for
 
@@ -49,17 +54,9 @@ The overall concept is **Economic Well-Being & Anti-Poverty Action**. Zip Lens r
 - **Automatic refresh.** Census figures are refreshed on the first of each month by an automated job that runs the test suite first and stops for human review if any figure moves more than expected.
 - **Limits.** A ZIP code area is not a neighborhood, and small areas carry wide margins of error, which the page shows next to each figure. CDC figures, history and state benefit lines are updated by hand. Puerto Rico, Guam, the U.S. Virgin Islands, the Northern Mariana Islands and American Samoa have benefit lines, but their programs differ from the states, so they show fewer lines and explain why. Topics without reliable ZIP-level data link to the nearest public source instead of showing a number. The full method and its limits are described on the site.
 
-## Public sources and original work
+## About, privacy and rights
 
-Zip Lens is an independently developed application that organizes and presents publicly available government statistics, public program tables, historical records, and published research. It cites its sources so readers can identify where information came from and review the underlying material.
-
-Public availability does not mean every accompanying item is free of reuse conditions. Third-party reports, articles, photographs, maps, fonts, software, and datasets may carry their own copyright, license, attribution, or terms-of-use requirements. Zip Lens does not claim ownership of those underlying sources or third-party materials. The original Zip Lens code, interface, data-processing logic, organization, documentation, and original explanatory writing are distinct from the source material and are subject to the ownership notice below.
-
-## Privacy
-
-Zip Lens asks for no personal information and has no accounts, cookies or analytics. The ZIP codes a visitor looks up stay in that browser and are never sent to the creator. The published site serves its own data files and loads the Source Serif 4 and Inter typefaces from Google Fonts. A browser may contact Google to retrieve those font files; the site does not send ZIP lookups to Google Fonts. Optional feedback can be sent as a public GitHub issue, and the page says so before anyone uses it. The full privacy statement and disclaimer are on the site.
-
-Zip Lens is an independent project. It is not affiliated with or endorsed by any government agency, nonprofit organization or university, and it does not give medical, legal, financial or benefits advice.
+The full statements are written once, on the site's Help and About page ([live](https://amy-ai-transformation.github.io/zip-lens/about/)). In short: Zip Lens is an independent project that organizes public data, cites its sources, asks for no personal information and has no accounts, cookies or analytics. Public availability does not make third-party material free of reuse conditions. For ownership, attribution and permissions see [IP_NOTICE.md](IP_NOTICE.md) and [RIGHTS_AND_PERMISSIONS.md](RIGHTS_AND_PERMISSIONS.md). For permission or licensing requests, contact Amy through [LinkedIn](https://www.linkedin.com/in/amy-smithfl2026/).
 
 ## Project status
 
@@ -69,16 +66,10 @@ Zip Lens is an actively developed public-interest data product. The Civic Data A
 
 A static site generated with Node.js from public data files, tested automatically, and published with GitHub Actions and GitHub Pages. Maintainer refresh and deployment behavior is documented in [the GitHub Actions workflow](.github/workflows/refresh-and-publish.yml) and the [environment-variable example](.env.example).
 
-## Creator and ownership
+## Creator
 
 Conceived, designed and developed by **Amy Smith** with AI assistance (Claude, by Anthropic).
 
 [Portfolio](https://amy-ai-transformation.github.io/amy-ai-transformation/) · [LinkedIn](https://www.linkedin.com/in/amy-smithfl2026/) · [GitHub](https://github.com/amy-ai-transformation)
 
-**Creator attribution:** Zip Lens was conceived and directed by Amy Smith. The product concept, project direction, research framing, editorial organization, original design decisions and human-authored contributions are attributed to Amy Smith. AI tools assisted with portions of development.
-
-© 2026 Amy Smith. All rights reserved in original human-authored project materials to the extent protected by applicable law. No general open-source license is granted. No permission is granted to reproduce, adapt, distribute, republish or commercially reuse the original project materials except as permitted by applicable law or GitHub's Terms of Service. Because this is a public GitHub repository, GitHub users may view and fork it under GitHub's platform terms; this notice does not override those terms or erase copies already made.
-
-Copyright protects qualifying original expression, not an abstract idea, concept, method or system. AI-generated portions may have different copyright status; the notice does not claim exclusive copyright over material that applicable law does not protect. Third-party software, fonts, map assets, datasets and public-agency data remain subject to their own licenses and terms.
-
-For permission, research, partnership or licensing inquiries, contact Amy through [LinkedIn](https://www.linkedin.com/in/amy-smithfl2026/). See [RIGHTS_AND_PERMISSIONS.md](RIGHTS_AND_PERMISSIONS.md) for the project rights and attribution statement.
+© 2026 Amy Smith. All rights reserved in original human-authored project materials to the extent protected by applicable law. No general open-source license is granted. See [About, privacy and rights](#about-privacy-and-rights).

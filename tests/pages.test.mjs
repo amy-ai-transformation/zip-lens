@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildPage, shapeForPage, sectionMap, injectExperienceLayer } from '../scripts/build-site.mjs';
+import { allPages, rootFor, VIEWS } from '../src/pages.mjs';
+
+const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const template = read('src/index.template.html');
+const full = buildPage(template, JSON.parse(read('data/zips.json')), JSON.parse(read('data/map.json')), {});
+const where = sectionMap(template);
+const hiddenIds = html => [...html.matchAll(/<section hidden[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
+
+test('each built page shows only its own sections and hides the rest', () => {
+  const everySection = [...template.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]).filter(id => id !== 'settings');
+  for (const page of allPages()) {
+    const html = shapeForPage(full, page, 'https://example.test/zip-lens/');
+    const hidden = new Set(hiddenIds(html));
+    for (const id of everySection) assert.equal(hidden.has(id), !page.sections.includes(id), `${page.slug || '/'}: section ${id}`);
+    assert.match(html, new RegExp('<title>' + page.title.replace(/&/g, '&amp;') + ' \\| Zip Lens</title>'));
+    assert.ok(html.includes('<link rel="canonical" href="https://example.test/zip-lens/' + (page.slug ? page.slug + '/' : '') + '">'));
+    assert.ok(html.includes('window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug))));
+  }
+});
+
+test('the shared About and Help sections are the same content on a page in each view', () => {
+  const abouts = Object.values(VIEWS).map(v => v.pages.find(p => p.key === 'about'));
+  assert.equal(abouts.length, 2);
+  assert.deepEqual(abouts[0].sections, abouts[1].sections);
+  for (const page of abouts) {
+    const html = shapeForPage(full, page, 'https://example.test/');
+    assert.equal((html.match(/id="creator-rights"/g) || []).length, 1);
+    assert.equal((html.match(/<h3>Privacy<\/h3>/g) || []).length, 1);
+  }
+});
+
+test('the Research page carries the CSV export and Community pages do not load it', () => {
+  const research = allPages().find(p => p.sections.includes('export'));
+  assert.equal(research.view, 'research');
+  const exportJs = read('src/research-export.js');
+  const withExport = injectExperienceLayer(shapeForPage(full, research, 'https://example.test/'), { page: research, where, exportJs });
+  assert.match(withExport, /zip-lens-research-export/);
+  assert.match(withExport, /data-csv="profile"/);
+  assert.match(withExport, /data-csv="compare"/);
+  const community = allPages().find(p => p.view === 'community' && p.key === 'lookup');
+  const without = injectExperienceLayer(shapeForPage(full, community, 'https://example.test/'), { page: community, where, exportJs: '' });
+  assert.doesNotMatch(without, /zip-lens-research-export/);
+});
+
+test('CSV export keeps margins of error, sources and caveats with the numbers', () => {
+  const js = read('src/research-export.js');
+  assert.match(js, /Margin of error \(90%, Census\)/);
+  assert.match(js, /Range low \(95%, CDC\)/);
+  assert.match(js, /ZIP Code Tabulation Areas approximate ZIP codes/);
+  assert.match(js, /\\ufeff/);
+  assert.match(js, /\[\",\\n\\r\]/);
+});
+
+test('every id a link can point to resolves to a page, and legacy help anchors land on Help', () => {
+  for (const id of ['faq', 'accessibility', 'feedback', 'glossary', 'creator-rights', 'method', 'dashboards', 'trends', 'scams', 'act']) {
+    assert.ok(where[id] && where[id].length, `no page for #${id}`);
+  }
+  assert.ok(where.faq.every(w => w.slug === 'about' || w.slug === 'research/about'));
+  const hrefs = [...template.matchAll(/href="#([A-Za-z][\w-]*)"/g)].map(m => m[1]);
+  for (const id of new Set(hrefs)) assert.ok(where[id] || /^zip-/.test(id) || id === 'top', `link to #${id} has no page`);
+});
+
+test('pages in folders reach the site root for data files', () => {
+  assert.equal(rootFor(''), '');
+  assert.equal(rootFor('compare'), '../');
+  assert.equal(rootFor('research/data'), '../../');
+  assert.match(template, /\(window\.ZL_ROOT \|\| ''\) \+ 'zcta\//);
+  assert.match(read('src/comparison.js'), /ZL_ROOT/);
+});
