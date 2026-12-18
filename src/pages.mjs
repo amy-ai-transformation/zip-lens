@@ -6,7 +6,7 @@ export const VIEWS = {
     label: { en: 'Community', es: 'Comunidad' },
     description: { en: 'For residents, families and community groups', es: 'Para residentes, familias y grupos comunitarios' },
     pages: [
-      { slug: '', key: 'lookup', label: { en: 'Your community', es: 'Su comunidad' }, title: 'Your community', sections: ['lookup'] },
+      { slug: '', key: 'lookup', label: { en: 'Your community', es: 'Su comunidad' }, title: 'Your community', sections: ['lookup', 'zipdata'] },
       { slug: 'compare', key: 'compare', label: { en: 'Compare places', es: 'Comparar lugares' }, title: 'Compare places', sections: ['compare'] },
       { slug: 'get-help', key: 'get-help', label: { en: 'Get help and act', es: 'Ayuda y acción' }, title: 'Get help and take action', sections: ['assist', 'scams', 'act', 'officials', 'community-guide'] },
       { slug: 'stories', key: 'stories', label: { en: 'Stories and what works', es: 'Historias y qué funciona' }, title: 'Stories and what works', sections: ['hope', 'works'] },
@@ -17,7 +17,7 @@ export const VIEWS = {
     label: { en: 'Research', es: 'Investigación' },
     description: { en: 'For researchers, educators, analysts and policy teams', es: 'Para investigadores, educadores, analistas y equipos de políticas' },
     pages: [
-      { slug: 'research', key: 'lookup', label: { en: 'ZIP profile', es: 'Perfil por ZIP' }, title: 'ZIP profile', sections: ['lookup'] },
+      { slug: 'research', key: 'lookup', label: { en: 'ZIP profile', es: 'Perfil por ZIP' }, title: 'ZIP profile', sections: ['lookup', 'zipdata'] },
       { slug: 'research/compare', key: 'compare', label: { en: 'Compare and trends', es: 'Comparar y tendencias' }, title: 'Compare and trends', sections: ['compare', 'trends'] },
       { slug: 'research/evidence', key: 'evidence', label: { en: 'Evidence', es: 'Evidencia' }, title: 'Evidence', sections: ['lenses', 'opportunity-atlas', 'works', 'accountability', 'money'] },
       { slug: 'research/history', key: 'history', label: { en: 'History', es: 'Historia' }, title: 'How we got here: a history of poverty', sections: ['history'] },

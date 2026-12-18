@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Zip Lens | Economic Well-Being &amp; Anti-Poverty Action">
 <meta name="twitter:description" content="Explore U.S. community data on poverty, income, housing and health. Compare places, understand Census estimates and margins of error, and find resources.">
-<meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Type any US ZIP code, or pick one of 18 samples, to see Census poverty and income with margins of error, CDC health estimates, a US map and sortable table. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
+<meta name="claude:search" content="Interactive poverty lookup for residents, organizers and researchers. Type any US ZIP code to see Census poverty and income with margins of error, CDC health estimates. Also what works, trends, labor history, stories of people who rose from hardship, including Native nations, farm workers, immigrants and Appalachia, a follow-the-money map, history, help and job links, GAO audits, scams, hygiene, housing conditions and pets, a feedback form and a privacy note. English with a Spanish draft.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -376,7 +376,6 @@ button.drow { cursor: pointer; }
     <h1>Economic well-being in your community</h1>
     <p class="lede" data-i18n="hero_lede">Understand your community. See what’s changing. Find a way forward.</p>
     <div class="chips">
-      <span class="chip">18 sample ZIPs across the US</span>
       <span class="chip">Census ACS __ACS_YEAR__ 5-year</span>
       <span class="chip">CDC PLACES · 2025 data release</span>
       <span class="chip">Data last refreshed: __DATA_REFRESHED__</span>
@@ -406,7 +405,7 @@ button.drow { cursor: pointer; }
 <section id="lookup">
   <div class="head">
     <h2 data-i18n="sec_lookup">Lookup</h2>
-    <p>Eighteen ZIPs chosen to span city cores, a college district, coalfield and Delta counties, tribal communities, the border and a few of the wealthiest places. Five represent the five pilot cities. They are a sample, not a random draw. You can also type any US ZIP code to see its Census and CDC figures.</p>
+    <p>Type any U.S. ZIP code to see its Census and CDC figures.</p>
   </div>
   <div id="zipbtns"></div>
   <form class="finder" id="finder" autocomplete="off">
@@ -432,6 +431,14 @@ button.drow { cursor: pointer; }
   </div>
   <div class="panel gap14" id="zlayers"></div>
   <div class="panel gap14" id="share"></div>
+</section>
+
+<section id="zipdata">
+  <div class="head">
+    <h2>All the data for this ZIP</h2>
+    <p>Every public dataset in the Zip Lens index, sorted by how close it gets to your ZIP code. Data that reaches your ZIP is first. Data published only for your county or state names that county or state, so you know exactly what to search for in the source.</p>
+  </div>
+  <div id="zipdata-body"></div>
 </section>
 
 <section id="compare">
@@ -795,8 +802,8 @@ button.drow { cursor: pointer; }
   <div class="tablewrap"><table>
     <thead><tr><th>Layer</th><th>Status</th><th>Note</th></tr></thead>
     <tbody>
-      <tr><td><b>Population, income, poverty, education, age</b><br><span class="muted small">Census ACS __ACS_YEAR__ 5-year</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">Pulled straight from the Census Bureau’s data service, last updated __CENSUS_REFRESHED__. Covers the 18 sample ZIPs and any ZIP you type.</td></tr>
-      <tr><td><b>Mental health, depression, binge drinking, insurance, disability, smoking</b><br><span class="muted small">CDC PLACES, ZCTA, 2025 release</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">16 of 18 sample ZIPs. The CDC record for 41701 and 19134 did not include these measures. Model-based estimates.</td></tr>
+      <tr><td><b>Population, income, poverty, education, age</b><br><span class="muted small">Census ACS __ACS_YEAR__ 5-year</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">Pulled straight from the Census Bureau’s data service, last updated __CENSUS_REFRESHED__. Covers every ZIP Code Tabulation Area, for any ZIP you type.</td></tr>
+      <tr><td><b>Mental health, depression, binge drinking, insurance, disability, smoking</b><br><span class="muted small">CDC PLACES, ZCTA, 2025 release</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">About 30,000 of the 33,772 ZIP areas. For the rest, the CDC record does not include these measures. Model-based estimates.</td></tr>
       <tr><td><b>Rent, rent burden, commute time, households without a car, earnings</b><br><span class="muted small">Census ACS, ZIP area</span></td><td><span class="st on">&#9679; Shown on this page</span></td><td class="small">In each ZIP panel, with margins of error.</td></tr>
       <tr><td><b>Child poverty, internet</b><br><span class="muted small">Census ACS</span></td><td><span class="st off">&#9675; Source link</span></td><td class="small">Available from Census ACS tables on data.census.gov.</td></tr>
       <tr><td><b>Unemployment and wages</b><br><span class="muted small">Department of Labor, BLS</span></td><td><span class="st off">&#9675; Source link</span></td><td class="small">County level at best. Each ZIP panel shows median earnings per worker from the Census instead.</td></tr>
@@ -1330,7 +1337,7 @@ const LENSES = [
     data:[['CDC PLACES','https://www.cdc.gov/places/'],['SAMHSA surveys (NSDUH)','https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health'],['CDC overdose deaths','https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm'],['Find treatment near you','https://findtreatment.gov/']],
     src:['Ridley et al., NBER working paper 27157','https://nber.org/papers/w27157'], crisis:1},
   {id:'health', name:'Health and insurance', st:'part',
-    why:'Insurance and disability estimates for 18 sample ZIPs come from CDC PLACES. Life expectancy by tract exists but is dated 2010 to 2015.',
+    why:'Insurance and disability estimates for ZIP areas come from CDC PLACES. Life expectancy by tract exists but is dated 2010 to 2015.',
     data:[['CDC PLACES','https://www.cdc.gov/places/'],['CDC life expectancy by tract','https://www.cdc.gov/nchs/nvss/usaleep/usaleep.html'],['County Health Rankings','https://www.countyhealthrankings.org/']]},
   {id:'disab', name:'Disability', st:'part',
     why:'In 2025 the official poverty rate was 21.5% for people with a disability and 8.1% for people without one; on the supplemental measure it was 25.0% and 11.2%. The page that republishes these numbers gives them for all ages. Disability overlaps with age, and the income line misses the extra cost of living with a disability. In this sample, the share of adults reporting any disability runs from 22.1% to 48.6%.',
@@ -1701,7 +1708,7 @@ const H = [
     body:['The Government Accountability Office (GAO) found that 101 rural hospitals closed from January 2013 through February 2020.',
       'For residents of the areas those hospitals served, the median distance to general inpatient care rose from 3.4 miles in 2012 to 23.9 miles in 2018. For alcohol or drug abuse treatment it rose from 5.5 miles to 44.6 miles.',
       'Counties with closures already had fewer doctors. Their median fell from 71.2 to 59.7 physicians per 100,000 residents, while counties without closures went from 87.5 to 86.3. GAO says the gap in health care workers grew from 2012 to 2017.'],
-    read:'These figures measure distance to care and the supply of doctors, not health outcomes. No sample ZIP is tied to this entry because the report summary does not name the towns.', src:[['GAO-21-93, Rural Hospital Closures: Affected Residents Had Reduced Access to Health Care Services, December 22, 2020, released January 21, 2021','https://www.gao.gov/products/gao-21-93']]},
+    read:'These figures measure distance to care and the supply of doctors, not health outcomes. The report summary does not name the towns, so no ZIP is tied to this entry.', src:[['GAO-21-93, Rural Hospital Closures: Affected Residents Had Reduced Access to Health Care Services, December 22, 2020, released January 21, 2021','https://www.gao.gov/products/gao-21-93']]},
   {id:'h52', year:'2013 to 2019', era:'rural', title:'Rural poverty in the latest USDA figures', chk:'gov', pin:null, zip:'41701', zips:['41701', '38614', '36701'], zipNote:'Hazard, Clarksdale and Selma are small-town ZIPs in the sample. USDA reports national and regional rates, not rates for these towns, so check each ZIP’s own Census figures in the lookup.',
     body:['The USDA Economic Research Service (ERS) compares nonmetro areas, its term for places outside metropolitan areas, with metro areas. In 2019 the nonmetro poverty rate was 15.4%, against 11.9% in metro areas. Nonmetro poverty had peaked at 18.4% in 2013.',
       'In 2019, 21.1% of nonmetro children were poor, compared with 16.1% of metro children.',
@@ -1763,8 +1770,8 @@ const SHELF = [
 
 /* ---------- public data index ---------- */
 const D = [
- ['American Community Survey','Census Bureau','ZIP area, tract, block group','Yearly; 5-year average','https://www.census.gov/programs-surveys/acs','on','Shown here: six figures, 18 ZIPs',1],
- ['CDC PLACES','CDC','ZIP area, tract, county','Yearly','https://www.cdc.gov/places/','on','Shown here: six measures, 18 ZIPs',1],
+ ['American Community Survey','Census Bureau','ZIP area, tract, block group','Yearly; 5-year average','https://www.census.gov/programs-surveys/acs','on','Shown for any ZIP you type',1],
+ ['CDC PLACES','CDC','ZIP area, tract, county','Yearly','https://www.cdc.gov/places/','on','Shown for any ZIP you type',1],
  ['IRS Statistics of Income, ZIP code data','IRS','ZIP','Yearly','https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi','off','Source link',1],
  ['Small Area Income and Poverty Estimates','Census Bureau','County, school district','Yearly','https://www.census.gov/programs-surveys/saipe.html','part','Source link',0],
  ['Supplemental Poverty Measure','Census Bureau','Nation, state','Yearly','https://www.census.gov/topics/income-poverty/supplemental-poverty-measure.html','part','National figures cited',0],
@@ -1963,8 +1970,7 @@ function renderHealth() {
     '<div class="fig">' + rows + '<div class="axis" aria-hidden="true">' + [0, 10, 20, 30, 40].map(t => '<span style="left:' + (t / 40 * 100) + '%">' + t + '%</span>').join('') + '</div>' +
     '<div class="legend"><span><i style="background:var(--viz-dot)"></i>Estimate</span><span><i class="w"></i>95% range</span></div></div>' +
     '<div class="stats">' + others + '</div>' +
-    '<ul class="facts"><li>Across the 18 sample ZIPs with data: ' + rangeTxt + '.</li>' +
-    (d.extra ? '' : '<li>In this sample, binge drinking is not higher where poverty is higher: the relationship is slightly negative. Poor mental health and disability track poverty most closely. See the scatter plot under Compare.</li>') +
+    '<ul class="facts">' +
     '<li>The CDC does not publish ZIP-level overdose or substance use disorder figures. Binge drinking and smoking are the only substance measures here.</li></ul>' +
     crisis +
     '<p class="srcline">Source: CDC PLACES, ZCTA data, 2025 release (BRFSS 2023 survey responses with ACS population data), crude prevalence, adults 18 and over. <a href="https://data.cdc.gov/d/kee5-23sr" target="_blank" rel="noopener">The CDC data set</a>. <a href="https://data.cdc.gov/resource/kee5-23sr.json?zcta5=' + d.z + '" target="_blank" rel="noopener">Raw record for ' + d.z + '</a>. Estimates are modeled for small areas and carry more uncertainty than the ranges alone suggest.</p>';
@@ -2085,10 +2091,10 @@ function renderHistory() {
     const p = MAP.pts[h.pin], x = p[0] + (h.ox || 0), y = p[1] + (h.oy || 0), s = h.id === hsel, vis2 = era === 'all' || h.era === era;
     return '<g data-h="' + h.id + '" role="button" tabindex="0" aria-label="' + (i + 1) + ', ' + h.year + ' ' + h.title + '" data-tip="' + h.year + ': ' + h.title + '" opacity="' + (vis2 ? 1 : 0.3) + '"><circle cx="' + x + '" cy="' + y + '" r="' + (s ? 15 : 12) + '" fill="' + (s ? 'var(--viz-orange)' : 'var(--violet)') + '" stroke="var(--bg)" stroke-width="3"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="' + (s ? '#07070F' : 'var(--on-violet)') + '">' + (i + 1) + '</text></g>';
   }).join('');
-  const zd = ['41701', '38614', '48205', '57770'].map(z => { const p = MAP.pts[z]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="var(--ink)" opacity="0.55"/>'; }).join('');
+  const zd = '';
   const key = H.filter(h => h.pin).map((h, i) => '<span>' + (i + 1) + ' ' + h.year + ' ' + h.title + '</span>').join('');
   document.getElementById('hmap').innerHTML =
-    '<h3>Where it happened</h3><p class="sub">Numbered pins mark places named in the entries. Select a pin or an entry below. Small dots show four sample ZIPs for scale.</p>' +
+    '<h3>Where it happened</h3><p class="sub">Numbered pins mark places named in the entries. Select a pin or an entry below.</p>' +
     '<svg class="chart" viewBox="0 0 975 610" role="group" aria-label="Map of places named in the history entries">' + baseMap() + zd + pins + '</svg>' +
     '<div class="legend" style="display:grid;gap:4px">' + key + '</div>';
   const h = HBY[hsel], c = CHK[h.chk];
@@ -3015,7 +3021,37 @@ function nearbyHtml() {
     '<ul class="plain">' + n.items.map(i => '<li><a href="' + i[1] + '" target="_blank" rel="noopener" data-cpzlink="1"><b>' + i[0] + '</b></a>. ' + i[2] + '</li>').join('') + '</ul></div>';
 }
 
-function renderAll() { renderButtons(); renderReadout(); renderHealth(); renderForYou(); renderZlayers(); renderShare(); renderMap(); renderScatter(); renderTable(); renderHistory(); renderAct(); renderMoney(); renderStories(); renderResearch(); renderWorks(); renderTrends(); renderDash(); renderAssist(); renderOfficials(); updateFeedbackLink(); }
+
+/* ---------- every dataset in the index, for the ZIP that was typed ---------- */
+function renderZipData() {
+  const el = document.getElementById('zipdata-body'); if (!el) return;
+  const d = BYZ[sel]; if (!d) { el.innerHTML = ''; return; }
+  const county = d.county || (typeof COUNTY !== 'undefined' && COUNTY[d.z]) || '';
+  const st = d.st || ((String(d.place || '').match(/, ([A-Z]{2})$/) || [])[1]) || '';
+  const esc2 = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const groups = [
+    ['Reaches your ZIP code', r => r[7] === 1],
+    ['Published for your county' + (county ? ': ' + county : ''), r => r[7] !== 1 && /county/i.test(r[2]) && !/^state/i.test(r[2])],
+    ['Published for your state' + (st ? ': ' + st : ''), r => r[7] !== 1 && /state|nation/i.test(r[2]) && !/county/i.test(r[2])],
+    ['Published for another kind of area (tract, city, metro area, employer, college or program)', () => true]
+  ];
+  const used = new Set();
+  const meaning = (gi, r) => {
+    if (gi === 0) return r[5] === 'on' ? 'Shown above for ' + d.z + '.' : 'Published for ZIP areas. Open the source and look for ' + d.z + '.';
+    if (gi === 1) return 'Open the source and choose ' + (county || 'your county') + '.';
+    if (gi === 2) return 'Open the source and choose ' + (st || 'your state') + '.';
+    return 'Not published for a ZIP code. Scope: ' + r[2].toLowerCase() + '. Use the source\u2019s own search.';
+  };
+  el.innerHTML = groups.map((g, gi) => {
+    const rows = D.filter(r => !used.has(r) && g[1](r));
+    rows.forEach(r => used.add(r));
+    if (!rows.length) return '';
+    return '<div class="panel gap14"><h3>' + esc2(g[0]) + ' <span class="muted small">(' + rows.length + ')</span></h3><div class="tablewrap"><table style="min-width:640px"><thead><tr><th scope="col">Dataset</th><th scope="col">Published for</th><th scope="col">How often</th><th scope="col">For ' + esc2(d.z) + '</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td><a href="' + esc2(r[4]) + '" target="_blank" rel="noopener"><b>' + esc2(r[0]) + '</b></a><br><span class="muted small">' + esc2(r[1]) + '</span></td><td class="small">' + esc2(r[2]) + '</td><td class="small">' + esc2(r[3]) + '</td><td class="small">' + esc2(meaning(gi, r)) + (r[0] === 'American Community Survey' ? ' <a href="https://data.census.gov/profile?g=860XX00US' + esc2(d.z) + '" target="_blank" rel="noopener">Open this ZIP on data.census.gov</a>.' : '') + '</td></tr>').join('') +
+      '</tbody></table></div></div>';
+  }).join('') + '<p class="small muted">Most datasets here are not published for ZIP codes. A ZIP sits inside a county and a state, so the county and state groups name what to look up. A listing is not an endorsement.</p>';
+}
+function renderAll() { renderZipData(); renderButtons(); renderReadout(); renderHealth(); renderForYou(); renderZlayers(); renderShare(); renderMap(); renderScatter(); renderTable(); renderHistory(); renderAct(); renderMoney(); renderStories(); renderResearch(); renderWorks(); renderTrends(); renderDash(); renderAssist(); renderOfficials(); updateFeedbackLink(); }
 function pick(z, fromHash) {
   sel = z; cl.st = undefined; document.getElementById('msg').textContent = fromHash || !BYZ[z] ? '' : 'Now showing ' + z + ', ' + BYZ[z].place + '.'; renderAll();
   if (!fromHash && location.hash !== '#zip-' + z) { try { history.replaceState(null, '', '#zip-' + z); } catch (e) { try { location.hash = 'zip-' + z; } catch (e2) {} } }

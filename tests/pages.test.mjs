@@ -113,8 +113,8 @@ test('every page without its own lookup gets a ZIP box that shows a short answer
 });
 
 test('neither view shows a place story, the sample-place map or the how-to-read block on the profile', () => {
-  assert.deepEqual(VIEWS.community.pages[0].sections, ['lookup']);
-  assert.deepEqual(VIEWS.research.pages[0].sections, ['lookup']);
+  assert.deepEqual(VIEWS.community.pages[0].sections, ['lookup', 'zipdata']);
+  assert.deepEqual(VIEWS.research.pages[0].sections, ['lookup', 'zipdata']);
   const exp = read('src/experience.js');
   assert.match(exp, /function hideForCommunity\(\)/);
   assert.match(exp, /\['zlayers','scatter','tbl'\]/);

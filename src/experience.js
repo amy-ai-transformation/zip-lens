@@ -299,7 +299,7 @@
   function wrapInDetails(element,id,summaryId){
     if(!element||element.closest('details'))return;
     const details=document.createElement('details');details.className='zl-detail';details.id=id;
-    const summary=document.createElement('summary');summary.id=summaryId;if(id==='zl-map-details')details.open=true;
+    const summary=document.createElement('summary');summary.id=summaryId;if(id==='zl-map-details'||id==='zl-health-details')details.open=true;
     details.appendChild(summary);element.parentNode.insertBefore(details,element);details.appendChild(element);
   }
   function organizeCommunityDetails(){

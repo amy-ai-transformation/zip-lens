@@ -106,6 +106,11 @@ try {
   await page.fill('#zipin', '90210'); await page.press('#zipin', 'Enter');
   await page.waitForFunction(() => /Los Angeles/.test((document.getElementById('readout') || {}).innerText || ''));
   assert.ok(!/sample/i.test(await page.locator('#readout').innerText()), 'a typed ZIP should not mention the sample');
+  assert.equal(await page.evaluate(() => document.getElementById('zl-health-details').open), true, 'Health and additional indicators opens by default');
+  assert.match(await page.locator('#health').innerText(), /Depression/, 'health indicators show for a typed ZIP');
+  assert.ok(!/sample ZIP|18 sample|Added samples/i.test(await page.locator('main').innerText()), 'no sample wording on the Community lookup');
+  assert.ok((await page.locator('#zipdata').innerText()).includes('Los Angeles County'), 'the data index is tailored to the typed ZIP');
+  assert.ok(await page.locator('#zipdata tbody tr').count() >= 30, 'every dataset in the index is listed for the ZIP');
   await page.locator('#zl-compare-link a').click();
   await page.waitForSelector('#zl-zc-a');
   assert.equal(await page.inputValue('#zl-zc-a'), '90210', 'compare should start from the ZIP just typed');
