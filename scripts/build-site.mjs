@@ -128,7 +128,7 @@ export function shapeForPage(html, page, baseUrl) {
   const url = baseUrl + (page.slug ? page.slug + '/' : '');
   if (!/^\s*<!DOCTYPE/i.test(out)) out = '<!DOCTYPE html>\n<html lang="en">\n' + out;
   // The way back to the site root must exist before the page script runs: a #zip-12345 link looks up data files at load.
-  out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug)) + ';</script>');
+  out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug)) + ';window.ZL_VIEW=' + JSON.stringify(page.view) + ';(function(){var e=document.documentElement;e.setAttribute("data-zl-view",window.ZL_VIEW);e.setAttribute("data-zl-zip",window.ZL_VIEW==="community"&&!/^#zip-\\d{5}$/.test(location.hash)?"none":"set");})();</script>');
   out = out.replace(/<title>[^<]*<\/title>/, '<title>' + page.title.replace(/&/g, '&amp;') + ' | Zip Lens</title>')
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
     .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">');

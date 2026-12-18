@@ -13,7 +13,7 @@
       loading: 'Looking up both ZIP codes...', none: z => z + ' does not have a matching Census ZIP Code Tabulation Area (ZCTA) in the current dataset. Postal ZIP codes and Census ZCTAs are different geographies, so some PO-box and unique ZIP codes have no match.',
       fail: 'The data for one of those ZIP codes could not be loaded. Check your connection and try again.',
       measure: 'Measure', gap: 'Is the gap real?', clear: 'Clearly different', close: 'Too close to tell', nr: 'Not read', na: '',
-      tryit: 'Try 32304 and 48205, or any two places you want to compare.',
+      tryit: 'Type any two ZIP codes to compare them.',
       census: 'Census, ACS 5-year estimates. A plus-or-minus figure is the 90% margin of error. A gap is called clear only when it is larger than the two margins combined.',
       cdc: 'Health figures: CDC PLACES, crude model-based estimates for the ZIP area, not counts. They have no margin-of-error test here.',
       note: 'A gap between two places does not by itself say what caused it. ZIP areas approximate the postal ZIP code and are not the same thing.',
@@ -23,7 +23,7 @@
       loading: 'Buscando ambos códigos postales...', none: z => z + ' no tiene un Área de Tabulación de Códigos Postales (ZCTA) del Censo en el conjunto de datos actual.',
       fail: 'No se pudieron cargar los datos de uno de los códigos postales. Revise su conexión e inténtelo de nuevo.',
       measure: 'Medida', gap: '¿La diferencia es real?', clear: 'Claramente distintos', close: 'Muy cerca para saberlo', nr: 'No leído', na: '',
-      tryit: 'Pruebe 32304 y 48205, o cualquier par de lugares.',
+      tryit: 'Escriba dos códigos postales cualesquiera para compararlos.',
       census: 'Censo, estimaciones de 5 años de la ACS. Una cifra con más o menos es el margen de error al 90 %. La diferencia es clara solo si supera los dos márgenes combinados.',
       cdc: 'Salud: CDC PLACES, estimaciones modeladas del área, no conteos. Aquí no tienen prueba de margen de error.',
       note: 'Una diferencia entre dos lugares no explica por sí sola su causa. Las áreas ZIP aproximan el código postal y no son lo mismo.',
@@ -50,7 +50,7 @@
   panel.innerHTML = '<h3 id="zl-zc-h"></h3><p id="zl-zc-p"></p>' +
     '<form id="zl-zc-form" class="ctlrow" novalidate autocomplete="off"><div class="c"><label for="zl-zc-a" id="zl-zc-la"></label><input type="text" id="zl-zc-a" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="32304"></div>' +
     '<div class="c"><label for="zl-zc-b" id="zl-zc-lb"></label><input type="text" id="zl-zc-b" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="48205"></div>' +
-    '<div class="c row"><button class="btn" type="submit" id="zl-zc-go"></button><button class="btn" type="button" id="zl-zc-swap"></button></div></form>' +
+    '<div class="c row"><button class="btn" type="submit" id="zl-zc-go"></button></div></form>' +
     '<p class="small muted" id="zl-zc-try"></p><div id="zl-zc-msg" class="small" role="status" aria-live="polite"></div><div id="zl-zc-out"></div>';
   const head = section.querySelector('.head');
   if (head && head.nextSibling) head.parentNode.insertBefore(panel, head.nextSibling); else section.appendChild(panel);
@@ -60,7 +60,7 @@
   function labels() {
     const L = t();
     $('zl-zc-h').textContent = L.h; $('zl-zc-p').textContent = L.p; $('zl-zc-la').textContent = L.a; $('zl-zc-lb').textContent = L.b;
-    $('zl-zc-go').textContent = L.go; $('zl-zc-swap').textContent = L.swap; $('zl-zc-try').textContent = L.tryit;
+    $('zl-zc-go').textContent = L.go; $('zl-zc-try').textContent = L.tryit;
   }
   function healthOf(z) { return typeof P !== 'undefined' ? P[z] : null; }
   async function load(z) {
@@ -107,13 +107,15 @@
     } catch (e) { msg.textContent = L.fail; }
   }
   $('zl-zc-form').addEventListener('submit', run);
-  $('zl-zc-swap').addEventListener('click', () => { const a = $('zl-zc-a'), b = $('zl-zc-b'), v = a.value; a.value = b.value; b.value = v; run(); });
   // Until the five-year dataset has been built, the community view hides its empty panel instead of showing "not published yet".
   if (window.ZL_PAGE && window.ZL_PAGE.view === 'community') {
     fetch((window.ZL_ROOT || '') + 'comparison/meta.json').then(r => { if (!r.ok) throw new Error('none'); }).catch(() => { const f = document.getElementById('zl-five-year'); if (f) f.hidden = true; });
   }
   labels();
-  const start = typeof sel !== 'undefined' && /^\d{5}$/.test(sel) ? sel : '';
+  // The first box starts with the ZIP the visitor chose (typed, or carried in the address). With none chosen it stays empty.
+  const carried = (/^#zip-(\d{5})$/.exec(location.hash) || [])[1] || '';
+  const chosen = document.documentElement.dataset.zlZip !== 'none';
+  const start = carried || (chosen && typeof sel !== 'undefined' && /^\d{5}$/.test(sel) ? sel : '');
   $('zl-zc-a').value = start;
   new MutationObserver(() => { labels(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

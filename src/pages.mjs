@@ -8,8 +8,7 @@ export const VIEWS = {
     pages: [
       { slug: '', key: 'lookup', label: { en: 'Your community', es: 'Su comunidad' }, title: 'Your community', sections: ['lookup'] },
       { slug: 'compare', key: 'compare', label: { en: 'Compare places', es: 'Comparar lugares' }, title: 'Compare places', sections: ['compare'] },
-      { slug: 'get-help', key: 'get-help', label: { en: 'Get help and act', es: 'Ayuda y acción' }, title: 'Get help and take action', sections: ['assist', 'act', 'officials', 'community-guide'] },
-      { slug: 'scams', key: 'scams', label: { en: 'Scams and bad loans', es: 'Estafas y préstamos' }, title: 'Scams and predatory loans', sections: ['scams'] },
+      { slug: 'get-help', key: 'get-help', label: { en: 'Get help and act', es: 'Ayuda y acción' }, title: 'Get help and take action', sections: ['assist', 'scams', 'act', 'officials', 'community-guide'] },
       { slug: 'stories', key: 'stories', label: { en: 'Stories and what works', es: 'Historias y qué funciona' }, title: 'Stories and what works', sections: ['hope', 'works'] },
       { slug: 'about', key: 'about', label: { en: 'About and help', es: 'Acerca de y ayuda' }, footer: true, title: 'About, privacy and help', sections: ['help', 'about'] }
     ]

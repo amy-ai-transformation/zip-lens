@@ -376,6 +376,18 @@
     const text=isSpanish()?'Comparar el código postal '+sel+' con otro lugar':'Compare ZIP '+sel+' with another place';
     p.innerHTML='<a></a>';const a=p.firstChild;a.textContent=text;a.href=urlFor(page.slug,'#zip-'+sel);
   }
+  /* Community pages start empty: nothing is shown for a ZIP until the visitor types one. */
+  function renderZipPrompt(){
+    if(PAGE.view!=='community'||!['lookup','get-help'].includes(PAGE.key))return;
+    let p=document.getElementById('zl-zip-first');
+    if(!p){
+      p=document.createElement('p');p.id='zl-zip-first';p.className='zl-zip-first';
+      const anchor=document.getElementById('zl-home-search')||document.getElementById('zl-zipbar');
+      if(!anchor)return;anchor.insertAdjacentElement('afterend',p);
+    }
+    const es=isSpanish();
+    p.textContent=PAGE.key==='get-help'?(es?'Escriba su código postal arriba para ver la ayuda de su estado.':'Type your ZIP code above to see help for your state.'):(es?'Escriba su código postal arriba para ver su comunidad.':'Type your ZIP code above to see your community.');
+  }
   function createZipBar(){
     /* The history page is the same for everyone, so it has no ZIP box. */
     if(PAGE.key==='history')return;
@@ -453,6 +465,7 @@
     renderHome();
     renderNavigation();
     renderFooterLinks();
+    renderZipPrompt();
     renderChrome();
     const roleSelect=document.getElementById('role');
     if(roleSelect&&roleSelect.options.length){roleSelect.value=PAGE.view==='research'?'res':'self';roleSelect.dispatchEvent(new Event('change'));}
@@ -464,6 +477,7 @@
     window.pick=function(...args){
       const shouldScroll=pendingHomeProfile;
       pendingHomeProfile=false;
+      document.documentElement.setAttribute('data-zl-zip','set');
       const result=originalPick.apply(this,args);
       renderZipBar();
       renderCompareLink();
@@ -487,7 +501,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderFooterLinks();renderZipBar();renderCompareLink();});
+  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderFooterLinks();renderZipPrompt();renderZipBar();renderCompareLink();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   routeHash();
   window.addEventListener('load',()=>setTimeout(()=>{if((window.location.hash||'').length>1&&!/^#zip-/.test(window.location.hash))routeHash();},80));

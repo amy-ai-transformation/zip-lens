@@ -2159,3 +2159,17 @@ html:not([data-zl-has-lookup]) .hero .hero-in > p.small { display: none; }
 #zlayers[hidden], #scatter[hidden], #tbl[hidden], #mapbox[hidden], .two[hidden], #zl-five-year[hidden] { display: none !important; }
 
 .zl-compare-link { margin: 6px 0 0; } .zl-compare-link a { font-weight: 700; display: inline-block; padding: 6px 0; }
+
+/* Community: no sample ZIP codes. The pages start empty and show results only for a ZIP the visitor types. */
+html[data-zl-view="community"] #zipbtns,
+html[data-zl-view="community"] .zl-examples { display: none !important; }
+html[data-zl-zip="none"] #readout,
+html[data-zl-zip="none"] #health,
+html[data-zl-zip="none"] #share,
+html[data-zl-zip="none"] .two:has(#foryou),
+html[data-zl-zip="none"] #zl-zipbar-card,
+html[data-zl-zip="none"] #zl-compare-link,
+html[data-zl-zip="none"] #assistbody,
+html[data-zl-zip="none"] #officials { display: none !important; }
+html:not([data-zl-zip="none"]) .zl-zip-first { display: none; }
+.zl-zip-first { margin: 10px 0 0; font-weight: 600; }

@@ -93,6 +93,22 @@ try {
   await page.goto(baseUrl + 'research/history/');
   assert.equal(await page.locator('#zl-zipbar').count(), 0, 'the history page should have no ZIP box');
   assert.ok(!/in the sample/i.test(await page.locator('#history').innerText()), 'the history page should not mention sample places');
+  // Community has no sample ZIP codes: every page starts empty and shows results only for a ZIP the visitor types.
+  await page.goto(baseUrl);
+  assert.equal(await page.locator('#readout').isVisible(), false, 'Community home should show no result before a ZIP is typed');
+  assert.equal(await page.locator('.zl-examples').isVisible(), false, 'Community should offer no sample ZIP codes');
+  assert.ok(await page.locator('#zl-zip-first').isVisible(), 'Community home should ask for a ZIP');
+  await page.fill('#zipin', '90210'); await page.press('#zipin', 'Enter');
+  await page.waitForFunction(() => /Los Angeles/.test((document.getElementById('readout') || {}).innerText || ''));
+  assert.ok(!/sample/i.test(await page.locator('#readout').innerText()), 'a typed ZIP should not mention the sample');
+  await page.locator('#zl-compare-link a').click();
+  await page.waitForSelector('#zl-zc-a');
+  assert.equal(await page.inputValue('#zl-zc-a'), '90210', 'compare should start from the ZIP just typed');
+  assert.equal(await page.locator('#zl-zc-swap').count(), 0, 'there is no swap button');
+  await page.goto(baseUrl + 'compare/');
+  assert.equal(await page.inputValue('#zl-zc-a'), '', 'compare should start empty with no ZIP chosen');
+  await page.goto(baseUrl + 'get-help/');
+  assert.equal(await page.locator('#statehelp').count() === 0 || !(await page.locator('#statehelp').isVisible()), true, 'Get help should show no state numbers before a ZIP is typed');
   // Typed side-by-side compare: two ZIPs typed by the visitor, on the Community compare page.
   await page.goto(baseUrl + 'compare/');
   await page.locator('#zl-zc-a').fill('32304'); await page.locator('#zl-zc-b').fill('48205'); await page.locator('#zl-zc-go').click();
@@ -157,7 +173,7 @@ try {
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '#top', 'The skip link should be the first stop');
   assert.deepEqual(pageErrors, [], `Browser JavaScript errors: ${pageErrors.join('; ')}`);
-  console.log('Browser QA passed: twelve pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
+  console.log('Browser QA passed: eleven pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

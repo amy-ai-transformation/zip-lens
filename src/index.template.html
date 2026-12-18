@@ -1905,7 +1905,9 @@ function renderReadout() {
   const url = 'https://censusreporter.org/profiles/86000US' + d.z + '-' + d.z + '/';
   const hasPov = d.pov != null && d.povM != null;
   const facts = [];
-  if (hasPov && !d.extra) {
+  const COMM = window.ZL_VIEW === 'community';
+  if (COMM) { /* residents see their own ZIP only: no sample ranking */ }
+  else if (hasPov && !d.extra) {
     const rank = SORTED.findIndex(x => x.z === sel) + 1;
     facts.push('Poverty rate ranks <b>' + rank + ' of ' + Z.length + '</b> in this sample, from highest to lowest.');
   } else if (hasPov) {
@@ -1916,16 +1918,17 @@ function renderReadout() {
     const lo = Math.max(0, d.pov - d.povM).toFixed(1), hi = (d.pov + d.povM).toFixed(1);
     const same = Z.filter(o => o.z !== sel && !differs(d, o)).map(o => o.z);
     facts.push('The true rate is probably between <b>' + lo + '%</b> and <b>' + hi + '%</b>.');
-    facts.push(same.length ? 'Not clearly different from ' + same.join(', ') + ' once margins of error are counted.' : 'Clearly different from every other ZIP in the sample once margins of error are counted.');
+    if (!COMM) facts.push(same.length ? 'Not clearly different from ' + same.join(', ') + ' once margins of error are counted.' : 'Clearly different from every other ZIP in the sample once margins of error are counted.');
   } else {
     facts.push('The Census did not publish a poverty rate for this ZIP area. That usually means very few people live here, or most live in group quarters such as dorms, barracks or prisons.');
   }
   let note = d.note || '';
+  if (COMM) note = note.replace(/This is the highest poverty rate in the sample\.\s*/, '');
   if (!note && d.povM >= 5) note = 'The margin of error is wide (±' + d.povM.toFixed(1) + ' points), so treat the poverty rate as a range, not a point.';
   if (!note && d.extra && d.pop != null && d.pop < 1000) note = 'Fewer than 1,000 people live here, so every figure has a wide margin of error.';
   document.getElementById('readout').innerHTML =
     '<div class="readout-head"><h3 style="font-size:1.5rem">' + d.z + ' &middot; ' + d.place + '</h3><span class="chip">ZIP Code Tabulation Area</span></div>' +
-    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + 'Not one of the 18 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.</p>' : '') +
+    (d.extra ? '<p class="small muted">' + (d.county ? d.county + '. ' : '') + (COMM ? 'The figures come straight from the Census Bureau and CDC files.' : 'Not one of the 18 samples, so this panel has no local notes. The figures come straight from the Census Bureau and CDC files.') + '</p>' : '') +
     '<div class="stats">' +
       stat('People living here', n0(d.pop), '') +
       stat('Poverty rate', pct(d.pov), hasPov ? '&plusmn; ' + d.povM.toFixed(1) + ' points &middot; ' + n0(d.povN) + ' people &plusmn; ' + n0(d.povNM) : '') +
@@ -2473,7 +2476,7 @@ function renderAct() {
     (a.items ? '<div class="shelf">' + a.items.map(i => '<div class="panel tight"><h3><a href="' + i[2] + '" target="_blank" rel="noopener">' + i[0] + '</a></h3><p class="small muted">' + i[1] + '</p></div>').join('') + '</div>' : '') +
     (a.notes ? '<div class="note"><b>' + (a.noteLab || 'Read with care.') + '</b><ul class="plain" style="margin-top:6px">' + a.notes.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '') +
     (a.extra || '') +
-    '<p class="srcline">Links go to each organization’s own site. A listing is not an endorsement. Looking near ' + d.place + ' (' + d.z + ')? Use that place name in each tool’s search box.</p>';
+    '<p class="srcline">Links go to each organization’s own site. A listing is not an endorsement.' + (document.documentElement.getAttribute('data-zl-zip') === 'none' ? '' : ' Looking near ' + d.place + ' (' + d.z + ')? Use that place name in each tool’s search box.') + '</p>';
 }
 
 /* ---------- settings ---------- */
