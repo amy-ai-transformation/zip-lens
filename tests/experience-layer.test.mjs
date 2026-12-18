@@ -26,7 +26,7 @@ test('every section is assigned to a page in at least one view, and nothing is l
   for (const id of assigned) assert.ok(mainSections.includes(id), `The page map lists ${id} but the template has no such section.`);
   const source = readFileSync(new URL('../src/experience.js', import.meta.url), 'utf8');
   for (const fn of ['createHomeSearch', 'organizeReadout', 'createViewSelector', 'renderNavigation', 'routeHash']) assert.match(source, new RegExp('function ' + fn + '\\('));
-  assert.match(source, /createSettingsDisclosure\(\)/);
+  assert.match(source, /createAccessibility\(\)/);
   assert.match(source, /document\.documentElement\.dataset\.zlView/);
 });
 

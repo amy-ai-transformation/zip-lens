@@ -114,6 +114,7 @@ export function shapeForPage(html, page, baseUrl) {
   const keep = new Set(page.sections.concat(['settings']));
   let out = html.replace(/<section\b([^>]*?)\bid="([^"]+)"/g, (m, pre, id) => (keep.has(id) ? m : '<section hidden' + pre + 'id="' + id + '"'));
   const url = baseUrl + (page.slug ? page.slug + '/' : '');
+  if (!/^\s*<!DOCTYPE/i.test(out)) out = '<!DOCTYPE html>\n<html lang="en">\n' + out;
   // The way back to the site root must exist before the page script runs: a #zip-12345 link looks up data files at load.
   out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>window.ZL_ROOT=' + JSON.stringify(rootFor(page.slug)) + ';</script>');
   out = out.replace(/<title>[^<]*<\/title>/, '<title>' + page.title.replace(/&/g, '&amp;') + ' | Zip Lens</title>')
@@ -167,7 +168,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let totalBytes = 0;
   for (const page of allPages()) {
     const shaped = shapeForPage(full, page, baseUrl);
-    const html = injectExperienceLayer(shaped, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '' });
+    const shapedPreview = linked ? shaped.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Preview of the reorganized Zip Lens site: separate Community and Research pages for exploring U.S. ZIP code poverty, income and health data, with a Research CSV export. Pages are linked with a short menu in each view.">') : shaped;
+    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '' });
     const dir = join(outDir, page.slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);

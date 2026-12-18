@@ -90,11 +90,7 @@
     const base = a.getAttribute('href').split('#')[0]; a.setAttribute('href', base + zipHash());
   }, true);
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-open-settings]')) {
-      const d = document.getElementById('zl-settings-details'); if (!d) return;
-      d.open = true; d.scrollIntoView({block:'start'});
-      const first = d.querySelector('select, input, button'); if (first) first.focus({preventScroll:true});
-    }
+    if (e.target.closest('[data-open-settings]') && window.zlOpenAccessibility) window.zlOpenAccessibility();
   });
   window.addEventListener('hashchange', () => { renderNavigation(); document.querySelectorAll('[data-zl-view-choice]').forEach(a => { a.href = urlFor(SITE.views[a.dataset.zlViewChoice].pages[0].slug, zipHash()); }); routeHash(); });
   const copy = {
@@ -171,8 +167,7 @@
     const zipInputLabel=document.querySelector('label[for="zipin"]');
     if(zipLabel)zipLabel.textContent=t.zipLabel;if(zipInputLabel)zipInputLabel.textContent=t.zipFieldLabel;
     if(exampleLabel)exampleLabel.textContent=t.exampleLabel;
-    const settingsSummary=document.getElementById('zl-settings-summary');
-    if(settingsSummary)settingsSummary.textContent=t.settingsLabel;
+    renderAccessibilityCopy();
     renderChrome();
     const coverageLabel=document.getElementById('zl-coverage-label');
     if(coverageLabel)coverageLabel.textContent=isSpanish()?'Cobertura y fuentes de datos':'Data coverage and sources';
@@ -185,22 +180,34 @@
     Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
     updatePrimarySectionCopy();
   }
-  function createSettingsDisclosure(){
-    const settings=document.querySelector('#settings .settings');
-    if(!settings)return;
-    let details=document.getElementById('zl-settings-details');
-    if(!details){
-      details=document.createElement('details');details.id='zl-settings-details';
-      const summary=document.createElement('summary');summary.id='zl-settings-summary';
-      details.appendChild(summary);details.appendChild(settings);
-      document.getElementById('settings').prepend(details);
-    }
-    if(!details.parentElement||details.parentElement.id==='settings'){
-      /* One control for display and accessibility settings: the disclosure itself, placed under the menu. */
-      const topNavigation=hero.querySelector('.topnav');
-      if(topNavigation)topNavigation.insertAdjacentElement('afterend',details);
-      else hero.insertBefore(details,hero.firstChild);
-    }
+  /* Accessibility is its own clear control in the top bar: display, text size and motion. Nothing else lives in it. */
+  function createAccessibility(){
+    const settings=document.querySelector('#settings .settings'),topNavigation=hero.querySelector('.topnav');
+    if(!settings||!topNavigation||document.getElementById('zl-a11y-btn'))return;
+    const button=document.createElement('button');button.type='button';button.id='zl-a11y-btn';button.className='zl-a11y-btn';
+    button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','zl-a11y-panel');
+    button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6.6" r="1.7" fill="currentColor"/><path d="M6.4 9.4l5.6 1 5.6-1M12 10.4v3.2m0 0l-2.6 5m2.6-5l2.6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="zl-a11y-label"></span>';
+    const panel=document.createElement('div');panel.id='zl-a11y-panel';panel.className='zl-a11y-panel';panel.setAttribute('role','region');panel.hidden=true;
+    panel.innerHTML='<div class="zl-a11y-head"><h2 id="zl-a11y-title"></h2><button type="button" class="btn zl-a11y-close" id="zl-a11y-close"></button></div><div id="zl-a11y-slot"></div><p class="small zl-a11y-note" id="zl-a11y-note"></p>';
+    panel.querySelector('#zl-a11y-slot').appendChild(settings);
+    panel.setAttribute('aria-labelledby','zl-a11y-title');
+    const lang=topNavigation.querySelector('.langtog');
+    if(lang)lang.insertAdjacentElement('beforebegin',button);else topNavigation.appendChild(button);
+    topNavigation.insertAdjacentElement('afterend',panel);
+    const setOpen=open=>{panel.hidden=!open;button.setAttribute('aria-expanded',String(open));};
+    button.addEventListener('click',()=>{setOpen(panel.hidden);if(!panel.hidden){const first=panel.querySelector('select,input');if(first)first.focus({preventScroll:true});}});
+    panel.querySelector('#zl-a11y-close').addEventListener('click',()=>{setOpen(false);button.focus();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);button.focus();}});
+    window.zlOpenAccessibility=()=>{setOpen(true);panel.scrollIntoView({block:'start'});const first=panel.querySelector('select,input');if(first)first.focus({preventScroll:true});};
+  }
+  function renderAccessibilityCopy(){
+    const sp=isSpanish();
+    const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t;};
+    set('zl-a11y-label',sp?'Accesibilidad':'Accessibility');
+    set('zl-a11y-title',sp?'Accesibilidad y pantalla':'Accessibility');
+    set('zl-a11y-close',sp?'Cerrar':'Close');
+    const note=document.getElementById('zl-a11y-note');
+    if(note)note.innerHTML=sp?'Sus elecciones se recuerdan en este navegador y se aplican a todas las páginas. <a href="#accessibility">Más sobre accesibilidad</a>':'Your choices are remembered in this browser and apply to every page. <a href="#accessibility">More about accessibility</a>';
   }
   function wrapInDetails(element,id,summaryId){
     if(!element||element.closest('details'))return;
@@ -310,13 +317,15 @@
   function initialize(){
     createViewSelector();
     if (hasLookup) createHomeSearch();
-    createSettingsDisclosure();
+    createAccessibility();
     organizeCommunityDetails();
     organizeReadout();
     enhanceDisclosures();
     renderHome();
     renderNavigation();
     renderChrome();
+    const roleSelect=document.getElementById('role');
+    if(roleSelect&&roleSelect.options.length){roleSelect.value=PAGE.view==='research'?'res':'self';roleSelect.dispatchEvent(new Event('change'));}
     document.title = PAGE.title + ' | Zip Lens';
   }
   initialize();

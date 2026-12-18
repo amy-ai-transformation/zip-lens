@@ -104,7 +104,7 @@ try {
 
   // Display settings, themes and large text on a content page.
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
-  await page.locator('#zl-settings-summary').click();
+  await page.locator('#zl-a11y-btn').click();
   await page.locator('#size').selectOption('22');
   assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--fs')), '22px');
   for (const theme of ['light', 'dark', 'contrast']) {

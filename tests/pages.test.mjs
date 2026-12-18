@@ -71,3 +71,15 @@ test('pages in folders reach the site root for data files', () => {
   assert.match(template, /\(window\.ZL_ROOT \|\| ''\) \+ 'zcta\//);
   assert.match(read('src/comparison.js'), /ZL_ROOT/);
 });
+
+test('accessibility is its own control; role and lens pickers and the tour are gone', () => {
+  const source = read('src/experience.js');
+  assert.match(source, /function createAccessibility\(\)/);
+  assert.match(source, /id='zl-a11y-btn'/);
+  assert.doesNotMatch(template, /id="tourbtn"|id="tourhint"|class="tourcard"|One-minute tour|one-minute tour/);
+  assert.doesNotMatch(template, /<label class="lab" for="role"/);
+  assert.doesNotMatch(template, /data-i18n="lens_label"/);
+  assert.match(template, /<section id="settings" aria-label="Accessibility">/);
+  // Community reads as "my own community", Research as researcher.
+  assert.match(source, /PAGE\.view==='research'\?'res':'self'/);
+});

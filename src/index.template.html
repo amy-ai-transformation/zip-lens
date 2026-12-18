@@ -239,9 +239,6 @@ input[type=range] { width: 100%; accent-color: var(--violet); min-height: 32px; 
 .dmark.after { border-left: 2px dashed var(--viz-orange); }
 .pill { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); }
 .pill.over { border-color: var(--viz-orange); color: var(--ink); }
-.tourcard { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100vw - 32px)); box-sizing: border-box; background: var(--surface); color: var(--ink); border: 1px solid var(--violet); border-radius: 12px; padding: 16px 18px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); display: grid; gap: 10px; }
-.tourcard[hidden] { display: none; }
-.tour-hl { outline: 3px solid var(--focus); outline-offset: 8px; border-radius: 12px; }
 .dchart { display: grid; gap: 3px; }
 .statepanel { margin-top: 16px; }
 .statehead { margin: 0 0 8px; font-size: 1.05rem; }
@@ -289,8 +286,7 @@ button.drow { cursor: pointer; }
 @media print {
   html, html[data-theme] { --bg: #fff !important; --ink: #111 !important; --muted: #444 !important; --surface: #fff !important; --surface-2: #fff !important; --line: #bbb !important; --line-strong: #888 !important; --viz-bar: #1757ac !important; --viz-orange: #c4510f !important; }
   body { background: #fff !important; color: #111 !important; }
-  .hero, #settings, .skip, #tip, .tourcard, .noprint, .expbar, .langtog { display: none !important; }
-  body.pdf-dash main > section:not(#dashboards) { display: none !important; }
+  .hero, #settings, .skip, #tip,   body.pdf-dash main > section:not(#dashboards) { display: none !important; }
   body.pdf-dash #dtabs { display: none !important; }
   .printonly { display: block !important; }
   .drow, .dgroup, .dexp { break-inside: avoid; }
@@ -391,27 +387,20 @@ button.drow { cursor: pointer; }
   </div>
 </section>
 
-<section id="settings" aria-label="Settings">
+<section id="settings" aria-label="Accessibility">
   <div class="settings">
-    <div class="ctl"><label class="lab" for="role" data-i18n="role_label">I am</label>
-      <select id="role"></select></div>
-    <div class="ctl"><span class="lab" id="lenslab" data-i18n="lens_label">Show me</span>
-      <div class="row" id="lensbtns" role="group" aria-labelledby="lenslab">
-        <button class="btn" type="button" data-lens="live" aria-pressed="true" data-i18n="lens_live">How it is where I live</button>
-        <button class="btn" type="button" data-lens="work" aria-pressed="false" data-i18n="lens_work">What can be done here</button>
-      </div></div>
     <div class="ctl"><label class="lab" for="theme" data-i18n="theme_label">Display</label>
       <select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select></div>
     <div class="ctl"><label class="lab" for="size" data-i18n="size_label">Text size</label>
       <select id="size"><option value="16">Standard</option><option value="19">Large</option><option value="22">Extra large</option></select></div>
     <div class="ctl"><label class="lab" for="reduceMotion">Motion</label>
       <label><input id="reduceMotion" type="checkbox"> Reduce motion</label></div>
-    <div class="ctl"><label class="lab" for="lang" data-i18n="lang_label">Language</label>
-      <select id="lang"><option value="en">English</option><option value="es">Español (borrador)</option></select></div>
-    <div class="ctl"><span class="lab">New here?</span>
-      <button class="btn" type="button" data-tour="start" id="tourbtn">Take a one-minute tour</button></div>
   </div>
-  <p class="banner" id="tourhint" hidden>New to Zip Lens? A one-minute tour shows where things are. <button class="btn" type="button" data-tour="start" style="min-height:36px;padding:2px 12px">Start the tour</button> <button class="btn" type="button" data-tour="dismiss" style="min-height:36px;padding:2px 12px">No thanks</button></p>
+  <div hidden aria-hidden="true" id="zl-compat">
+    <select id="role" tabindex="-1"></select>
+    <div id="lensbtns"><button type="button" data-lens="live" aria-pressed="true" tabindex="-1">live</button><button type="button" data-lens="work" aria-pressed="false" tabindex="-1">work</button></div>
+    <select id="lang" tabindex="-1"><option value="en">English</option><option value="es">Español (borrador)</option></select>
+  </div>
   <p class="banner" id="draftbanner" hidden data-i18n="draft_banner">Draft translation. A volunteer has not reviewed it yet.</p>
 </section>
 
@@ -987,10 +976,10 @@ button.drow { cursor: pointer; }
     <div class="panel">
       <h3>Adjust the display</h3>
       <ul class="plain">
-        <li>Choose High contrast for a stronger black-and-white display, Large or Extra large text, light or dark display, and English or Spanish.</li>
+        <li>Use the Accessibility button at the top of every page to choose High contrast, light or dark display, Large or Extra large text, and to reduce motion. Use EN or ES beside it to change the language.</li>
         <li>Your choices are remembered in this browser and apply to every page.</li>
       </ul>
-      <div class="row"><button class="btn" type="button" data-open-settings="1">Open display and accessibility settings</button></div>
+      <div class="row"><button class="btn" type="button" data-open-settings="1">Open accessibility settings</button></div>
     </div>
     <div class="panel">
       <h3>Keyboard and data alternatives</h3>
@@ -1060,12 +1049,6 @@ button.drow { cursor: pointer; }
   <p><b>Zip Lens</b> · an independent project by Amy Smith, built with public data and AI assistance · © 2026 Amy Smith · <a href="#help">Help</a> · <a href="#about">About, privacy and rights</a></p>
   <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/amy-smithfl2026/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/amy-ai-transformation/zip-lens" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
-<div id="tour" class="tourcard" role="dialog" aria-labelledby="tourtitle" aria-describedby="tourtext" hidden>
-  <div class="sublab" id="tourstep"></div>
-  <h3 id="tourtitle" style="font-size:1.15rem"></h3>
-  <p id="tourtext" style="margin:0"></p>
-  <div class="row"><button class="btn" type="button" data-tour="back">Back</button><button class="btn" type="button" data-tour="next" id="tournext">Next</button><button class="btn" type="button" data-tour="end">Skip the tour</button></div>
-</div>
 <div id="tip" role="tooltip" aria-hidden="true"></div>
 
 <script>
@@ -3151,42 +3134,6 @@ function nearbyHtml() {
     '<ul class="plain">' + n.items.map(i => '<li><a href="' + i[1] + '" target="_blank" rel="noopener"><b>' + i[0] + '</b></a>. ' + i[2] + '</li>').join('') + '</ul></div>';
 }
 
-/* ---------- guided tour ---------- */
-const TOUR_ALL = [
-  {id:'lookup', title:'Start with a ZIP code', text:'Type a ZIP code or tap a dot on the map. Every number shows its source, its date and its margin of error.'},
-  {id:'settings', title:'Make it work for you', text:'Choose who you are, switch between English and Spanish, change the display or make the text larger.'},
-  {id:'dashboards', title:'Hover, tap and compare', text:'The dashboards explain what each bar means. Try the benefit lines tab, the tab that sets two places side by side, and the then-and-now slider.'},
-  {id:'history', title:'The history behind the numbers', text:'Poverty has a history. Open any entry to read what the sources say, and which sample ZIP codes it touches.'},
-  {id:'assist', title:'Find help', text:'Pick what you need and open the official finder. The page cannot apply for you or tell you whether you qualify.'},
-  {id:'method', title:'Sources and limits', text:'Every source is listed with its limits. Zip Lens is an independent project and does not give medical, legal or benefits advice.'}
-];
-let TOUR = TOUR_ALL, tourI = -1, tourOpener = null;
-function tourSteps() { TOUR = TOUR_ALL.filter(s => { const e = document.getElementById(s.id); return e && !e.closest('[hidden]'); }); return TOUR.length; }
-function tourShow(i) {
-  document.querySelectorAll('.tour-hl').forEach(e => e.classList.remove('tour-hl'));
-  tourI = i; const c = document.getElementById('tour'), st = TOUR[i];
-  const el = document.getElementById(st.id);
-  if (el) { el.classList.add('tour-hl'); el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }
-  document.getElementById('tourstep').textContent = 'Step ' + (i + 1) + ' of ' + TOUR.length;
-  document.getElementById('tourtitle').textContent = st.title; document.getElementById('tourtext').textContent = st.text;
-  document.getElementById('tournext').textContent = i === TOUR.length - 1 ? 'Finish' : 'Next';
-  c.hidden = false;
-}
-function tourEnd() {
-  document.querySelectorAll('.tour-hl').forEach(e => e.classList.remove('tour-hl'));
-  document.getElementById('tour').hidden = true; tourI = -1;
-  try { localStorage.setItem('zl-tour', '1'); } catch (e) {}
-  document.getElementById('tourhint').hidden = true;
-  if (tourOpener) tourOpener.focus();
-}
-function tourClick(a) {
-  if (a === 'start') { if (!tourSteps()) return; tourOpener = document.activeElement; tourShow(0); document.getElementById('tournext').focus(); return; }
-  if (a === 'dismiss') { try { localStorage.setItem('zl-tour', '1'); } catch (e) {} document.getElementById('tourhint').hidden = true; return; }
-  if (a === 'next') { if (tourI >= TOUR.length - 1) tourEnd(); else tourShow(tourI + 1); return; }
-  if (a === 'back') { if (tourI > 0) tourShow(tourI - 1); return; }
-  if (a === 'end') tourEnd();
-}
-
 function renderAll() { renderButtons(); renderReadout(); renderHealth(); renderForYou(); renderZlayers(); renderShare(); renderMap(); renderScatter(); renderTable(); renderHistory(); renderAct(); renderMoney(); renderStories(); renderResearch(); renderWorks(); renderTrends(); renderDash(); renderAssist(); renderOfficials(); renderStory(); updateFeedbackLink(); }
 function pick(z, fromHash) {
   sel = z; cl.st = undefined; document.getElementById('msg').textContent = fromHash || !BYZ[z] ? '' : 'Now showing ' + z + ', ' + BYZ[z].place + '.'; renderAll();
@@ -3246,7 +3193,6 @@ document.addEventListener('click', e => {
   if (c.dataset.exp) { doExport(c.dataset.exp); return; }
   if (c.dataset.ty) { thenIdx = +c.dataset.ty; drawThen(); return; }
   if (c.dataset.near) { nearSel = c.dataset.near; renderAssist(); refocus('[data-near="' + nearSel + '"]'); return; }
-  if (c.dataset.tour) { tourClick(c.dataset.tour); return; }
   if (c.dataset.hgo) { hsel = c.dataset.hgo; era = 'all'; renderHistory(); document.getElementById('history').scrollIntoView({behavior:'smooth'}); return; }
   if (c.dataset.cpz) { const msgEl = document.getElementById('cpzmsg'); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(sel) : Promise.reject()).then(() => { msgEl.textContent = 'ZIP code ' + sel + ' copied.'; }, () => { msgEl.textContent = 'Your browser blocked the copy button. Your ZIP code is ' + sel + '.'; }); return; }
   if (c.dataset.offcopy) { copyField('offmsg', 'Message', 'offmsgstat'); return; }
@@ -3297,7 +3243,6 @@ document.addEventListener('change', e => {
   else if (id === 'gapa') { gapB = null; pick(e.target.value); refocus('#gapa'); }
   else if (id === 'gapb') { gapB = e.target.value; renderDash(); refocus('#gapb'); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourI >= 0) tourEnd(); });
 document.getElementById('spend').addEventListener('input', renderCost);
 document.getElementById('focus').addEventListener('change', renderLedger);
 
@@ -3368,7 +3313,6 @@ if (!document.documentElement.getAttribute('data-theme')) document.getElementByI
 document.getElementById('srcs').innerHTML = SRCS.map(s => '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>').join('');
 if (SITE && SITE.fonts === 'local') { const pf = document.getElementById('privfonts'); if (pf) pf.textContent = 'The fonts are hosted with the page, so loading them does not contact Google. Whoever hosts the page, such as GitHub, keeps its own server logs. If you use the PowerPoint button, the page loads its PowerPoint library from the same site. Links to other websites follow those sites’ own policies.'; }
 if (SITE && SITE.goatcounter) { const pc = document.getElementById('privcount'); if (pc) pc.textContent = 'This page does not ask for your name, income, address or any personal information, and it sets no accounts or cookies. It uses GoatCounter, a page counter that sets no cookies and does not follow individual people. It counts page views, the pages visited, the country, the type of device and the site a visit came from. It does not record which ZIP codes you look up.'; }
-try { if (!localStorage.getItem('zl-tour')) document.getElementById('tourhint').hidden = false; } catch (e) { document.getElementById('tourhint').hidden = false; }
 document.getElementById('citetxt').value = citeText(); renderGlossary(); renderRoleSel(); fromHash(); renderAll(); renderLenses(); renderData(); renderCost(); renderLedger(); renderBest(); renderItep(); applyLang();
 /* Bring back the ZIP codes this browser added to the comparisons last time. */
 try {

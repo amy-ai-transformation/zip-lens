@@ -67,8 +67,8 @@ test('the publish workflow installs packages before building', () => {
   assert.ok(existsSync(join(root, 'package-lock.json')));
 });
 
-test('the benefit lines, two-place view, then-and-now slider, place story and tour exist', () => {
-  for (const id of ['placestory', 'storybody', 'tour', 'tourbtn', 'tourhint']) assert.ok(full.includes('id="' + id + '"'), id);
+test('the benefit lines, two-place view, then-and-now slider, place story exist', () => {
+  for (const id of ['placestory', 'storybody']) assert.ok(full.includes('id="' + id + '"'), id);
   for (const tab of ['rank', 'gap', 'cliff', 'then', 'cost', 'nation']) assert.ok(template.includes("['" + tab + "', '"), 'dashboard tab missing: ' + tab);
 });
 
