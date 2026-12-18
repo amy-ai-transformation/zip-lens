@@ -53,3 +53,9 @@ test('label checks accept the expected wording and reject a moved row', () => {
   assert.ok(labelOk('Estimate!!Total:!!Employed', ['Employed']));
   assert.ok(!labelOk('Estimate!!Total:!!Unemployed', ['Not in labor force']));
 });
+
+test('label checks treat hyphens and spaces alike', async () => {
+  const { labelOk } = await import('../scripts/build-extra-measures.mjs');
+  assert.ok(labelOk('Estimate!!Total:!!Foreign-born:', ['Foreign born']));
+  assert.ok(!labelOk('Estimate!!Total:!!Native', ['Foreign born']));
+});

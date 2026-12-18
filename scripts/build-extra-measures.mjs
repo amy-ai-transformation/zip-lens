@@ -57,8 +57,9 @@ export const LABEL_CHECKS = [
   ['B03002_006E', ['Asian alone']], ['B03002_012E', ['Hispanic or Latino']], ['B19083_001E', ['Gini']]
 ];
 export function labelOk(label, needles) {
-  const text = String(label || '').toLowerCase();
-  return needles.every(n => text.includes(n.toLowerCase()));
+  const flat = (t) => String(t || '').toLowerCase().replace(/[-\u2010-\u2015]/g, ' ').replace(/\s+/g, ' ');
+  const text = flat(label);
+  return needles.every(n => text.includes(flat(n)));
 }
 
 // "Not available" codes are large negative numbers (for example -666666666). Anything negative is treated as missing.
@@ -105,13 +106,15 @@ async function fetchBatch(year, key, variables) {
   return JSON.parse(body);
 }
 async function checkLabels(year, key) {
+  const bad = [];
   for (const [name, needles] of LABEL_CHECKS) {
     const url = `https://api.census.gov/data/${year}/acs/acs5/variables/${name}.json` + (key ? '?key=' + key : '');
     const r = await fetch(url, { signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw new Error('Could not read the Census label for ' + name + ' (HTTP ' + r.status + ')');
     const meta = await r.json();
-    if (!labelOk(meta.label, needles)) throw new Error('Census label for ' + name + ' is "' + meta.label + '", which does not match what this script expects. Nothing was written.');
+    if (!labelOk(meta.label, needles)) bad.push(name + ' is "' + meta.label + '" (expected ' + needles.join(' + ') + ')');
   }
+  if (bad.length) throw new Error('These Census labels do not match what this script expects. Nothing was written:\n  ' + bad.join('\n  '));
 }
 
 async function main() {
