@@ -73,3 +73,12 @@ test('the dictionary names a license and the methods say how percentiles work', 
   const tpl = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
   for (const phrase of ['mid-rank', 'coefficient of variation', 'ecological fallacy', 'multilevel regression and poststratification']) assert.ok(tpl.toLowerCase().includes(phrase.toLowerCase()), phrase);
 });
+
+import { EXTRA_MEASURES } from '../scripts/build-downloads.mjs';
+test('extra measures are fully specified and name a unique column', () => {
+  const cols = new Set();
+  for (const m of EXTRA_MEASURES) {
+    for (const k of ['key', 'col', 'label', 'unit', 'source', 'formula', 'universe', 'moeMethod', 'moe']) assert.ok(m[k], m.key + ' lacks ' + k);
+    assert.ok(!cols.has(m.col)); cols.add(m.col);
+  }
+});

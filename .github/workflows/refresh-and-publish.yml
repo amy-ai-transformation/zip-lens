@@ -74,6 +74,20 @@ jobs:
             exit 0
           fi
           node scripts/build-five-year-comparison.mjs
+      - name: Build the extra ACS measures
+        # Child poverty, deep poverty, Gini, employment, unemployment, renter share, vacancy, foreign-born and race and
+        # ethnicity shares, in data/zcta-extra/. Uses the same CENSUS_API_KEY secret, which stays on GitHub's servers.
+        # The script checks Census variable labels first and refuses to write anything that does not match. If it fails,
+        # the site is still published without these measures.
+        continue-on-error: true
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          if [ -z "$CENSUS_API_KEY" ]; then
+            echo "::notice title=Extra measures skipped::There is no CENSUS_API_KEY secret configured."
+            exit 0
+          fi
+          node scripts/build-extra-measures.mjs
       - name: Save refreshed data
         run: |
           git add data/

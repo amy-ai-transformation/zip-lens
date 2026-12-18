@@ -73,6 +73,19 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const stateOf = d => d.st || ((String(d.place || '').match(/, ([A-Z]{2})$/) || [])[1]) || '';
 
+  // Extra ACS measures (child poverty, Gini and so on) live in their own shard files; load the one for this ZIP's prefix.
+  const extraState = {};
+  function ensureExtras(d) {
+    if (!bench || !bench.measures.some(m => m.key === 'child')) return;
+    const prefix = String(d.z).slice(0, 3);
+    const st = extraState[prefix];
+    if (st && st.data) { const row = st.data.z[d.z]; if (row && !d.__extra) { st.data.f.forEach((k, i) => { d[k] = row[i]; }); d.__extra = true; } return; }
+    if (st) return;
+    extraState[prefix] = { pending: true };
+    fetch(ROOT + 'zcta-extra/' + prefix + '.json').then(r => { if (!r.ok) throw new Error('none'); return r.json(); })
+      .then(j => { extraState[prefix] = { data: j }; render(); }).catch(() => { extraState[prefix] = { none: true }; });
+  }
+
   function rank(b, m, f, st) {
     const g = st ? b.states[st] : b.us;
     if (!g || !g.q[m.key] || !g.q[m.key].length) return null;
@@ -103,6 +116,7 @@
       return;
     }
     const st = stateOf(d);
+    ensureExtras(d);
     const rows = bench.measures.map(m => {
       const f = figures(m, d);
       if (!f) return '';

@@ -6,7 +6,7 @@
 //   node scripts/build-downloads.mjs <outDir>      writes <outDir>/downloads/* and <outDir>/benchmarks.json
 //
 // The output is deterministic: the same data files give byte-identical output (no build timestamps).
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -49,6 +49,27 @@ export const MEASURES = [
   { key: 'dis', col: 'places_any_disability_pct', label: 'Any disability, adults', unit: 'percent', source: 'CDC PLACES, measure DISABILITY, crude prevalence', formula: 'Model-based estimate', universe: 'Adults 18 and over', moeMethod: 'CDC 95% confidence interval from 1,000 simulated datasets', ci: ['disLo', 'disHi'], benchmark: true, dec: 1, places: true },
   { key: 'smk', col: 'places_current_smoking_pct', label: 'Current cigarette smoking, adults', unit: 'percent', source: 'CDC PLACES, measure CSMOKING, crude prevalence', formula: 'Model-based estimate', universe: 'Adults 18 and over', moeMethod: 'CDC 95% confidence interval from 1,000 simulated datasets', ci: ['smkLo', 'smkHi'], benchmark: true, dec: 1, places: true }
 ];
+// Extra ACS measures, built by scripts/build-extra-measures.mjs into data/zcta-extra/. They join the dataset only when
+// that folder exists, so the dataset never lists a column that has no values behind it.
+const EXTRA_DIR = join(ROOT, 'data', 'zcta-extra');
+export const hasExtras = (dir = EXTRA_DIR) => existsSync(join(dir, 'meta.json'));
+const EX_SRC = (t) => 'ACS 5-year, ' + t;
+const EXTRA_MEASURES = [
+  { key: 'child', col: 'child_poverty_rate_pct', label: 'Child poverty rate (people under 18 below the poverty line)', unit: 'percent', source: EX_SRC('B17001_004 to 009, 018 to 023, 033 to 038, 047 to 052'), formula: '100 x (below-poverty rows for ages under 18) / (all rows for ages under 18)', universe: 'People under 18 for whom poverty status is determined', moeMethod: 'Census approximation for a proportion, numerator and denominator margins combined by root-sum-square', moe: 'childM', benchmark: true, dec: 1 },
+  { key: 'deep', col: 'deep_poverty_pct', label: 'People below 50 percent of the poverty line', unit: 'percent', source: EX_SRC('C17002_001 and C17002_002'), formula: '100 x C17002_002 / C17002_001', universe: 'Persons for whom poverty status is determined', moeMethod: 'Census approximation for a proportion', moe: 'deepM', benchmark: true, dec: 1 },
+  { key: 'gini', col: 'gini_index', label: 'Gini index of income inequality', unit: 'index, 0 (equal) to 1 (one household has all income)', source: EX_SRC('B19083_001'), formula: 'Published estimate', universe: 'Households', moeMethod: 'Published 90% margin of error', moe: 'giniM', benchmark: true, dec: 3 },
+  { key: 'emp', col: 'employment_population_ratio_pct', label: 'Employment-population ratio, 16 and over', unit: 'percent', source: EX_SRC('B23025_001 and B23025_004'), formula: '100 x B23025_004 / B23025_001', universe: 'Population 16 years and over', moeMethod: 'Census approximation for a proportion', moe: 'empM', benchmark: true, dec: 1 },
+  { key: 'unemp', col: 'unemployment_rate_pct', label: 'Unemployment rate, civilian labor force', unit: 'percent', source: EX_SRC('B23025_002 and B23025_005'), formula: '100 x B23025_005 / B23025_002', universe: 'Civilian labor force 16 years and over', moeMethod: 'Census approximation for a proportion', moe: 'unempM', benchmark: true, dec: 1 },
+  { key: 'rentshare', col: 'renter_occupied_pct', label: 'Renter-occupied share of occupied homes', unit: 'percent', source: EX_SRC('B25003_001 and B25003_003'), formula: '100 x B25003_003 / B25003_001', universe: 'Occupied housing units', moeMethod: 'Census approximation for a proportion', moe: 'rentshareM', benchmark: true, dec: 1 },
+  { key: 'vac', col: 'vacancy_rate_pct', label: 'Vacancy rate, all housing units', unit: 'percent', source: EX_SRC('B25002_001 and B25002_003'), formula: '100 x B25002_003 / B25002_001', universe: 'Housing units', moeMethod: 'Census approximation for a proportion', moe: 'vacM', benchmark: true, dec: 1 },
+  { key: 'fb', col: 'foreign_born_pct', label: 'Foreign-born share of the population', unit: 'percent', source: EX_SRC('B05002_001 and B05002_013'), formula: '100 x B05002_013 / B05002_001', universe: 'Total population', moeMethod: 'Census approximation for a proportion', moe: 'fbM', benchmark: true, dec: 1 },
+  { key: 'white', col: 'white_non_hispanic_pct', label: 'White alone, not Hispanic or Latino, share', unit: 'percent', source: EX_SRC('B03002_001 and B03002_003'), formula: '100 x B03002_003 / B03002_001', universe: 'Total population', moeMethod: 'Census approximation for a proportion', moe: 'whiteM', benchmark: true, dec: 1 },
+  { key: 'black', col: 'black_alone_pct', label: 'Black or African American alone, share', unit: 'percent', source: EX_SRC('B03002_001 and B03002_004'), formula: '100 x B03002_004 / B03002_001', universe: 'Total population', moeMethod: 'Census approximation for a proportion', moe: 'blackM', benchmark: true, dec: 1 },
+  { key: 'asian', col: 'asian_alone_pct', label: 'Asian alone, share', unit: 'percent', source: EX_SRC('B03002_001 and B03002_006'), formula: '100 x B03002_006 / B03002_001', universe: 'Total population', moeMethod: 'Census approximation for a proportion', moe: 'asianM', benchmark: true, dec: 1 },
+  { key: 'hisp', col: 'hispanic_latino_pct', label: 'Hispanic or Latino (any race), share', unit: 'percent', source: EX_SRC('B03002_001 and B03002_012'), formula: '100 x B03002_012 / B03002_001', universe: 'Total population', moeMethod: 'Census approximation for a proportion', moe: 'hispM', benchmark: true, dec: 1 }
+];
+if (hasExtras()) MEASURES.push(...EXTRA_MEASURES);
+export { EXTRA_MEASURES };
 export const BENCHMARKED = MEASURES.filter(m => m.benchmark);
 
 const round = (v, d) => (v === null || v === undefined ? null : Math.round(v * 10 ** d) / 10 ** d);
@@ -58,9 +79,12 @@ export function loadZctas(dataDir = join(ROOT, 'data', 'zcta')) {
   const rows = [];
   for (const file of readdirSync(dataDir).filter(f => /^\d{3}\.json$/.test(f)).sort()) {
     const shard = JSON.parse(readFileSync(join(dataDir, file), 'utf8'));
+    const extraFile = join(dataDir, '..', 'zcta-extra', file);
+    const extra = hasExtras(join(dataDir, '..', 'zcta-extra')) && existsSync(extraFile) ? JSON.parse(readFileSync(extraFile, 'utf8')) : null;
     for (const [zcta, row] of Object.entries(shard.z)) {
       const o = Object.fromEntries(shard.f.map((k, i) => [k, row[i]]));
       o.zcta = zcta;
+      if (extra && extra.z[zcta]) extra.f.forEach((k, i) => { o[k] = extra.z[zcta][i]; });
       rows.push(o);
     }
   }
@@ -175,7 +199,7 @@ export function buildBenchmarks(zctas, meta) {
     for (const m of BENCHMARKED) {
       const v = rows.map(z => z[m.key]).filter(x => typeof x === 'number' && Number.isFinite(x)).sort((a, b) => a - b);
       n[m.key] = v.length;
-      q[m.key] = v.length ? Array.from({ length: 101 }, (_, i) => round(quantile(v, i / 100), m.dec === 0 ? 0 : 2)) : [];
+      q[m.key] = v.length ? Array.from({ length: 101 }, (_, i) => round(quantile(v, i / 100), m.dec === 0 ? 0 : Math.max(2, m.dec))) : [];
     }
     return { n, q };
   };

@@ -116,10 +116,11 @@ export function injectExperienceLayer(html, ctx) {
     if (!html.includes(LOADER_OLD)) throw new Error('The page loader changed; update the preview bundle swap in build-site.mjs');
     html = html.replace(LOADER_OLD, () => LOADER_BUNDLE);
   }
+  const referencesJs = ctx && ctx.referencesJs ? '\n<script id="zip-lens-references">\n' + ctx.referencesJs + '\n</script>' : '';
   const downloadsJs = ctx && ctx.downloadsJs ? '\n<script id="zip-lens-downloads">\n' + ctx.downloadsJs + '\n</script>' : '';
   const benchmarksJs = ctx && ctx.benchmarksJs ? '\n<script id="zip-lens-benchmarks">\n' + ctx.benchmarksJs + '\n</script>' : '';
   const zipCompareJs = ctx && ctx.zipCompareJs ? '\n<script id="zip-lens-zip-compare">\n' + ctx.zipCompareJs + '\n</script>' : '';
-  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + previewShim + zipCompareJs + benchmarksJs + downloadsJs + exportJs;
+  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + previewShim + zipCompareJs + benchmarksJs + downloadsJs + referencesJs + exportJs;
   const styled = html.replace('</style>', '</style>' + '\n' + style);
   return styled + '\n' + script + '\n';
 }
@@ -180,6 +181,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // One build of the full page, then one HTML file per page: each shows only its own sections.
   const full = buildPage(template, zipsFile, map, settings);
   const zipCompareSource = readFileSync(join(root, 'src', 'zip-compare.js'), 'utf8');
+  const referencesSource = readFileSync(join(root, 'src', 'references.js'), 'utf8');
   const downloadsSource = readFileSync(join(root, 'src', 'downloads.js'), 'utf8');
   const benchmarksSource = readFileSync(join(root, 'src', 'benchmarks.js'), 'utf8');
   const exportSource = fillYears(readFileSync(join(root, 'src', 'research-export.js'), 'utf8'), zipsFile);
@@ -187,7 +189,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const page of allPages()) {
     const shaped = shapeForPage(full, page, baseUrl);
     const shapedPreview = linked ? shaped.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Preview of the reorganized Zip Lens site: separate Community and Research pages for exploring U.S. ZIP code poverty, income and health data, with a Research CSV export. Pages are linked with a short menu in each view.">') : shaped;
-    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', downloadsJs: page.sections.includes('downloads') ? downloadsSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '', benchmarksJs: page.view === 'research' && page.sections.includes('lookup') ? benchmarksSource : '', previewBundles: linked });
+    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', referencesJs: page.view === 'research' && ['history','evidence'].includes(page.key) ? referencesSource : '', downloadsJs: page.sections.includes('downloads') ? downloadsSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '', benchmarksJs: page.view === 'research' && page.sections.includes('lookup') ? benchmarksSource : '', previewBundles: linked });
     const dir = join(outDir, page.slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);
@@ -211,6 +213,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     } else if (existsSync(zdir)) for (const f of readdirSync(zdir)) if (/^\d{3}\.json$/.test(f)) copy(join(zdir, f), 'zcta/' + f);
     // The percentile table the Research profile reads, and (live site only) the complete downloadable dataset.
     writeDownloads(outDir, { includeDownloads: mode === 'dist' });
+    // Extra ACS measures, when the separate monthly step has built them.
+    const extraDir = join(root, 'data', 'zcta-extra');
+    if (existsSync(extraDir) && mode === 'dist') for (const f of readdirSync(extraDir)) if (/^\d{3}\.json$/.test(f)) copy(join(extraDir, f), 'zcta-extra/' + f);
     const comparisonDir = join(root, 'data', 'comparison');
     if (existsSync(comparisonDir)) for (const f of readdirSync(comparisonDir)) if (f === 'meta.json' || /^\d{3}\.json$/.test(f)) copy(join(comparisonDir, f), 'comparison/' + f);
   }
