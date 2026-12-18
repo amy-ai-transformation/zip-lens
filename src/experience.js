@@ -34,29 +34,32 @@
     });
     nav.replaceChildren(list);
   }
-  /* Once the top menu has scrolled away, a slim bar keeps the pages of this view one tap away. */
+  /* A bar that is always on screen: the two views and the pages of the view you are in, so nothing needs a scroll back up. */
   function renderStickyNav(){
-    const top=document.querySelector('.topnav'); if(!top)return;
     let bar=document.getElementById('zl-sticky');
     if(!bar){
-      bar=document.createElement('nav');bar.id='zl-sticky';bar.className='zl-sticky';bar.hidden=true;
-      document.body.insertBefore(bar,document.body.firstChild);
-      if('IntersectionObserver' in window){
-        new IntersectionObserver(entries=>{bar.hidden=entries[0].isIntersecting;},{threshold:0}).observe(top);
-      }
+      bar=document.createElement('nav');bar.id='zl-sticky';bar.className='zl-sticky';
+      const skip=document.querySelector('a.skip');
+      if(skip&&skip.parentNode===document.body)skip.insertAdjacentElement('afterend',bar);else document.body.insertBefore(bar,document.body.firstChild);
+      document.body.classList.add('zl-has-sticky');
     }
     const es=isSpanish();
-    bar.setAttribute('aria-label',es?'Acceso rápido a las páginas':'Quick page links');
-    const name=document.createElement('span');name.className='zl-sticky-view';name.textContent=PAGE.view==='research'?(es?'Investigación':'Research'):(es?'Comunidad':'Community');
+    bar.setAttribute('aria-label',es?'Vistas y páginas':'Views and pages');
+    const views=document.createElement('div');views.className='zl-sticky-views';
+    ['community','research'].forEach(v=>{
+      const first=SITE.views[v].pages[0];
+      const a=document.createElement('a');a.href=urlFor(first.slug,zipHash());
+      a.textContent=v==='research'?(es?'Investigación':'Research'):(es?'Comunidad':'Community');
+      if(v===PAGE.view)a.setAttribute('aria-current','true');
+      views.appendChild(a);
+    });
     const list=document.createElement('div');list.className='zl-sticky-list';
     SITE.views[PAGE.view].pages.filter(p=>!p.footer).forEach(p=>{
-      const a=document.createElement('a');a.href=urlFor(p.slug,zipHash());a.textContent=L(p.label);
+      const a=document.createElement('a');a.href=urlFor(p.slug,zipHash());a.textContent=L(p.label);a.dataset.zlStickyLink=p.key;
       if(p.key===PAGE.key)a.setAttribute('aria-current','page');
       list.appendChild(a);
     });
-    const topLink=document.createElement('a');topLink.href='#top';topLink.className='zl-sticky-top';topLink.textContent=es?'Arriba':'Top';
-    topLink.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0});const h=document.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}});
-    bar.replaceChildren(name,list,topLink);
+    bar.replaceChildren(views,list);
   }
   /* At the end of each page, the other pages of the view, so nobody has to scroll back up to move on. */
   const PAGE_BLURB={
@@ -147,7 +150,7 @@
   }, true);
   /* Carry the selected ZIP to the next page at the moment of the click. */
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-zl-page-link], a[data-zl-view-choice]'); if (!a) return;
+    const a = e.target.closest('a[data-zl-page-link], a[data-zl-view-choice], #zl-sticky a, #zl-keep-going a'); if (!a || a.getAttribute('href').charAt(0)==='#') return;
     const base = a.getAttribute('href').split('#')[0]; a.setAttribute('href', base + zipHash());
   }, true);
   document.addEventListener('click', e => {

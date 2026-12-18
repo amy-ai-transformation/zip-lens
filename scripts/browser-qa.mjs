@@ -125,13 +125,13 @@ try {
   await page.locator('#finder button[type="submit"]').click();
   await page.waitForFunction(() => (document.getElementById('readout') || {}).innerText && document.getElementById('readout').innerText.includes('32301'), null, { timeout: 15000 });
   assert.ok((await page.locator('#readout').innerText()).includes('32301'), 'ZIP lookup should render the profile');
-  await page.locator('a[data-zl-page-link="compare"]').click();
+  await page.locator('#zl-sticky a[data-zl-sticky-link="compare"]').click();
   await page.waitForURL(/compare\/#zip-32301$/);
   await page.locator('[data-zl-view-choice="research"]').click();
   await page.waitForURL(/research\/#zip-32301$/);
   await page.locator('#readout').waitFor({ state: 'visible' });
   assert.ok((await page.locator('#readout').innerText()).includes('32301'), 'The ZIP should follow the visitor into Research');
-  await page.locator('a[data-zl-page-link="compare"]').click();
+  await page.locator('#zl-sticky a[data-zl-sticky-link="compare"]').click();
   await page.waitForURL(/research\/compare\//);
   assert.equal(await page.locator('#dashboards').count(), 0, 'the dashboards section is gone');
   assert.equal(await page.locator('#scatter').isVisible(), false, 'the 18-place scatter is not shown');

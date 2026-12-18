@@ -2176,15 +2176,19 @@ html[data-zl-zip="none"] #zl-five-year { display: none !important; }
 html:not([data-zl-zip="none"]) .zl-zip-first { display: none; }
 .zl-zip-first { margin: 10px 0 0; font-weight: 600; }
 
-/* Quick page links once the top menu has scrolled away, and the "Keep exploring" block at the end of each page. */
-.zl-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; gap: 6px 14px; padding: 6px 14px; background: var(--surface, var(--bg)); color: var(--ink); border-bottom: 1px solid var(--line-strong); box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-.zl-sticky[hidden] { display: none; }
-.zl-sticky-view { font-weight: 800; white-space: nowrap; font-size: .9rem; }
+/* Always-visible bar: the two views, then the pages of the view you are in. Plus the "Keep exploring" block at the end of each page. */
+.zl-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; gap: 6px 16px; padding: 4px 14px; background: var(--surface, var(--bg)); color: var(--ink); border-bottom: 2px solid var(--violet); box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+body.zl-has-sticky { padding-top: 56px; }
+html { scroll-padding-top: 70px; }
+.zl-sticky-views { display: flex; gap: 4px; flex: 0 0 auto; padding-right: 14px; border-right: 1px solid var(--line-strong); }
 .zl-sticky-list { display: flex; gap: 2px 4px; overflow-x: auto; flex: 1 1 auto; min-width: 0; scrollbar-width: thin; }
-.zl-sticky a { color: var(--ink); text-decoration: none; padding: 9px 10px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; font-size: .92rem; font-weight: 600; border-radius: 6px; }
+.zl-sticky a { color: var(--ink); text-decoration: none; padding: 9px 11px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; font-size: .95rem; font-weight: 600; border-radius: 6px; }
 .zl-sticky a:hover { background: color-mix(in srgb, var(--violet) 14%, transparent); }
-.zl-sticky a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--violet); }
-.zl-sticky-top { border: 1px solid var(--line-strong); }
+.zl-sticky-views a { font-weight: 800; border: 1px solid var(--line-strong); }
+.zl-sticky-views a[aria-current="true"] { background: var(--violet); color: var(--on-violet); border-color: var(--violet); }
+.zl-sticky-list a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--violet); }
+.topnav nav.zl-nav { display: none !important; }
+.topnav .navtog, .js .navtog { display: none !important; }
 .zl-keep-going { margin: 36px 0 12px; padding-top: 22px; border-top: 1px solid var(--line-strong); }
 .zl-keep-going h2 { margin: 0 0 12px; font-size: 1.3rem; }
 .zl-keep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 10px; }
@@ -2193,5 +2197,5 @@ html:not([data-zl-zip="none"]) .zl-zip-first { display: none; }
 .zl-keep-grid strong { font-size: 1.02rem; }
 .zl-keep-grid span { font-size: .9rem; color: var(--muted); }
 :root[data-theme="contrast"] .zl-keep-grid span { color: var(--ink); }
-@media print { .zl-sticky { display: none !important; } }
-@media (max-width: 640px) { .zl-sticky-view { display: none; } }
+@media print { .zl-sticky { display: none !important; } body.zl-has-sticky { padding-top: 0; } }
+@media (max-width: 640px) { .zl-sticky { gap: 4px 8px; padding: 4px 8px; } .zl-sticky-views { padding-right: 8px; } .zl-sticky a { padding: 9px 8px; font-size: .88rem; } }
