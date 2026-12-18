@@ -19,7 +19,7 @@ export const VIEWS = {
     pages: [
       { slug: 'research', key: 'lookup', label: { en: 'ZIP profile', es: 'Perfil por ZIP' }, title: 'ZIP profile', sections: ['lookup', 'placestory'] },
       { slug: 'research/compare', key: 'compare', label: { en: 'Compare and trends', es: 'Comparar y tendencias' }, title: 'Compare and trends', sections: ['compare', 'dashboards', 'trends'] },
-      { slug: 'research/evidence', key: 'evidence', label: { en: 'Evidence and policy', es: 'Evidencia y políticas' }, title: 'Evidence and policy', sections: ['lenses', 'opportunity-atlas', 'works', 'history', 'accountability', 'money', 'policy'] },
+      { slug: 'research/evidence', key: 'evidence', label: { en: 'Evidence and policy', es: 'Evidencia y políticas' }, title: 'Evidence and policy', sections: ['lenses', 'opportunity-atlas', 'works', 'history', 'accountability', 'money'] },
       { slug: 'research/data', key: 'data', label: { en: 'Data, methods and export', es: 'Datos, métodos y exportación' }, title: 'Data, methods and export', sections: ['export', 'data', 'layers', 'method'] },
       { slug: 'research/about', key: 'about', label: { en: 'Help and About', es: 'Ayuda y Acerca de' }, title: 'Help, About, privacy and rights', sections: ['help', 'about'] }
     ]

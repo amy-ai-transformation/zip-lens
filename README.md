@@ -15,7 +15,7 @@ Zip Lens is a set of separate, interactive pages over the same public data and Z
 | --- | --- |
 | **Your community**: ZIP snapshot and its story | **ZIP profile**: the same lookup with its uncertainty |
 | **Compare places** | **Compare and trends**: dashboards and change over time |
-| **Get help and act**: assistance, officials, community guide | **Evidence and policy**: research lenses, history, accountability, tax explorer |
+| **Get help and act**: assistance, officials, community guide | **Evidence and policy**: research lenses, history, accountability |
 | **Stories and what works** | **Data, methods and export**: CSV export, public data index, sources and method |
 | **Help and About** | **Help and About** (the same text) |
 

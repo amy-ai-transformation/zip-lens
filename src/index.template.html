@@ -363,7 +363,6 @@ button.drow { cursor: pointer; }
         <a href="#history" data-i18n="nav_history">History</a>
         <a href="#accountability" data-i18n="nav_acct">Audits and scams</a>
         <a href="#data" data-i18n="nav_data">Public data</a>
-        <a href="#policy" data-i18n="nav_policy">Tax explorer</a>
         <a href="#feedback" data-i18n="nav_feedback">Feedback</a>
         <a href="#about" data-i18n="nav_about">About</a>
         <a href="#method" data-i18n="nav_method">Sources</a>
@@ -813,75 +812,6 @@ button.drow { cursor: pointer; }
   </table></div>
 </section>
 
-<section id="policy">
-  <div class="head">
-    <h2 data-i18n="sec_policy">If a sales tax paid for neighborhood revitalization</h2>
-    <p>A sales tax raises the money. What happens in a neighborhood depends on what the money buys. This explorer shows what the household pays, what studies found for each kind of project, and the tradeoffs. It does not predict what would happen in your neighborhood.</p>
-  </div>
-  <div class="two">
-    <div class="panel controls">
-      <div class="ctl2">
-        <span class="lab">Added sales tax</span>
-        <div class="row" id="rate" role="group" aria-label="Added sales tax rate">
-          <button class="btn" type="button" data-r="0.5" aria-pressed="true">Half cent<small>0.5 cents per $1</small></button>
-          <button class="btn" type="button" data-r="1" aria-pressed="false">One cent<small>1.0 cent per $1</small></button>
-        </div>
-      </div>
-      <div class="ctl2">
-        <label class="lab" for="spend">Example household: yearly spending that sales tax applies to</label>
-        <input type="number" id="spend" value="12000" min="0" step="500" inputmode="numeric">
-        <span class="small muted">An example you can change. Food, rent and other exempt items vary by state.</span>
-      </div>
-      <div>
-        <div class="sublab">Added cost for that household</div>
-        <div class="big" id="cost">$60 a year</div>
-        <div class="small muted" id="costm"></div>
-      </div>
-      <div class="ctl2">
-        <label class="lab" for="focus">What the money pays for</label>
-        <select id="focus">
-          <option value="lots">Clean and green vacant lots</option>
-          <option value="repair">Repair homes of low-income owners</option>
-          <option value="jobs">Youth summer jobs</option>
-          <option value="broad">Broad capital projects, not specified</option>
-        </select>
-      </div>
-    </div>
-    <div class="panel" id="ledger"></div>
-  </div>
-  <div class="panel gap14" id="bestcase"></div>
-  <div class="two gap14">
-    <div class="panel fig">
-      <h3>Who pays: share of income lost to sales and excise taxes</h3>
-      <p class="sub">United States, by income group. ITEP Who Pays, 7th edition, tax law as of January 1, 2024.</p>
-      <div class="bars" id="itep"></div>
-      <p class="small muted">Households with less income spend more of it on taxable goods, so the same rate takes a bigger bite. This is a national average, not a figure for any county.</p>
-    </div>
-    <div class="panel">
-      <h3>Tradeoffs to weigh</h3>
-      <ul class="plain">
-        <li><b>Regressive.</b> Florida has no personal income tax and leans on sales taxes. ITEP calls its state and local system the most regressive in the nation, with low-income households paying almost five times the share of income that the wealthy do, counting all taxes.</li>
-        <li><b>Results are not guaranteed.</b> Opportunity Zone investment showed no detectable change in neighborhood conditions or public safety after four years.</li>
-        <li><b>Evidence is narrow.</b> The strongest studies are from Philadelphia. Several findings are associations, not proof of cause.</li>
-        <li><b>Displacement is mostly unmeasured.</b> One study of local home lending found no significant gentrification. The others do not say.</li>
-        <li><b>Who is helped may not be who pays.</b> Ask where projects are built and who lives there.</li>
-      </ul>
-      <p class="sublab">Questions to ask at a public meeting</p>
-      <ul class="plain">
-        <li>What exactly will be built, and where?</li>
-        <li>When does the tax end, and who audits the spending?</li>
-        <li>Is there any relief for low-income households?</li>
-      </ul>
-    </div>
-  </div>
-  <div class="panel gap14">
-    <h3>A real example: Leon County, Florida</h3>
-    <p>The combined sales tax rate is 7.5%: 6% state, 1% infrastructure (Blueprint) and 0.5% school capital. On November 3, 2026, Leon County voters were asked whether to continue the half-cent school tax for 15 years. WTXL reported that nearly 68% voted yes. The tax pays for capital projects only, such as safety, facilities, technology and transportation, and cannot pay for salaries or day-to-day operating costs. A citizen advisory committee appointed by the School Board oversees it. The same ballot had a one-mill property tax levy, which WTXL reported passed with more than 66%; about 90% of it is planned for teacher pay and benefits, according to WCTV. The official count is posted by the Leon County Supervisor of Elections.</p>
-    <p class="small muted">Sources: Leon County Schools sales surtax page, the Tallahassee Chamber voter guide, and WTXL and WCTV election reports, all listed below.</p>
-  </div>
-</section>
-
-
 <section id="method">
   <div class="head">
     <h2 data-i18n="sec_method">Sources, method and limits</h2>
@@ -901,7 +831,6 @@ button.drow { cursor: pointer; }
         <li>The audit figures come from GAO reports and web pages. They are national and program-level, and they say nothing about any ZIP.</li>
         <li>Counties for each ZIP were assigned by hand. Check before relying on one.</li>
         <li>The “what you can do” links go to each organization’s own site. A listing is not an endorsement.</li>
-        <li>The tax explorer repeats what the studies reported. Effect sizes are the authors’ own and are not forecasts.</li>
       </ul>
     </div>
     <div class="panel">
@@ -1338,7 +1267,7 @@ function esStart() {
 const STR = {
   en: {},
   es: {
-    nav_menu:'Secciones', nav_lookup:'Consulta', nav_dash:'Tableros', nav_assist:'Obtener ayuda', nav_officials:'Sus funcionarios', sec_dash:'Tableros interactivos', sec_assist:'Cómo obtener ayuda', sec_officials:'Comuníquese con sus funcionarios', nav_compare:'Comparar', nav_lenses:'Temas', nav_history:'Historia', nav_data:'Datos públicos', nav_policy:'Impuesto', nav_method:'Fuentes', nav_act:'Actuar', nav_money:'Dinero', nav_hope:'Historias', nav_works:'Qué funciona', nav_trends:'Tendencias', nav_feedback:'Comentarios', nav_about:'Acerca de', nav_acct:'Auditorías y estafas',
+    nav_menu:'Secciones', nav_lookup:'Consulta', nav_dash:'Tableros', nav_assist:'Obtener ayuda', nav_officials:'Sus funcionarios', sec_dash:'Tableros interactivos', sec_assist:'Cómo obtener ayuda', sec_officials:'Comuníquese con sus funcionarios', nav_compare:'Comparar', nav_lenses:'Temas', nav_history:'Historia', nav_data:'Datos públicos', nav_method:'Fuentes', nav_act:'Actuar', nav_money:'Dinero', nav_hope:'Historias', nav_works:'Qué funciona', nav_trends:'Tendencias', nav_feedback:'Comentarios', nav_about:'Acerca de', nav_acct:'Auditorías y estafas',
     hero_eyebrow:'Para residentes, organizadores e investigadores',
     hero_lede:'Elija un código postal y vea cómo se manifiesta la pobreza allí: ingresos, salud, salud mental y la historia detrás. Cada cifra muestra su fuente, su fecha y su margen de error. Cuando un tema no tiene datos públicos a nivel de código postal, la página lo dice y enlaza la fuente más cercana.',
     role_label:'Yo soy', lens_label:'Mostrar', lens_live:'Cómo es donde vivo', lens_work:'Qué se puede hacer aquí',
@@ -1346,7 +1275,7 @@ const STR = {
     draft_banner:'Traducción en borrador. Todavía no la ha revisado un voluntario.',
     sec_lookup:'Consulta', type_zip:'O escriba cualquier código postal', look_up:'Buscar',
     sec_compare:'Comparar la muestra', sec_lenses:'Otras formas de ver', sec_history:'Cómo llegamos aquí', sec_data:'Índice de datos públicos',
-    sec_policy:'Si un impuesto a las ventas pagara la revitalización de barrios', sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'¿Mejora o empeora?', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio, fraude y estafas', sec_method:'Fuentes, método y límites'
+    sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'¿Mejora o empeora?', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio, fraude y estafas', sec_method:'Fuentes, método y límites'
   }
 };
 function t(k) { return (STR[lang] && STR[lang][k]) || null; }
@@ -1376,7 +1305,6 @@ const ROLES = [
     'Federal grant money is mostly untraceable below the state, so ask agencies directly where it lands.',
     'ProPublica’s Nonprofit Explorer shows who else operates nearby, from IRS filings.']},
   {id:'policy', label:'Policy or government staff', lens:'work', tips:[
-    'The tax explorer shows a household’s cost and what studies found. Effect sizes are the authors’ own, for their own areas.',
     'ZIPs are not census tracts. Use tract data before targeting money to a place.',
     'County unemployment and USAspending are the next layers to connect.']},
   {id:'res', label:'Researcher or student', lens:'work', tips:[
@@ -2188,41 +2116,6 @@ function renderData() {
   document.getElementById('dcount').textContent = rows.length + ' of ' + D.length + ' datasets shown.';
 }
 
-/* ---------- policy explorer ---------- */
-const FOCUS = {
-  lots:{title:'Clean and green vacant lots',tag:'Randomized trial',design:'Philadelphia, 541 vacant lots randomly assigned to restoration or no change, followed for 18 months, with 445 nearby residents interviewed.',best:'Up to 29% fewer gun violence incidents in neighborhoods below the poverty line. Also 22% fewer burglaries and 30% fewer nuisance reports.',floor:'The source gives only the “up to” figure. Results for less poor neighborhoods are not reported.',extra:'Residents near restored lots reported 37% less crime and 58% less worry about going outside.',limits:['One city.','The lead author’s estimate of “hundreds fewer shootings” at scale is a projection, not a measurement.','The source gives no cost per lot.'],src:['Columbia Public Health','https://www.publichealth.columbia.edu/public-health-now/news/how-reduce-crime-and-gun-violence-and-stabilize-neighborhoods-randomized-controlled-study']},
-  repair:{title:'Repair homes of low-income owners',tag:'Association',design:'Philadelphia, majority-Black neighborhoods, as summarized by Brookings. The summary calls the result an association.',best:'21.9% lower total crime where structural repairs were made.',floor:'No range is given in the Brookings summary.',extra:'',limits:['Association, not proven cause.','Evidence is concentrated in one city.','The Brookings piece is an advocacy-oriented policy brief.'],src:['Brookings','https://www.brookings.edu/articles/want-to-reduce-violence-invest-in-place/']},
-  jobs:{title:'Youth summer jobs',tag:'Reported by a policy brief',design:'Brookings reports that youth summer jobs programs can cut youth involvement in violence, citing underlying studies.',best:'Reductions of 35% to 45% in youth involvement in violence, as reported.',floor:'No lower bound or null result is given.',extra:'',limits:['This is a program for young people, not a place-based project.','Check the original studies before citing the range.'],src:['Brookings','https://www.brookings.edu/articles/want-to-reduce-violence-invest-in-place/']},
-  broad:{title:'Broad capital projects, not specified',tag:'Mixed evidence',design:'No study of a sales-tax-funded program as such is cited here. Two related studies of place-based investment are summarized by Penn IUR.',best:'More local home lending was followed by better public safety, more so in Black, Hispanic and poor communities, with no significant gentrification found.',floor:'Opportunity Zone investment: no detectable change in neighborhood conditions or public safety after four years. The author says targeting may have been the problem.',extra:'The same research found that areas redlined in the 1930s show long-term increases in crime, which the author links to decades of disinvestment.',limits:['The summary gives no effect sizes or sample sizes.','Displacement is addressed only for lending.','It summarizes a dissertation, so check the original for methods.'],src:['Penn IUR','https://penniur.upenn.edu/publications/the-effects-of-neighborhood-investments-on-public-safety']}
-};
-function renderBest() {
-  const order = ['lots', 'repair', 'jobs', 'broad'];
-  document.getElementById('bestcase').innerHTML =
-    '<h3>The best case, side by side</h3><p class="small muted">This is the upside as each study reported it, next to what that evidence is worth. Neighborhood improvement can come through several routes. Each row is a different project, not a forecast of what a tax would do.</p>' +
-    '<div class="tablewrap"><table style="min-width:720px"><thead><tr><th>What the money pays for</th><th>Best case reported</th><th>Strength of evidence</th><th>Weakest result or gap</th></tr></thead><tbody>' +
-    order.map(k => { const f = FOCUS[k]; return '<tr><td><b>' + f.title + '</b></td><td class="small">' + f.best + '</td><td><span class="tag">' + f.tag + '</span></td><td class="small">' + f.floor + '</td></tr>'; }).join('') +
-    '</tbody></table></div>' +
-    '<div class="note"><b>The path people hope for.</b> Cleaner, repaired places, then less crime, then more people willing to invest and stay. The studies above support the first two steps in a few places. No study cited here follows a sales-tax-funded program all the way to higher property values, better housing and stable residents, so that last link is a hypothesis. Housing quality, schools and jobs are tracked in other lenses.</div>';
-}
-function renderLedger() {
-  const f = FOCUS[document.getElementById('focus').value];
-  document.getElementById('ledger').innerHTML =
-    '<div class="readout-head"><h3>What studies found</h3><span class="tag">' + f.tag + '</span></div><p><b>' + f.title + '</b></p><p class="small muted">' + f.design + '</p>' +
-    '<div class="cols"><div><div class="sublab">Best case reported</div><p>' + f.best + '</p></div><div><div class="sublab">Weakest result reported</div><p>' + f.floor + '</p></div></div>' +
-    (f.extra ? '<p class="small">' + f.extra + '</p>' : '') +
-    '<div><div class="sublab">Limits</div><ul class="plain">' + f.limits.map(l => '<li>' + l + '</li>').join('') + '</ul></div>' +
-    '<p class="srcline">Source: <a href="' + f.src[1] + '" target="_blank" rel="noopener">' + f.src[0] + '</a>. These are the authors’ results for their own study areas, not forecasts for yours.</p>';
-}
-function renderCost() {
-  const r = parseFloat(document.querySelector('#rate [aria-pressed="true"]').dataset.r);
-  const s = Math.max(0, parseFloat(document.getElementById('spend').value) || 0), yr = s * r / 100;
-  document.getElementById('cost').textContent = '$' + yr.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' a year';
-  document.getElementById('costm').textContent = 'About $' + (yr / 12).toFixed(2) + ' a month, at ' + r.toFixed(1) + ' cents per dollar spent';
-}
-function renderItep() {
-  const rows = [['Lowest-income 20%', 7.0], ['Middle 20%', 4.8], ['Top 1%', 1.0]];
-  document.getElementById('itep').innerHTML = rows.map(r => '<div class="bar" data-tip="' + r[0] + ' pay ' + r[1].toFixed(1) + '% of income in sales and excise taxes"><span>' + r[0] + '</span><span class="bt"><span class="bf" style="width:' + (r[1] / 7 * 100) + '%"></span></span><b>' + r[1].toFixed(1) + '%</b></div>').join('');
-}
 const SRCS = [
   ['U.S. Census Bureau, American Community Survey API (ACS __ACS_YEAR__ 5-year), refreshed __CENSUS_REFRESHED__','https://www.census.gov/data/developers/data-sets/acs-5year.html'],
   ['CDC PLACES, ZCTA data (2025 release), data.cdc.gov','https://data.cdc.gov/resource/kee5-23sr.json'],
@@ -2266,14 +2159,6 @@ const SRCS = [
   ['Stanford King Institute, Poor People’s Campaign','https://kinginstitute.stanford.edu/poor-peoples-campaign'],
   ['CFPB, payday and deposit advance loans research (April 2013)','https://www.consumerfinance.gov/about-us/newsroom/the-cfpb-finds-payday-and-deposit-advance-loans-can-trap-consumers-in-debt'],
   ['FTC, annual report to Congress on protecting older adults (October 2026)','https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults'],
-  ['ITEP, Who Pays? 7th edition','https://itep.org/whopays/'],
-  ['Columbia Public Health, vacant lot randomized study','https://www.publichealth.columbia.edu/public-health-now/news/how-reduce-crime-and-gun-violence-and-stabilize-neighborhoods-randomized-controlled-study'],
-  ['Brookings, Want to reduce violence? Invest in place','https://www.brookings.edu/articles/want-to-reduce-violence-invest-in-place/'],
-  ['Penn IUR, effects of neighborhood investments on public safety','https://penniur.upenn.edu/publications/the-effects-of-neighborhood-investments-on-public-safety'],
-  ['Leon County Schools, half-cent surtax','https://www.leonschools.net/halfcent'],
-  ['WTXL, Leon County voters approve two school funding measures (November 2026)','https://www.wtxl.com/news/elections/election-2026/leon-county-voters-approve-two-school-funding-measures-but-district-still-plans-budget-cuts-next-year'],
-  ['WCTV, Leon County Schools reacts as voters approve the half-cent sales tax and 1-mill levy (November 4, 2026)','https://www.wctv.tv/2026/11/04/leon-county-schools-reacts-voters-approve-half-cent-sales-tax-1-mill-levy-teacher-compensation/'],
-  ['Tallahassee Chamber, sales surtax voter guide','https://www.talchamber.com/wp-content/uploads/2026/06/LeonCounty_SalesSurtax_VoterGuide.pdf']
 ];
 
 /* ---------- what works, trends, feedback ---------- */
@@ -3210,7 +3095,6 @@ document.addEventListener('click', e => {
   if (c.dataset.goto) { document.getElementById(c.dataset.goto).scrollIntoView({behavior:'smooth'}); return; }
   if (c.dataset.h) { hsel = c.dataset.h; renderHistory(); return; }
   if (c.dataset.df) { dfilter = c.dataset.df; renderData(); return; }
-  if (c.dataset.r) { document.querySelectorAll('#rate [data-r]').forEach(b => b.setAttribute('aria-pressed', b === c)); renderCost(); return; }
   if (c.dataset.lens) { setLens(c.dataset.lens); }
 });
 document.addEventListener('keydown', e => {
@@ -3243,8 +3127,6 @@ document.addEventListener('change', e => {
   else if (id === 'gapa') { gapB = null; pick(e.target.value); refocus('#gapa'); }
   else if (id === 'gapb') { gapB = e.target.value; renderDash(); refocus('#gapb'); }
 });
-document.getElementById('spend').addEventListener('input', renderCost);
-document.getElementById('focus').addEventListener('change', renderLedger);
 
 function showEx(e) { const r = e.target.closest && e.target.closest('[data-ex]'); if (r) { const x = document.getElementById('dexptxt'); if (x) x.textContent = r.dataset.ex; } }
 document.addEventListener('mouseover', showEx); document.addEventListener('focusin', showEx);
@@ -3313,7 +3195,7 @@ if (!document.documentElement.getAttribute('data-theme')) document.getElementByI
 document.getElementById('srcs').innerHTML = SRCS.map(s => '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>').join('');
 if (SITE && SITE.fonts === 'local') { const pf = document.getElementById('privfonts'); if (pf) pf.textContent = 'The fonts are hosted with the page, so loading them does not contact Google. Whoever hosts the page, such as GitHub, keeps its own server logs. If you use the PowerPoint button, the page loads its PowerPoint library from the same site. Links to other websites follow those sites’ own policies.'; }
 if (SITE && SITE.goatcounter) { const pc = document.getElementById('privcount'); if (pc) pc.textContent = 'This page does not ask for your name, income, address or any personal information, and it sets no accounts or cookies. It uses GoatCounter, a page counter that sets no cookies and does not follow individual people. It counts page views, the pages visited, the country, the type of device and the site a visit came from. It does not record which ZIP codes you look up.'; }
-document.getElementById('citetxt').value = citeText(); renderGlossary(); renderRoleSel(); fromHash(); renderAll(); renderLenses(); renderData(); renderCost(); renderLedger(); renderBest(); renderItep(); applyLang();
+document.getElementById('citetxt').value = citeText(); renderGlossary(); renderRoleSel(); fromHash(); renderAll(); renderLenses(); renderData(); applyLang();
 /* Bring back the ZIP codes this browser added to the comparisons last time. */
 try {
   (localStorage.getItem('zl-mine') || '').split(',').filter(z => /^\d{5}$/.test(z) && !(BYZ[z] && !BYZ[z].extra)).slice(-MINE_MAX).forEach(z => {
