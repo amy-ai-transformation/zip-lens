@@ -108,7 +108,7 @@ test('every page without its own lookup gets a ZIP box that shows a short answer
   const exp = read('src/experience.js');
   assert.match(exp, /function createZipBar\(\)/);
   assert.match(exp, /if \(hasLookup\) createHomeSearch\(\); else createZipBar\(\);/);
-  assert.match(exp, /renderZipBar\(\);\s*\n\s*if\(shouldScroll\)/);
+  assert.match(exp, /renderZipBar\(\);\s*\n\s*renderCompareLink\(\);\s*\n\s*if\(shouldScroll\)/);
   assert.match(exp, /typeof lookup==='function'/);
 });
 
