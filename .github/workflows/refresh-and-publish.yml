@@ -61,6 +61,19 @@ jobs:
             exit 0
           fi
           node scripts/refresh-all-zips.mjs
+      - name: Build the five-year comparison data
+        # Feeds the Five-year comparison panel on the Compare pages. Uses the same CENSUS_API_KEY secret, which stays on
+        # GitHub's servers and is never written to a file or sent to a visitor's browser. If this step fails, the site is
+        # still published and the panel keeps saying the data is not available.
+        continue-on-error: true
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: |
+          if [ -z "$CENSUS_API_KEY" ]; then
+            echo "::notice title=Five-year comparison skipped::There is no CENSUS_API_KEY secret configured."
+            exit 0
+          fi
+          node scripts/build-five-year-comparison.mjs
       - name: Save refreshed data
         run: |
           git add data/

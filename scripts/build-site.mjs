@@ -104,7 +104,8 @@ export function injectExperienceLayer(html, ctx) {
     boot = '<script id="zip-lens-page-boot">\nwindow.ZL_ROOT=' + JSON.stringify(rootFor(ctx.page.slug)) + ';window.ZL_INDEX=' + JSON.stringify(ctx.linkIndex ? 'index.html' : '') + ';window.ZL_PAGE=' + safeJson(page) + ';window.ZL_SITE=' + safeJson(site) + ';\n</script>\n';
   }
   const exportJs = ctx && ctx.exportJs ? '\n<script id="zip-lens-research-export">\n' + ctx.exportJs + '\n</script>' : '';
-  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + exportJs;
+  const zipCompareJs = ctx && ctx.zipCompareJs ? '\n<script id="zip-lens-zip-compare">\n' + ctx.zipCompareJs + '\n</script>' : '';
+  const script = boot + '<script id="zip-lens-experience-script">\n' + js + '\n</script>' + '\n<script id="zip-lens-comparison-script">\n' + comparisonJs + '\n</script>' + zipCompareJs + exportJs;
   const styled = html.replace('</style>', '</style>' + '\n' + style);
   return styled + '\n' + script + '\n';
 }
@@ -164,12 +165,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const where = sectionMap(template);
   // One build of the full page, then one HTML file per page: each shows only its own sections.
   const full = buildPage(template, zipsFile, map, settings);
+  const zipCompareSource = readFileSync(join(root, 'src', 'zip-compare.js'), 'utf8');
   const exportSource = fillYears(readFileSync(join(root, 'src', 'research-export.js'), 'utf8'), zipsFile);
   let totalBytes = 0;
   for (const page of allPages()) {
     const shaped = shapeForPage(full, page, baseUrl);
     const shapedPreview = linked ? shaped.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Preview of the reorganized Zip Lens site: separate Community and Research pages for exploring U.S. ZIP code poverty, income and health data, with a Research CSV export. Pages are linked with a short menu in each view.">') : shaped;
-    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '' });
+    const html = injectExperienceLayer(shapedPreview, { page, where, linkIndex: linked, exportJs: page.sections.includes('export') ? exportSource : '', zipCompareJs: page.sections.includes('compare') ? zipCompareSource : '' });
     const dir = join(outDir, page.slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);

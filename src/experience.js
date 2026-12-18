@@ -14,7 +14,10 @@
   let pendingHomeProfile = false;
   const hasLookup = PAGE.sections.includes('lookup');
   function isSpanish(){return(document.documentElement.lang||'en').toLowerCase().startsWith('es');}
-  function languageCopy(){return copy[isSpanish()?'es':'en'];}
+  function languageCopy(){
+    const base=copy[isSpanish()?'es':'en'];
+    return PAGE.view==='research'?Object.assign({},base,researchCopy[isSpanish()?'es':'en']):base;
+  }
   const L = obj => obj[isSpanish() ? 'es' : 'en'];
   /* The selected ZIP rides along in the address so it follows you from page to page. */
   const zipHash = () => (/^#zip-\d{5}$/.test(window.location.hash) ? window.location.hash : '');
@@ -93,6 +96,27 @@
     if (e.target.closest('[data-open-settings]') && window.zlOpenAccessibility) window.zlOpenAccessibility();
   });
   window.addEventListener('hashchange', () => { renderNavigation(); document.querySelectorAll('[data-zl-view-choice]').forEach(a => { a.href = urlFor(SITE.views[a.dataset.zlViewChoice].pages[0].slug, zipHash()); }); routeHash(); });
+  // Researchers are not looking for "their community": the Research view talks about ZIP codes, measures and sources.
+  const researchCopy = {
+    en:{
+      heroEyebrow:'RESEARCH · ZIP LENS',
+      heroTitle:'Economic and health measures by ZIP code',
+      heroLede:'Census and CDC measures for any U.S. ZIP code, with margins of error, sources and vintage.',
+      zipLabel:'Look up a ZIP code',
+      communityTitle:'ZIP profile',
+      communityIntro:'Key measures with their margins of error, definitions and sources.',
+      compareTitle:'Compare ZIP codes'
+    },
+    es:{
+      heroEyebrow:'INVESTIGACIÓN · ZIP LENS',
+      heroTitle:'Medidas económicas y de salud por código postal',
+      heroLede:'Medidas del Censo y los CDC para cualquier código postal de EE. UU., con márgenes de error, fuentes y vigencia.',
+      zipLabel:'Busque un código postal',
+      communityTitle:'Perfil del código postal',
+      communityIntro:'Medidas principales con sus márgenes de error, definiciones y fuentes.',
+      compareTitle:'Comparar códigos postales'
+    }
+  };
   const copy = {
     en:{
       heroEyebrow:'THE COMMUNITY ATLAS',
@@ -174,7 +198,7 @@
     const summaries={
       'zl-health-summary':isSpanish()?'Salud e indicadores adicionales':'Health and additional indicators',
       'zl-context-summary':isSpanish()?'Contexto y cómo leer las cifras':'Context and how to read the figures',
-      'zl-map-summary':isSpanish()?'Geografía de la comunidad':'Community geography',
+      'zl-map-summary':isSpanish()?(PAGE.view==='research'?'Geografía del código postal':'Geografía de la comunidad'):(PAGE.view==='research'?'ZIP geography':'Community geography'),
       'zl-share-summary':isSpanish()?'Compartir este perfil':'Share this profile'
     };
     Object.entries(summaries).forEach(([id,label])=>{const el=document.getElementById(id);if(el)el.textContent=label;});
@@ -255,7 +279,7 @@
     if(localStats)localStats.remove();
     if(supporting.length){
       const details=document.createElement('details');details.className='zl-profile-more';
-      const summary=document.createElement('summary');summary.textContent=isSpanish()?'Más indicadores de la comunidad':'Additional community measures';
+      const summary=document.createElement('summary');summary.textContent=isSpanish()?(PAGE.view==='research'?'Más medidas':'Más indicadores de la comunidad'):(PAGE.view==='research'?'Additional measures':'Additional community measures');
       const grid=document.createElement('div');grid.className='stats zl-supporting-metrics';
       supporting.forEach(el=>grid.appendChild(el));
       details.append(summary,grid);

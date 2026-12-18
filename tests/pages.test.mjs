@@ -83,3 +83,23 @@ test('accessibility is its own control; role and lens pickers and the tour are g
   // Community reads as "my own community", Research as researcher.
   assert.match(source, /PAGE\.view==='research'\?'res':'self'/);
 });
+
+test('typed two-ZIP compare is on both Compare pages only, and Research wording does not say "your community"', () => {
+  const zc = read('src/zip-compare.js');
+  assert.match(zc, /getElementById\('compare'\)/);
+  assert.match(zc, /Compare two ZIP codes/);
+  const build = read('scripts/build-site.mjs');
+  assert.match(build, /page\.sections\.includes\('compare'\) \? zipCompareSource/);
+  const exp = read('src/experience.js');
+  assert.match(exp, /researchCopy/);
+  assert.match(exp, /zipLabel:'Look up a ZIP code'/);
+});
+
+test('the Census key is only read from the environment, never written to a page or file', () => {
+  const flow = read('.github/workflows/refresh-and-publish.yml');
+  assert.match(flow, /build-five-year-comparison\.mjs/);
+  assert.match(flow, /\$\{\{ secrets\.CENSUS_API_KEY \}\}/);
+  for (const f of ['src/index.template.html', 'src/experience.js', 'src/zip-compare.js', 'src/comparison.js', 'src/research-export.js']) {
+    assert.doesNotMatch(read(f), /CENSUS_API_KEY|[?&]key=[0-9a-f]{20,}/i, f + ' must not hold the Census key');
+  }
+});

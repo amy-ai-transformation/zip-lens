@@ -69,6 +69,13 @@ try {
   await page.screenshot({ path: 'artifacts/community-home.png' });
 
   // Looking up a ZIP, then moving between pages and views, keeps the ZIP.
+  // Typed side-by-side compare: two ZIPs typed by the visitor, on the Community compare page.
+  await page.goto(baseUrl + 'compare/');
+  await page.locator('#zl-zc-a').fill('32304'); await page.locator('#zl-zc-b').fill('48205'); await page.locator('#zl-zc-go').click();
+  await page.waitForSelector('#zl-zc-out table');
+  const zcText = await page.locator('#zl-zc-out').innerText();
+  assert.ok(/tallahassee/i.test(zcText) && /detroit/i.test(zcText), 'typed compare should show both places');
+  await page.goto(baseUrl);
   await page.locator('#zipin').fill('32301');
   await page.locator('#finder button[type="submit"]').click();
   await page.locator('#readout').waitFor({ state: 'visible' });
