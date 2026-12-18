@@ -121,3 +121,10 @@ test('the Community view has no 18-place sample tools and no local story; the Hi
   assert.match(exp, /\[data-hgo\]/);
   assert.match(exp, /get\('h'\)/);
 });
+
+test('scams and predatory loans are a Community page, not Research; audits stay in Research', () => {
+  const community = VIEWS.community.pages.flatMap(p => p.sections);
+  const research = VIEWS.research.pages.flatMap(p => p.sections);
+  assert.ok(community.includes('scams') && !research.includes('scams'));
+  assert.ok(research.includes('accountability') && !community.includes('accountability'));
+});

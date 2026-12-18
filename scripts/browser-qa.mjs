@@ -154,7 +154,7 @@ try {
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '#top', 'The skip link should be the first stop');
   assert.deepEqual(pageErrors, [], `Browser JavaScript errors: ${pageErrors.join('; ')}`);
-  console.log('Browser QA passed: eleven pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
+  console.log('Browser QA passed: twelve pages, menus, ZIP carry-over, CSV export, older links, themes, phone width and accessibility checks.');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

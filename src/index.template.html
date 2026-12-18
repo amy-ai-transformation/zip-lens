@@ -361,7 +361,8 @@ button.drow { cursor: pointer; }
         <a href="#works" data-i18n="nav_works">What works</a>
         <a href="#trends" data-i18n="nav_trends">Trends</a>
         <a href="#history" data-i18n="nav_history">History</a>
-        <a href="#accountability" data-i18n="nav_acct">Audits and scams</a>
+        <a href="#accountability" data-i18n="nav_acct">Audits and waste</a>
+        <a href="#scams" data-i18n="nav_scams">Scams and loans</a>
         <a href="#data" data-i18n="nav_data">Public data</a>
         <a href="#feedback" data-i18n="nav_feedback">Feedback</a>
         <a href="#about" data-i18n="nav_about">About</a>
@@ -659,7 +660,7 @@ button.drow { cursor: pointer; }
 
 <section id="accountability">
   <div class="head">
-    <h2 data-i18n="sec_acct">Audits, waste, fraud and scams</h2>
+    <h2 data-i18n="sec_acct">Audits, waste and fraud</h2>
     <p>The Government Accountability Office (GAO) audits anti-poverty programs by name, including SNAP, the Earned Income Tax Credit and Temporary Assistance for Needy Families (TANF). This section shows what its reports say and do not say, and where to track the money yourself.</p>
   </div>
   <div class="two">
@@ -711,7 +712,14 @@ button.drow { cursor: pointer; }
     </div>
     <p class="small muted">Your state also has an auditor and its own inspector general. Search your state’s name plus “state auditor”.</p>
   </div>
-  <div class="two gap14" id="scams">
+</section>
+
+<section id="scams">
+  <div class="head">
+    <h2 data-i18n="sec_scams">Scams and predatory loans</h2>
+    <p>Two different harms. Predatory lending charges very high prices for credit to people with few options. Scams take money by deception. Below are the figures the federal agencies have published, and where to report it if it happens to you. These are national figures, not figures for your ZIP.</p>
+  </div>
+  <div class="two">
     <div class="panel">
       <h3>Predatory lending: what the CFPB measured</h3>
       <ul class="plain">
@@ -1267,7 +1275,7 @@ function esStart() {
 const STR = {
   en: {},
   es: {
-    nav_menu:'Secciones', nav_lookup:'Consulta', nav_dash:'Tableros', nav_assist:'Obtener ayuda', nav_officials:'Sus funcionarios', sec_dash:'Tableros interactivos', sec_assist:'Cómo obtener ayuda', sec_officials:'Comuníquese con sus funcionarios', nav_compare:'Comparar', nav_lenses:'Temas', nav_history:'Historia', nav_data:'Datos públicos', nav_method:'Fuentes', nav_act:'Actuar', nav_money:'Dinero', nav_hope:'Historias', nav_works:'Qué funciona', nav_trends:'Tendencias', nav_feedback:'Comentarios', nav_about:'Acerca de', nav_acct:'Auditorías y estafas',
+    nav_menu:'Secciones', nav_lookup:'Consulta', nav_dash:'Tableros', nav_assist:'Obtener ayuda', nav_officials:'Sus funcionarios', sec_dash:'Tableros interactivos', sec_assist:'Cómo obtener ayuda', sec_officials:'Comuníquese con sus funcionarios', nav_compare:'Comparar', nav_lenses:'Temas', nav_history:'Historia', nav_data:'Datos públicos', nav_method:'Fuentes', nav_act:'Actuar', nav_money:'Dinero', nav_hope:'Historias', nav_works:'Qué funciona', nav_trends:'Tendencias', nav_feedback:'Comentarios', nav_about:'Acerca de', nav_acct:'Auditorías y desperdicio', nav_scams:'Estafas y préstamos',
     hero_eyebrow:'Para residentes, organizadores e investigadores',
     hero_lede:'Elija un código postal y vea cómo se manifiesta la pobreza allí: ingresos, salud, salud mental y la historia detrás. Cada cifra muestra su fuente, su fecha y su margen de error. Cuando un tema no tiene datos públicos a nivel de código postal, la página lo dice y enlaza la fuente más cercana.',
     role_label:'Yo soy', lens_label:'Mostrar', lens_live:'Cómo es donde vivo', lens_work:'Qué se puede hacer aquí',
@@ -1275,7 +1283,7 @@ const STR = {
     draft_banner:'Traducción en borrador. Todavía no la ha revisado un voluntario.',
     sec_lookup:'Consulta', type_zip:'O escriba cualquier código postal', look_up:'Buscar',
     sec_compare:'Comparar la muestra', sec_lenses:'Otras formas de ver', sec_history:'Cómo llegamos aquí', sec_data:'Índice de datos públicos',
-    sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'¿Mejora o empeora?', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio, fraude y estafas', sec_method:'Fuentes, método y límites'
+    sec_act:'Qué puede hacer ahora', sec_money:'Siga el dinero', sec_hope:'Historias y lo que ayudó', sec_works:'Qué funciona', sec_trends:'¿Mejora o empeora?', sec_feedback:'Informar un problema', sec_about:'Acerca de, privacidad y aviso', sec_acct:'Auditorías, desperdicio y fraude', sec_scams:'Estafas y préstamos abusivos', sec_method:'Fuentes, método y límites'
   }
 };
 function t(k) { return (STR[lang] && STR[lang][k]) || null; }
