@@ -1,6 +1,6 @@
 // The site map. One entry per HTML page. Each page shows only its own sections.
 // "slug" is the folder the page is published in ('' is the site root).
-// Help and About are written once (sections "help" and "about") and appear on one page in each view.
+// Help and About are written once (sections "help" and "about") and sit on one page in each view. That page has footer:true: it is linked from the footer, not from the top menu.
 export const VIEWS = {
   community: {
     label: { en: 'Community', es: 'Comunidad' },
@@ -11,7 +11,7 @@ export const VIEWS = {
       { slug: 'get-help', key: 'get-help', label: { en: 'Get help and act', es: 'Ayuda y acción' }, title: 'Get help and take action', sections: ['assist', 'act', 'officials', 'community-guide'] },
       { slug: 'scams', key: 'scams', label: { en: 'Scams and bad loans', es: 'Estafas y préstamos' }, title: 'Scams and predatory loans', sections: ['scams'] },
       { slug: 'stories', key: 'stories', label: { en: 'Stories and what works', es: 'Historias y qué funciona' }, title: 'Stories and what works', sections: ['hope', 'works'] },
-      { slug: 'about', key: 'about', label: { en: 'Help and About', es: 'Ayuda y Acerca de' }, title: 'Help, About, privacy and rights', sections: ['help', 'about'] }
+      { slug: 'about', key: 'about', label: { en: 'About and help', es: 'Acerca de y ayuda' }, footer: true, title: 'About, privacy and help', sections: ['help', 'about'] }
     ]
   },
   research: {
@@ -23,7 +23,7 @@ export const VIEWS = {
       { slug: 'research/evidence', key: 'evidence', label: { en: 'Evidence', es: 'Evidencia' }, title: 'Evidence', sections: ['lenses', 'opportunity-atlas', 'works', 'accountability', 'money'] },
       { slug: 'research/history', key: 'history', label: { en: 'History', es: 'Historia' }, title: 'How we got here: a history of poverty', sections: ['history'] },
       { slug: 'research/data', key: 'data', label: { en: 'Data, methods and export', es: 'Datos, métodos y exportación' }, title: 'Data, methods and export', sections: ['export', 'data', 'layers', 'method'] },
-      { slug: 'research/about', key: 'about', label: { en: 'Help and About', es: 'Ayuda y Acerca de' }, title: 'Help, About, privacy and rights', sections: ['help', 'about'] }
+      { slug: 'research/about', key: 'about', label: { en: 'About and help', es: 'Acerca de y ayuda' }, footer: true, title: 'About, privacy and help', sections: ['help', 'about'] }
     ]
   }
 };

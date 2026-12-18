@@ -889,7 +889,7 @@ button.drow { cursor: pointer; }
 <section id="help">
   <div class="head">
     <h2>Help</h2>
-    <p>Quick answers, display and accessibility options, a place to report a problem, and plain-language definitions. For who runs Zip Lens, what happens to your information and how the material may be reused, see <a href="#about">About, privacy and rights</a>.</p>
+    <p>Answers to common questions, a way to report a problem, and plain-language definitions. For who runs Zip Lens, what happens to your information and how the material may be reused, see <a href="#about">About, privacy and rights</a>.</p>
   </div>
   <div class="panel" id="faq">
     <h3>Quick answers</h3>
@@ -909,23 +909,14 @@ button.drow { cursor: pointer; }
       <p>Zip Lens is an independent project, not a government, nonprofit or university service, and it asks for no account or personal details. The full explanation is in <a href="#about">About, privacy and rights</a>.</p>
     </details>
   </div>
-  <div class="two gap14" id="accessibility">
-    <div class="panel">
-      <h3>Adjust the display</h3>
-      <ul class="plain">
-        <li>Use the Accessibility button at the top of every page to choose High contrast, light or dark display, Large or Extra large text, and to reduce motion. Use EN or ES beside it to change the language.</li>
-        <li>Your choices are remembered in this browser and apply to every page.</li>
-      </ul>
-      <div class="row"><button class="btn" type="button" data-open-settings="1">Open accessibility settings</button></div>
-    </div>
-    <div class="panel">
-      <h3>Keyboard and data alternatives</h3>
+  <div class="panel gap14" id="accessibility">
+      <h3>Accessibility</h3>
+      <p class="small muted">Display options (contrast, light or dark, text size, reduced motion) are in the Accessibility button at the top of every page. <button class="btn" type="button" data-open-settings="1" style="min-height:36px;padding:2px 10px">Open accessibility settings</button></p>
       <ul class="plain">
         <li>Use Tab and Shift+Tab to move between controls, and Enter or Space to activate them. Visible focus outlines show which control is selected.</li>
         <li>Where a chart provides a data-table control, use it to read the same figures in rows and columns.</li>
         <li>Full screen-reader and assistive-technology testing is still in progress. If something is difficult to use, please report the barrier below.</li>
       </ul>
-    </div>
   </div>
   <div class="panel gap14" id="feedback">
     <h3 data-i18n="sec_feedback">Report a problem</h3>
@@ -983,7 +974,7 @@ button.drow { cursor: pointer; }
 </section>
 </main>
 <footer class="sitefoot">
-  <p><b>Zip Lens</b> · an independent project by Amy Smith, built with public data and AI assistance · © 2026 Amy Smith · <a href="#help">Help</a> · <a href="#about">About, privacy and rights</a></p>
+  <p><b>Zip Lens</b> · an independent project by Amy Smith, built with public data and AI assistance · © 2026 Amy Smith<span id="zl-foot-links"></span></p>
   <p><a href="https://amy-ai-transformation.github.io/amy-ai-transformation/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/amy-smithfl2026/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/amy-ai-transformation/zip-lens" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 <div id="tip" role="tooltip" aria-hidden="true"></div>

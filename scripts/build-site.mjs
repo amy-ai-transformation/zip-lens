@@ -99,7 +99,7 @@ export function injectExperienceLayer(html, ctx) {
   const style = '<style id="zip-lens-experience-styles">\n' + css + '\n</style>';
   let boot = '';
   if (ctx) {
-    const site = { views: Object.fromEntries(Object.entries(VIEWS).map(([id, v]) => [id, { label: v.label, description: v.description, pages: v.pages.map(({ slug, key, label }) => ({ slug, key, label })) }])), where: ctx.where };
+    const site = { views: Object.fromEntries(Object.entries(VIEWS).map(([id, v]) => [id, { label: v.label, description: v.description, pages: v.pages.map(({ slug, key, label, footer }) => ({ slug, key, label, footer: !!footer })) }])), where: ctx.where };
     const page = { view: ctx.page.view, key: ctx.page.key, slug: ctx.page.slug, title: ctx.page.title, sections: ctx.page.sections };
     boot = '<script id="zip-lens-page-boot">\nwindow.ZL_ROOT=' + JSON.stringify(rootFor(ctx.page.slug)) + ';window.ZL_INDEX=' + JSON.stringify(ctx.linkIndex ? 'index.html' : '') + ';window.ZL_PAGE=' + safeJson(page) + ';window.ZL_SITE=' + safeJson(site) + ';\n</script>\n';
   }

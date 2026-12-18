@@ -57,7 +57,10 @@ try {
     assert.match(await page.title(), /Zip Lens/);
     const menu = await page.locator('#secnav a').count();
     assert.ok(menu >= 4 && menu <= 6, `${path || '/'} menu should be short, found ${menu} links`);
-    assert.equal(await page.locator('#secnav a[aria-current="page"]').count(), 1, `${path || '/'} should mark its own menu link`);
+    const footerPage = /(^|\/)about\/$/.test(path);
+    assert.equal(await page.locator('#secnav a[aria-current="page"]').count(), footerPage ? 0 : 1, `${path || '/'} should ${footerPage ? 'not be in the top menu' : 'mark its own menu link'}`);
+    assert.ok(/About and privacy/.test(await page.locator('footer.sitefoot').innerText()), `${path || '/'} footer should link to About`);
+    assert.ok(!/Help and About/.test(await page.locator('#secnav').innerText()), `${path || '/'} menu should not list Help and About`);
     assert.equal(await page.locator('h1').count(), 1, `${path || '/'} should have one h1`);
     await auditAccessibility(page, path || '/');
   }

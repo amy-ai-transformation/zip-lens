@@ -26,13 +26,27 @@
     nav.classList.add('zl-nav');
     nav.setAttribute('aria-label', isSpanish() ? 'Páginas de esta vista' : 'Pages in this view');
     const list = document.createElement('div'); list.className = 'zl-nav-grid';
-    SITE.views[PAGE.view].pages.forEach(p => {
+    SITE.views[PAGE.view].pages.filter(p => !p.footer).forEach(p => {
       const a = document.createElement('a');
       a.href = urlFor(p.slug, zipHash()); a.textContent = L(p.label); a.dataset.zlPageLink = p.key;
       if (p.key === PAGE.key) a.setAttribute('aria-current', 'page');
       list.appendChild(a);
     });
     nav.replaceChildren(list);
+  }
+  /* About, privacy and help are linked from the footer, as on most sites, not from the top menu. */
+  function renderFooterLinks(){
+    const slot = document.getElementById('zl-foot-links'); if (!slot) return;
+    const about = SITE.views[PAGE.view].pages.find(p => p.footer); if (!about) return;
+    const es = isSpanish();
+    const links = [[es ? 'Preguntas y ayuda' : 'Help and questions', '#faq'], [es ? 'Acerca de y privacidad' : 'About and privacy', ''], [es ? 'Accesibilidad' : 'Accessibility', '#accessibility']];
+    slot.replaceChildren();
+    links.forEach(([text, hash]) => {
+      slot.append(' · ');
+      const a = document.createElement('a'); a.textContent = text; a.href = urlFor(about.slug, hash);
+      if (PAGE.key === about.key && !hash) a.setAttribute('aria-current', 'page');
+      slot.append(a);
+    });
   }
   function createViewSelector(){
     if (document.getElementById('zl-view-switcher')) return;
@@ -438,6 +452,7 @@
     enhanceDisclosures();
     renderHome();
     renderNavigation();
+    renderFooterLinks();
     renderChrome();
     const roleSelect=document.getElementById('role');
     if(roleSelect&&roleSelect.options.length){roleSelect.value=PAGE.view==='research'?'res':'self';roleSelect.dispatchEvent(new Event('change'));}
@@ -472,7 +487,7 @@
     });
     statusObserver.observe(status,{childList:true,characterData:true,subtree:true});
   }
-  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderZipBar();renderCompareLink();});
+  const languageObserver=new MutationObserver(()=>{renderHome();renderNavigation();renderFooterLinks();renderZipBar();renderCompareLink();});
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   routeHash();
   window.addEventListener('load',()=>setTimeout(()=>{if((window.location.hash||'').length>1&&!/^#zip-/.test(window.location.hash))routeHash();},80));
