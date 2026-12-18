@@ -47,7 +47,9 @@ test('the published build retains the selected Source Serif 4 and Inter web font
 test('every outside link in the new sections is on the verified list', () => {
   const verified = ['usa.gov/benefit-finder', 'fna.usda.gov/snap/state-directory', 'fna.usda.gov/wic', 'hud.gov/states', 'hud.gov/helping-americans/public-housing', 'healthcare.gov', 'irs.gov/vita', 'freetaxassistance.for.irs.gov', 'headstart.gov', 'thehotline.org', 'disasterassistance.gov', 'myflfamilies.com/services/public-assistance', 'house.gov/representatives/find-your-representative', 'senate.gov/senators/senators-contact.htm', 'usa.gov/elected-officials', 'vote.gov', 'kff.org/status-of-state-medicaid-expansion-decisions', 'livingwage.mit.edu/counties/12073', 'wusf.org', 'hr.fsu.edu/node/8051',
     // already on the page and opened in the earlier link check
-    'feedingamerica.org/find-your-local-foodbank', '211.org', 'findhelp.org', 'communityactionpartnership.com', 'careeronestop.org', 'lawhelp.org', '988lifeline.org', 'findtreatment.gov'];
+    'feedingamerica.org/find-your-local-foodbank', '211.org', 'findhelp.org', 'communityactionpartnership.com', 'careeronestop.org', 'lawhelp.org', '988lifeline.org', 'findtreatment.gov',
+    // the state program card on Get help, using sources already verified for the benefit lines
+    'aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines', 'fna.usda.gov/snap/broad-based-categorical-eligibility', 'kff.org/medicaid/state-indicator/medicaid-income-eligibility-limits-for-adults', 'nccp.org/wp-content/uploads/2026/05/tanf-maximun-benefit-amounts.pdf', 'acf.gov/sites/default/files/documents/occ/ccdf-family-income-eligibility-levels-by-state.pdf', 'nlihc.org/oor/report-graphics'];
   const block = template.slice(template.indexOf('const NEEDS = ['), template.indexOf('/* ---------- cite this page'));
   const urls = [...block.matchAll(/https:\/\/[^'"\s)]+/g)].map(m => m[0].toLowerCase());
   assert.ok(urls.length > 15);
@@ -153,4 +155,12 @@ test('sample ZIP comparisons are clearly labeled as curated examples, not a nati
   assert.match(template, /selected examples for exploration, not a statistically representative sample of the United States/);
   assert.match(template, /18 selected example ZIP areas/);
   assert.match(experience, /not a statistically representative sample of the country/);
+});
+
+test('Get help shows the typed ZIP\'s state program numbers and copies the ZIP when a finder is opened', () => {
+  const t = readFileSync(new URL('../src/index.template.html', import.meta.url), 'utf8');
+  assert.match(t, /function stateHelpHtml\(\)/);
+  assert.match(t, /stateHelpHtml\(\) \+ nearbyHtml\(\)/);
+  assert.match(t, /data-cpzlink="1"/);
+  assert.match(t, /a\[data-cpzlink\]/);
 });

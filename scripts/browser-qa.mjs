@@ -74,6 +74,12 @@ try {
   await page.locator('[data-hgo]').first().click();
   await page.waitForURL(/research\/history\/\?h=h\d+/);
   assert.ok(/bus boycott/i.test(await page.locator('#history').innerText()), 'the chosen history entry should be selected');
+  // Get help: the state numbers follow the typed ZIP.
+  await page.goto(baseUrl + 'get-help/');
+  await page.locator('#zl-zipbar-in').fill('48205'); await page.locator('#zl-zipbar-go').click();
+  await page.waitForFunction(() => /Michigan/.test((document.getElementById('statehelp') || {}).innerText || ''));
+  await page.locator('#zl-zipbar-in').fill('32304'); await page.locator('#zl-zipbar-go').click();
+  await page.waitForFunction(() => /Florida/.test((document.getElementById('statehelp') || {}).innerText || ''));
   // The ZIP box on pages without a lookup of their own.
   for (const path of ['get-help/', 'stories/', 'about/', 'compare/', 'research/compare/', 'research/evidence/', 'research/history/', 'research/data/', 'research/about/']) {
     await page.goto(baseUrl + path);

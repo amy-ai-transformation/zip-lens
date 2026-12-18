@@ -2737,6 +2737,24 @@ const NEEDS = [
   {n:'Safety and crisis', items:[['988 Suicide and Crisis Lifeline','Call or text 988, any time.','https://988lifeline.org/'],['National Domestic Violence Hotline','Call 1-800-799-7233 or text START to 88788. Open 24 hours a day.','https://www.thehotline.org/']]},
   {n:'After a disaster', items:[['DisasterAssistance.gov','Find and apply for federal disaster help.','https://www.disasterassistance.gov/']]}
 ];
+/* The state's own numbers for the programs people most often ask about, picked by the ZIP the visitor typed. */
+function stateHelpHtml() {
+  const d = BYZ[sel], ab = (d.place.match(/, ([A-Z]{2})$/) || [])[1] || '', S = ab && STATES.states[ab] ? STATES.states[ab] : null;
+  const head = '<h3>Help for ' + d.place + ' <span class="muted">ZIP ' + d.z + (COUNTY[d.z] ? ' · ' + COUNTY[d.z].replace(/, [A-Z]{2}$/, '') : '') + '</span></h3>';
+  if (!S) return '<div class="panel" style="margin-bottom:14px" id="statehelp">' + head + '<p class="small muted">Zip Lens does not have state program numbers for this area. Use the finders below, or call 211.</p></div>';
+  const fpl3 = fplFor(ab, 3), li = [];
+  if (S.snapGross != null) li.push('<li><b>Food (SNAP).</b> Gross income up to ' + S.snapGross + '% of the poverty line, about ' + usd(Math.round(fpl3 * S.snapGross / 100)) + ' a year for a family of three.</li>');
+  if (S.medicaidParents != null) li.push('<li><b>Health insurance (Medicaid).</b> Parents with income up to ' + pctTxt(S.medicaidParents) + ' of the poverty line. ' + (S.medicaidAdults === 0 ? 'Adults without children are generally not covered on income alone.' : S.medicaidAdults != null ? 'Adults without children: up to ' + pctTxt(S.medicaidAdults) + ' of the poverty line.' : '') + '</li>');
+  if (S.tanfMax != null) li.push('<li><b>Cash aid (TANF).</b> The most a family of three can get is ' + usd(S.tanfMax) + ' a month. That is the top benefit, not an income limit.</li>');
+  if (S.ccdfMonthly != null) li.push('<li><b>Child care help.</b> The starting income limit for a family of three is ' + usd(S.ccdfMonthly) + ' a month.</li>');
+  if (S.housingWage != null) li.push('<li><b>Housing.</b> A worker needs to earn $' + S.housingWage.toFixed(2) + ' an hour to afford a typical two-bedroom rental' + (S.fmr2 != null ? ' (fair market rent ' + usd(S.fmr2) + ' a month)' : '') + '.</li>');
+  if (S.minWage != null) li.push('<li><b>Pay.</b> The minimum wage is $' + S.minWage.toFixed(2) + ' an hour. ' + (S.minWageNote || '') + '</li>');
+  li.push('<li><b>State tax credit for working families.</b> ' + (S.eitc ? (typeof S.eitc.rate === 'number' ? S.name + ' adds ' + S.eitc.rate + '% of the federal Earned Income Tax Credit.' : S.name + ' has its own earned income tax credit.') : S.name + ' does not have a state earned income tax credit in the Tax Policy Center table.') + '</li>');
+  return '<div class="panel" style="margin-bottom:14px" id="statehelp">' + head +
+    '<p class="small muted">You typed ' + d.z + '. ' + S.name + ' sets most of the rules for these programs, so these are the numbers for ' + S.name + ', for a family of three. They show who each program is built for. They do not say whether you qualify, and the agency decides that.</p>' +
+    '<ul class="plain">' + li.join('') + '</ul>' +
+    '<p class="srcline">Sources: <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" target="_blank" rel="noopener">HHS poverty guidelines</a>, <a href="https://www.fna.usda.gov/snap/broad-based-categorical-eligibility" target="_blank" rel="noopener">USDA SNAP</a>, <a href="https://www.kff.org/medicaid/state-indicator/medicaid-income-eligibility-limits-for-adults-as-a-percent-of-the-federal-poverty-level/" target="_blank" rel="noopener">KFF Medicaid</a>, <a href="https://www.nccp.org/wp-content/uploads/2026/05/TANF-Maximun-Benefit-Amounts.pdf" target="_blank" rel="noopener">NCCP TANF</a>, <a href="https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf" target="_blank" rel="noopener">Office of Child Care</a>, <a href="https://nlihc.org/oor/report-graphics" target="_blank" rel="noopener">NLIHC Out of Reach 2026</a>, Tax Policy Center. Figures are as of ' + STATES.asOf + '.</p></div>';
+}
 function renderAssist() {
   const d = BYZ[sel], isFL = /, FL$/.test(d.place);
   const state = (d.place.match(/, ([A-Z]{2})$/) || [])[1] || '';
@@ -2747,7 +2765,7 @@ function renderAssist() {
   document.getElementById('assistbody').innerHTML =
     '<div class="crisis2"><b>If you need help right now</b><span>Emergency: call <b>911</b>. Crisis or thoughts of suicide: call or text <b>988</b>. Domestic violence: <b>1-800-799-7233</b>, or text START to 88788. Food, shelter or a bill due: call <b>211</b>.</span></div>' +
     '<div class="row" style="margin-bottom:14px"><button class="btn" type="button" data-cpz="1">Copy ZIP code ' + d.z + ' to paste into a search box</button><span id="cpzmsg" class="small muted" role="status" aria-live="polite"></span></div>' +
-    nearbyHtml() + '<div class="needs">' + stBox + NEEDS.map(n => '<div class="panel tight"><h3>' + n.n + '</h3><ul>' + n.items.map(i => '<li><a href="' + i[2] + '" target="_blank" rel="noopener">' + i[0] + '</a><span>' + i[1] + '</span></li>').join('') + '</ul></div>').join('') + '</div>' +
+    stateHelpHtml() + nearbyHtml() + '<div class="needs">' + stBox + NEEDS.map(n => '<div class="panel tight"><h3>' + n.n + '</h3><ul>' + n.items.map(i => '<li><a href="' + i[2] + '" target="_blank" rel="noopener">' + i[0] + '</a><span>' + i[1] + '</span></li>').join('') + '</ul></div>').join('') + '</div>' +
     '<p class="srcline">Links go to each organization’s own site. A listing is not an endorsement. Zip Lens is not a government agency and cannot apply for you or decide whether you qualify. Hours, limits and phone numbers can change, so check the site you land on.</p>';
 }
 
@@ -3014,9 +3032,9 @@ const NEARBY = [
 function nearbyHtml() {
   const d = BYZ[sel], n = NEARBY.find(x => x.k === nearSel);
   return '<div class="panel" style="margin-bottom:14px" id="nearbox"><h3>Who is near ' + d.place + '?</h3>' +
-    '<p class="small muted">Zip Lens does not keep a list of local places, because lists go out of date. Each official finder below does. Copy your ZIP code (' + d.z + (COUNTY[d.z] ? ', ' + COUNTY[d.z] : '') + '), open a finder and paste it into the search box.</p>' +
+    '<p class="small muted">Zip Lens does not keep a list of local places, because lists go out of date. Each official finder below does. Open a finder and your ZIP code (' + d.z + (COUNTY[d.z] ? ', ' + COUNTY[d.z] : '') + ') is copied for you. Paste it into the search box there.</p>' +
     '<div class="chipbtns" role="group" aria-label="What are you looking for">' + NEARBY.map(x => '<button class="btn" type="button" data-near="' + x.k + '" aria-pressed="' + (x.k === nearSel) + '">' + x.n + '</button>').join('') + '</div>' +
-    '<ul class="plain">' + n.items.map(i => '<li><a href="' + i[1] + '" target="_blank" rel="noopener"><b>' + i[0] + '</b></a>. ' + i[2] + '</li>').join('') + '</ul></div>';
+    '<ul class="plain">' + n.items.map(i => '<li><a href="' + i[1] + '" target="_blank" rel="noopener" data-cpzlink="1"><b>' + i[0] + '</b></a>. ' + i[2] + '</li>').join('') + '</ul></div>';
 }
 
 function renderAll() { renderButtons(); renderReadout(); renderHealth(); renderForYou(); renderZlayers(); renderShare(); renderMap(); renderScatter(); renderTable(); renderHistory(); renderAct(); renderMoney(); renderStories(); renderResearch(); renderWorks(); renderTrends(); renderDash(); renderAssist(); renderOfficials(); renderStory(); updateFeedbackLink(); }
@@ -3128,6 +3146,11 @@ document.addEventListener('change', e => {
   else if (id === 'gapb') { gapB = e.target.value; renderDash(); refocus('#gapb'); }
 });
 
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cpzlink]'); if (!a) return;
+  const msgEl = document.getElementById('cpzmsg');
+  (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(sel) : Promise.reject()).then(() => { if (msgEl) msgEl.textContent = 'ZIP code ' + sel + ' copied. Paste it into the search box on the site.'; }, () => { if (msgEl) msgEl.textContent = 'Your ZIP code is ' + sel + '. Type it into the search box on the site.'; });
+});
 function showEx(e) { const r = e.target.closest && e.target.closest('[data-ex]'); if (r) { const x = document.getElementById('dexptxt'); if (x) x.textContent = r.dataset.ex; } }
 document.addEventListener('mouseover', showEx); document.addEventListener('focusin', showEx);
 const tip = document.getElementById('tip');
